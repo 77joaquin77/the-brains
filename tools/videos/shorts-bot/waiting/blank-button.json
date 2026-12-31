@@ -1,0 +1,500 @@
+{
+  "title": "Never Press the Button With No Number",
+  "description": "Our hotel has ten floors, one blank button, and a guest who wants all the towels. #story #animation #hotel #plottwist #storytime",
+  "story": "blank-button",
+  "scenes": [
+    {
+      "say": "Never press the button with no number.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.5
+        ],
+        [
+          "heartbeat",
+          0.4,
+          0.8
+        ],
+        [
+          "ding",
+          0.35,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "That's Mom's only rule.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0.0,
+          0.5
+        ],
+        [
+          "swish",
+          0.3,
+          0.4
+        ],
+        [
+          "pop",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "I carry towels, all for Mister Plum.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.7
+        ],
+        [
+          "steps",
+          0.5,
+          0.7
+        ],
+        [
+          "creak",
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "\"More towels,\" he says. Every hour.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0.02,
+          0.6
+        ],
+        [
+          "swish",
+          0.42,
+          0.7
+        ],
+        [
+          "thud",
+          0.88,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Ten towels. Fifty towels. Nobody is that wet.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "swish",
+          0.27,
+          0.6
+        ],
+        [
+          "swish",
+          0.47,
+          0.6
+        ],
+        [
+          "pop",
+          0.65,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then our lobby ceiling started to drip.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.25,
+          0.4
+        ],
+        [
+          "splash",
+          0.55,
+          0.5
+        ],
+        [
+          "gasp",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It tasted like soap.",
+      "music": "tense",
+      "effects": [
+        [
+          "pop",
+          0.32,
+          0.5
+        ],
+        [
+          "pop",
+          0.62,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "\"More towels! Hurry!\"",
+      "music": "tense",
+      "effects": [
+        [
+          "beep",
+          0.0,
+          0.7
+        ],
+        [
+          "beep",
+          0.25,
+          0.7
+        ],
+        [
+          "gasp",
+          0.48,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The drip became a waterfall.",
+      "music": "tense",
+      "effects": [
+        [
+          "splash",
+          0.0,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.2,
+          0.6
+        ],
+        [
+          "splash",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Mom floated by on the couch. \"Don't press it!\" she shouted.",
+      "music": "tense",
+      "effects": [
+        [
+          "splash",
+          0.0,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.25,
+          0.5
+        ],
+        [
+          "gasp",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "So I pressed it.",
+      "music": "tense",
+      "effects": [
+        [
+          "splash",
+          0.0,
+          0.6
+        ],
+        [
+          "beep",
+          0.6,
+          0.8
+        ],
+        [
+          "boom",
+          0.64,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The elevator stopped between nine and ten.",
+      "music": "tense",
+      "effects": [
+        [
+          "ding",
+          0.15,
+          0.5
+        ],
+        [
+          "clang",
+          0.45,
+          0.9
+        ],
+        [
+          "creak",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "There were no rooms. Just one bathtub, as big as a pool.",
+      "music": "tense",
+      "effects": [
+        [
+          "ding",
+          0.0,
+          0.6
+        ],
+        [
+          "creak",
+          0.05,
+          0.5
+        ],
+        [
+          "wind",
+          0.4,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "A long purple arm came out of the bubbles. Then seven more.",
+      "music": "tense",
+      "effects": [
+        [
+          "splash",
+          0.02,
+          0.7
+        ],
+        [
+          "riser",
+          0.2,
+          0.6
+        ],
+        [
+          "splash",
+          0.56,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "It was an octopus. In a shower cap.",
+      "music": "tense",
+      "effects": [
+        [
+          "splash",
+          0.0,
+          1.0
+        ],
+        [
+          "pop",
+          0.53,
+          0.5
+        ],
+        [
+          "pop",
+          0.63,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "And there was Mister Plum, pushing towels into a crack in the floor.",
+      "music": "epic",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.5
+        ],
+        [
+          "splash",
+          0.3,
+          0.6
+        ],
+        [
+          "thud",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "He wasn't greedy. He was keeping the hotel dry.",
+      "music": "epic",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.1,
+          0.5
+        ],
+        [
+          "steps",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "\"It won't get out of the bath!\" he cried.",
+      "music": "epic",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.6
+        ],
+        [
+          "splash",
+          0.3,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.4,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I know this one. \"Five more minutes,\" I said. \"Then bed.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "thud",
+          0.02,
+          0.6
+        ],
+        [
+          "swish",
+          0.55,
+          0.5
+        ],
+        [
+          "chime",
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "The octopus sighed. And it pulled the plug.",
+      "music": "epic",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.6
+        ],
+        [
+          "pop",
+          0.45,
+          1.0
+        ],
+        [
+          "splash",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Now it works at our front desk. It answers eight phones.",
+      "music": "playful",
+      "effects": [
+        [
+          "beep",
+          0.0,
+          0.6
+        ],
+        [
+          "ding",
+          0.3,
+          0.6
+        ],
+        [
+          "beep",
+          0.6,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.8,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Mister Plum checked out. He stole one towel. Fair.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.6
+        ],
+        [
+          "swish",
+          0.4,
+          0.5
+        ],
+        [
+          "chime",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But today, there's a second blank button. And somebody pressed it.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.05,
+          0.8
+        ],
+        [
+          "beep",
+          0.54,
+          0.9
+        ],
+        [
+          "ding",
+          0.7,
+          0.8
+        ],
+        [
+          "creak",
+          0.76,
+          0.9
+        ]
+      ]
+    }
+  ]
+}

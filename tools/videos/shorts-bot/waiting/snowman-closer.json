@@ -1,0 +1,475 @@
+{
+  "title": "My Snowman Moves Closer Every Night",
+  "description": "I built him by the far fence. That is not where he is now. #story #animation #snow #plottwist #storytime",
+  "story": "snowman-closer",
+  "scenes": [
+    {
+      "say": "My snowman moves closer every night.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.5
+        ],
+        [
+          "whoosh",
+          0.5,
+          0.6
+        ],
+        [
+          "gasp",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "On Monday, I built him way out by the fence.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.5
+        ],
+        [
+          "thud",
+          0.55,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "On Tuesday, he was by the swing. I didn't move him.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.5
+        ],
+        [
+          "creak",
+          0.3,
+          0.6
+        ],
+        [
+          "gasp",
+          0.65,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "My dog, Potato, ate his nose. So I used a spoon.",
+      "music": "playful",
+      "effects": [
+        [
+          "chomp",
+          0.18,
+          0.8
+        ],
+        [
+          "steps",
+          0.25,
+          0.7
+        ],
+        [
+          "clang",
+          0.72,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Potato took the spoon. So I used a banana.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.05,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.1,
+          0.5
+        ],
+        [
+          "pop",
+          0.65,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "On Wednesday, he was at our front door.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.9
+        ],
+        [
+          "thud",
+          0.5,
+          0.7
+        ],
+        [
+          "gasp",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "\"Not funny,\" said my sister, from behind the couch.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.15,
+          0.5
+        ],
+        [
+          "heartbeat",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "And he always had his back to us. Why?",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.45,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "We pushed the couch against the door.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.7
+        ],
+        [
+          "steps",
+          0.05,
+          0.7
+        ],
+        [
+          "thud",
+          0.82,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "That night, I heard steps. Crunch. Crunch.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.5,
+          1
+        ],
+        [
+          "thud",
+          0.75,
+          1
+        ],
+        [
+          "creak",
+          0.55,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But they didn't come from him. They came from the woods.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.6
+        ],
+        [
+          "thud",
+          0.35,
+          0.9
+        ],
+        [
+          "crack",
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Two blue eyes opened above the trees.",
+      "music": "tense",
+      "effects": [
+        [
+          "riser",
+          0.1,
+          0.7
+        ],
+        [
+          "zap",
+          0.5,
+          0.6
+        ],
+        [
+          "boom",
+          0.52,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "It was made of ice. It was taller than our house.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.1,
+          1
+        ],
+        [
+          "crack",
+          0.4,
+          0.8
+        ],
+        [
+          "boom",
+          0.65,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "Then my snowman lifted his little arms.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.15,
+          0.7
+        ],
+        [
+          "pop",
+          0.4,
+          0.7
+        ],
+        [
+          "chime",
+          0.55,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "He wasn't coming to get us. He was standing guard.",
+      "music": "epic",
+      "effects": [
+        [
+          "boom",
+          0,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Every night, that thing came closer. So he did too.",
+      "music": "epic",
+      "effects": [
+        [
+          "thud",
+          0.2,
+          0.7
+        ],
+        [
+          "pop",
+          0.42,
+          0.6
+        ],
+        [
+          "thud",
+          0.62,
+          0.7
+        ],
+        [
+          "pop",
+          0.82,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The giant pushed. My snowman pushed back. All night long.",
+      "music": "epic",
+      "effects": [
+        [
+          "boom",
+          0.1,
+          0.9
+        ],
+        [
+          "creak",
+          0.35,
+          0.8
+        ],
+        [
+          "crack",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Then the sun came up. The giant ran away.",
+      "music": "epic",
+      "effects": [
+        [
+          "chime",
+          0.05,
+          0.9
+        ],
+        [
+          "crack",
+          0.35,
+          0.9
+        ],
+        [
+          "thud",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "But the sun found my little snowman, too.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.1,
+          0.6
+        ],
+        [
+          "splash",
+          0.55,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "All that was left was a banana.",
+      "music": "playful",
+      "effects": [
+        [
+          "splash",
+          0.05,
+          0.5
+        ],
+        [
+          "wind",
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "So I built him again. And then nine more.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.8
+        ],
+        [
+          "pop",
+          0.45,
+          0.7
+        ],
+        [
+          "pop",
+          0.58,
+          0.7
+        ],
+        [
+          "pop",
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "This morning, all ten had turned around.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.12,
+          0.8
+        ],
+        [
+          "gasp",
+          0.4,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "They were all looking at our house. At the attic window.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.7
+        ],
+        [
+          "riser",
+          0.25,
+          0.6
+        ],
+        [
+          "zap",
+          0.56,
+          0.8
+        ],
+        [
+          "boom",
+          0.58,
+          1
+        ]
+      ]
+    }
+  ]
+}

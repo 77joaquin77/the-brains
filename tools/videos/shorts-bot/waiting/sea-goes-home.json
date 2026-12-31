@@ -1,0 +1,476 @@
+{
+  "title": "The Sea Goes Home at Bedtime",
+  "description": "Every night the sea rolls away, and by breakfast it is back. Until it was not. #story #animation #ocean #plottwist #storytime",
+  "story": "sea-goes-home",
+  "scenes": [
+    {
+      "say": "The sea goes home at bedtime, just like me.",
+      "music": "playful",
+      "effects": [
+        [
+          "splash",
+          0.0,
+          0.6
+        ],
+        [
+          "wind",
+          0.2,
+          0.5
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Then I get to walk on the bottom.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.6
+        ],
+        [
+          "splash",
+          0.45,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "I found a bell, and one grumpy crab.",
+      "music": "playful",
+      "effects": [
+        [
+          "ding",
+          0.05,
+          0.7
+        ],
+        [
+          "pop",
+          0.42,
+          0.8
+        ],
+        [
+          "gasp",
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "He took my left boot. He won't talk about it.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.02,
+          0.5
+        ],
+        [
+          "steps",
+          0.1,
+          0.6
+        ],
+        [
+          "thud",
+          0.56,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "And every morning, the sea comes back.",
+      "music": "playful",
+      "effects": [
+        [
+          "splash",
+          0.1,
+          0.8
+        ],
+        [
+          "splash",
+          0.5,
+          0.6
+        ],
+        [
+          "chime",
+          0.5,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Then Dad switched off our lighthouse. \"No more ships,\" he said.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.25,
+          0.8
+        ],
+        [
+          "zap",
+          0.36,
+          0.6
+        ],
+        [
+          "thud",
+          0.4,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The next morning, the sea was gone.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.8
+        ],
+        [
+          "gasp",
+          0.35,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Dad was still fishing. In the sand.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "pop",
+          0.5,
+          0.4
+        ],
+        [
+          "creak",
+          0.2,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Then, far, far away, I saw a wave.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.1,
+          0.7
+        ],
+        [
+          "riser",
+          0.2,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It was taller than a mountain. And it wasn't moving.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.0,
+          0.7
+        ],
+        [
+          "wind",
+          0.3,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "It just stood there, shaking, all day long.",
+      "music": "tense",
+      "effects": [
+        [
+          "splash",
+          0.05,
+          0.4
+        ],
+        [
+          "creak",
+          0.2,
+          0.4
+        ],
+        [
+          "splash",
+          0.5,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "That night, it came closer. And closer.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.35,
+          0.7
+        ],
+        [
+          "boom",
+          0.62,
+          0.85
+        ],
+        [
+          "boom",
+          0.84,
+          1.0
+        ]
+      ]
+    },
+    {
+      "say": "\"Run!\" shouted Dad. Everybody ran.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.9
+        ],
+        [
+          "splash",
+          0.1,
+          0.8
+        ],
+        [
+          "steps",
+          0.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Everybody except the one grumpy crab.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.0,
+          0.9
+        ],
+        [
+          "wind",
+          0.3,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "He pointed one claw at the lighthouse.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.7
+        ],
+        [
+          "ding",
+          0.15,
+          0.5
+        ],
+        [
+          "whoosh",
+          0.4,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "And I knew that kind of shaking.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.0,
+          0.8
+        ],
+        [
+          "pop",
+          0.47,
+          0.6
+        ],
+        [
+          "gasp",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I do it too. When my night-light is off.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.4
+        ],
+        [
+          "heartbeat",
+          0.3,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "So I ran up, and pulled the big switch.",
+      "music": "epic",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.9
+        ],
+        [
+          "creak",
+          0.55,
+          0.7
+        ],
+        [
+          "clang",
+          0.8,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "The light came on. The giant wave sighed.",
+      "music": "epic",
+      "effects": [
+        [
+          "zap",
+          0.06,
+          0.7
+        ],
+        [
+          "chime",
+          0.15,
+          0.8
+        ],
+        [
+          "wind",
+          0.48,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Then it lay down, very softly, and went to sleep.",
+      "music": "epic",
+      "effects": [
+        [
+          "splash",
+          0.1,
+          0.6
+        ],
+        [
+          "wind",
+          0.3,
+          0.5
+        ],
+        [
+          "splash",
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "The lighthouse was never for ships. It was the sea's night-light.",
+      "music": "epic",
+      "effects": [
+        [
+          "chime",
+          0.05,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Now we leave it on every night. The crab still has my boot.",
+      "music": "playful",
+      "effects": [
+        [
+          "sparkle",
+          0.05,
+          0.4
+        ],
+        [
+          "pop",
+          0.5,
+          0.4
+        ],
+        [
+          "steps",
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "But last night, with the light on, the sea came running back.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.15,
+          0.8
+        ],
+        [
+          "splash",
+          0.25,
+          1.0
+        ],
+        [
+          "gasp",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Something very big had followed it home.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.16,
+          1.0
+        ],
+        [
+          "boom",
+          0.55,
+          1.0
+        ],
+        [
+          "splash",
+          0.57,
+          0.5
+        ]
+      ]
+    }
+  ]
+}

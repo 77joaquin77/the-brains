@@ -1,0 +1,470 @@
+{
+  "title": "Our Goalie Is a Fridge",
+  "description": "He is wide, he is calm, and he has never let in a goal. #story #animation #soccer #plottwist #funny",
+  "story": "fridge-goalie",
+  "scenes": [
+    {
+      "say": "Our goalie is a fridge. We've never lost.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.6
+        ],
+        [
+          "clang",
+          0.3,
+          0.9
+        ],
+        [
+          "steps",
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "Our team was just me and my sister, Pip.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.6
+        ],
+        [
+          "pop",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "The rules don't say a goalie has to be alive.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "ding",
+          0.7,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "So we got Grandma's old fridge. We named him Kevin.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.6
+        ],
+        [
+          "creak",
+          0.15,
+          0.7
+        ],
+        [
+          "thud",
+          0.62,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Kevin is wide. Kevin is calm. And Kevin leans.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.38,
+          0.6
+        ],
+        [
+          "creak",
+          0.72,
+          0.7
+        ],
+        [
+          "thud",
+          0.82,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "How does a fridge lean? \"Wind,\" said Pip.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.35,
+          0.6
+        ],
+        [
+          "wind",
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "We keep fish sandwiches in him. They always disappear. I blame Pip.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.6
+        ],
+        [
+          "chomp",
+          0.45,
+          0.4
+        ],
+        [
+          "swish",
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then came the final. Against the Crusher.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.1,
+          0.9
+        ],
+        [
+          "thud",
+          0.4,
+          1
+        ],
+        [
+          "thud",
+          0.7,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "He's a robot. His foot is as big as a car.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.1,
+          0.6
+        ],
+        [
+          "boom",
+          0.55,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "His first shot made a hole in a cloud.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.05,
+          1
+        ],
+        [
+          "whoosh",
+          0.12,
+          0.8
+        ],
+        [
+          "pop",
+          0.62,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "But Kevin stopped the next ten. One minute left.",
+      "music": "tense",
+      "effects": [
+        [
+          "clang",
+          0.12,
+          0.8
+        ],
+        [
+          "clang",
+          0.3,
+          0.8
+        ],
+        [
+          "clang",
+          0.5,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.75,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then I tripped over Kevin's plug.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.6
+        ],
+        [
+          "thud",
+          0.4,
+          0.8
+        ],
+        [
+          "zap",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "No hum. No light. No leaning.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.6
+        ],
+        [
+          "knock",
+          0.55,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "The Crusher took ten steps back.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.1,
+          0.8
+        ],
+        [
+          "thud",
+          0.4,
+          0.8
+        ],
+        [
+          "thud",
+          0.7,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "He kicked. The ball was on fire.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.1,
+          0.8
+        ],
+        [
+          "boom",
+          0.35,
+          0.9
+        ],
+        [
+          "riser",
+          0.45,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "I jumped. I missed. It flew right at Kevin.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.1,
+          0.7
+        ],
+        [
+          "gasp",
+          0.4,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.7,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "And Kevin's door opened.",
+      "music": "epic",
+      "effects": [
+        [
+          "creak",
+          0.15,
+          0.9
+        ],
+        [
+          "riser",
+          0.2,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Out came a penguin. In tiny gloves.",
+      "music": "epic",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.7
+        ],
+        [
+          "pop",
+          0.45,
+          0.8
+        ],
+        [
+          "chime",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "He jumped. He slapped that ball all the way back.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.7
+        ],
+        [
+          "thud",
+          0.45,
+          1
+        ],
+        [
+          "whoosh",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Goal! We won!",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.8
+        ],
+        [
+          "ding",
+          0.35,
+          0.8
+        ],
+        [
+          "chime",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "The penguin smelled like fish sandwiches.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.3,
+          0.5
+        ],
+        [
+          "pop",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Kevin was never our goalie. Kevin was his house.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.35,
+          0.7
+        ],
+        [
+          "chime",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But next year, the Crusher is bringing a freezer. And it growls.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.6
+        ],
+        [
+          "clang",
+          0.4,
+          0.8
+        ],
+        [
+          "growl",
+          0.62,
+          1
+        ],
+        [
+          "boom",
+          0.75,
+          0.7
+        ]
+      ]
+    }
+  ]
+}

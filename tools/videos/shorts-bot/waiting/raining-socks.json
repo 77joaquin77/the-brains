@@ -1,0 +1,470 @@
+{
+  "title": "It Rains Lost Things in My City",
+  "description": "Keys, gloves and a lot of socks. Then the sky opened. #story #animation #city #plottwist #storytime",
+  "story": "raining-socks",
+  "scenes": [
+    {
+      "say": "Look out! It's raining socks again.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.7
+        ],
+        [
+          "gasp",
+          0.2,
+          0.7
+        ],
+        [
+          "pop",
+          0.45,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "In my city, all the lost things fall from the sky.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.4
+        ],
+        [
+          "swish",
+          0.3,
+          0.5
+        ],
+        [
+          "swish",
+          0.65,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Keys. Gloves. Once, half a sandwich.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.06,
+          0.5
+        ],
+        [
+          "pop",
+          0.4,
+          0.6
+        ],
+        [
+          "thud",
+          0.72,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "My neighbor Gus collects socks. He's never found two that match.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.05,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.45,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "It's a nice city. But nobody remembers moving here.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.4
+        ],
+        [
+          "wind",
+          0.3,
+          0.4
+        ],
+        [
+          "swish",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Then the lost things got bigger.",
+      "music": "tense",
+      "effects": [
+        [
+          "riser",
+          0.0,
+          0.6
+        ],
+        [
+          "gasp",
+          0.45,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "A shoe landed on the bakery. It fit.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.08,
+          0.8
+        ],
+        [
+          "boom",
+          0.3,
+          0.9
+        ],
+        [
+          "ding",
+          0.72,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "A marble rolled by, as big as a bus.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.8
+        ],
+        [
+          "growl",
+          0.05,
+          0.5
+        ],
+        [
+          "whoosh",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Then the whole sky shook. Boom. Boom. Boom.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.42,
+          1.0
+        ],
+        [
+          "boom",
+          0.62,
+          1.0
+        ],
+        [
+          "boom",
+          0.82,
+          1.0
+        ]
+      ]
+    },
+    {
+      "say": "And the sky slid open.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.0,
+          0.9
+        ],
+        [
+          "riser",
+          0.1,
+          0.7
+        ],
+        [
+          "gasp",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "A hand came in. It was bigger than the park.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.9
+        ],
+        [
+          "boom",
+          0.35,
+          0.7
+        ],
+        [
+          "gasp",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It picked up the shoe. Then it stopped.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.18,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.3,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.75,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "It was pointing at me.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.1,
+          0.6
+        ],
+        [
+          "thud",
+          0.5,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "I hid under Gus's biggest sock. My foot stuck out.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.05,
+          0.9
+        ],
+        [
+          "heartbeat",
+          0.5,
+          0.9
+        ],
+        [
+          "pop",
+          0.62,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Up I went.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.0,
+          1.0
+        ],
+        [
+          "gasp",
+          0.35,
+          0.8
+        ],
+        [
+          "wind",
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then a giant voice said, \"There you are!\"",
+      "music": "epic",
+      "effects": [
+        [
+          "boom",
+          0.0,
+          0.6
+        ],
+        [
+          "chime",
+          0.4,
+          0.8
+        ],
+        [
+          "gasp",
+          0.15,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "I knew that voice. I knew that face.",
+      "music": "epic",
+      "effects": [
+        [
+          "heartbeat",
+          0.0,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.4,
+          0.7
+        ],
+        [
+          "sparkle",
+          0.62,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I didn't find lost things. I was a lost thing.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.35,
+          0.5
+        ],
+        [
+          "chime",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "I'm her favorite toy. Two years ago, I fell under the couch.",
+      "music": "epic",
+      "effects": [
+        [
+          "chime",
+          0.0,
+          0.4
+        ],
+        [
+          "swish",
+          0.42,
+          0.7
+        ],
+        [
+          "thud",
+          0.8,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "That's where our city is. The sky was the couch.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.02,
+          0.7
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "She hugged me so hard, my arm squeaked.",
+      "music": "playful",
+      "effects": [
+        [
+          "quack",
+          0.25,
+          0.5
+        ],
+        [
+          "quack",
+          0.55,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "That night, I kicked a red sock under the couch.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.05,
+          0.5
+        ],
+        [
+          "thud",
+          0.42,
+          0.7
+        ],
+        [
+          "swish",
+          0.48,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Look out, Gus! This one matches.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.6
+        ],
+        [
+          "pop",
+          0.62,
+          0.7
+        ],
+        [
+          "chime",
+          0.66,
+          0.9
+        ]
+      ]
+    }
+  ]
+}

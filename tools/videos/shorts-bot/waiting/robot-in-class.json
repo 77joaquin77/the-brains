@@ -1,0 +1,399 @@
+{
+  "title": "There Is a Robot in My Class",
+  "description": "The inspector comes at three, and everybody looks suspicious. #story #animation #school #robot #plottwist",
+  "story": "robot-in-class",
+  "scenes": [
+    {
+      "say": "There's a robot in my class. Nobody knows who.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.4
+        ],
+        [
+          "swish",
+          0.35,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "\"One of you is not like the others,\" said Miss Reed.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0,
+          0.5
+        ],
+        [
+          "creak",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "\"The inspector comes at three.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.6
+        ],
+        [
+          "ding",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "\"It must be a robot,\" said Milo. So we made a list.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0.1,
+          0.7
+        ],
+        [
+          "swish",
+          0.75,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "First, lunch. Nobody else is ever hungry. So I eat it all.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.6
+        ],
+        [
+          "chomp",
+          0.5,
+          0.9
+        ],
+        [
+          "chomp",
+          0.75,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Milo fell out of a tree. He went, \"clank.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.2,
+          0.7
+        ],
+        [
+          "clang",
+          0.42,
+          1
+        ],
+        [
+          "swish",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Miss Reed charges her phone by holding it.",
+      "music": "tense",
+      "effects": [
+        [
+          "zap",
+          0.35,
+          0.7
+        ],
+        [
+          "beep",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Even Dot, our hamster, has a plug.",
+      "music": "tense",
+      "effects": [
+        [
+          "pop",
+          0,
+          0.5
+        ],
+        [
+          "zap",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"What about you?\" said Milo. \"You leak when you run.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.1,
+          0.5
+        ],
+        [
+          "splash",
+          0.65,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "\"That's sweat!\" I said. Everybody stepped back.",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.6
+        ],
+        [
+          "thud",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Three o'clock. The floor shook.",
+      "music": "tense",
+      "effects": [
+        [
+          "ding",
+          0.05,
+          1
+        ],
+        [
+          "boom",
+          0.5,
+          1
+        ],
+        [
+          "thud",
+          0.75,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "In rolled a big metal box, with one red eye.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.8
+        ],
+        [
+          "clang",
+          0.35,
+          0.7
+        ],
+        [
+          "riser",
+          0.4,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It scanned Milo. Beep. Miss Reed. Beep. Dot. Beep.",
+      "music": "tense",
+      "effects": [
+        [
+          "beep",
+          0.28,
+          1
+        ],
+        [
+          "beep",
+          0.6,
+          1
+        ],
+        [
+          "beep",
+          0.88,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "Then it scanned me. No beep.",
+      "music": "tense",
+      "effects": [
+        [
+          "riser",
+          0,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.5,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "\"Found it,\" it said. \"Not a robot.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "alarm",
+          0.05,
+          0.6
+        ],
+        [
+          "boom",
+          0.45,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Everybody's eyes were glowing.",
+      "music": "epic",
+      "effects": [
+        [
+          "zap",
+          0.1,
+          0.7
+        ],
+        [
+          "boom",
+          0.3,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "There wasn't one robot in my class. There was one human.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.1,
+          0.5
+        ],
+        [
+          "boom",
+          0.55,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "\"What do you do with humans?\" I whispered.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.3,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.45,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "A door opened in its chest.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.9
+        ],
+        [
+          "clang",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "And it gave me a sandwich. \"Humans need lunch,\" it said.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0,
+          0.5
+        ],
+        [
+          "chime",
+          0.25,
+          0.9
+        ],
+        [
+          "beep",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Everybody clapped. Clank, clank, clank.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.3,
+          0.7
+        ],
+        [
+          "clang",
+          0.52,
+          0.7
+        ],
+        [
+          "clang",
+          0.75,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Then I found a note under the bread. \"You're not the only one.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.2,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.5,
+          1
+        ],
+        [
+          "gasp",
+          0.8,
+          0.7
+        ]
+      ]
+    }
+  ]
+}

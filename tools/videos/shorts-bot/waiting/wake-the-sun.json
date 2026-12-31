@@ -1,0 +1,511 @@
+{
+  "title": "My Job Is to Wake Up the Sun",
+  "description": "One girl, one pot, one very sleepy star. Then came the morning it stayed dark. #story #animation #space #plottwist #storytime",
+  "story": "wake-the-sun",
+  "scenes": [
+    {
+      "say": "My job is to wake up the sun.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.4
+        ],
+        [
+          "chime",
+          0.3,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "I live in space. I have one very loud pot.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.4
+        ],
+        [
+          "clang",
+          0.55,
+          0.6
+        ],
+        [
+          "clang",
+          0.78,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Bang, bang, bang. The sun yawns. Good morning.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.02,
+          0.9
+        ],
+        [
+          "clang",
+          0.13,
+          0.9
+        ],
+        [
+          "clang",
+          0.24,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.42,
+          0.7
+        ],
+        [
+          "chime",
+          0.76,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Little sparks fly out. Then they fly back in.",
+      "music": "playful",
+      "effects": [
+        [
+          "sparkle",
+          0.05,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.4,
+          0.4
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "I kept one. I named him Button.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.6
+        ],
+        [
+          "pop",
+          0.4,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "He only eats burnt toast.",
+      "music": "playful",
+      "effects": [
+        [
+          "zap",
+          0.32,
+          0.6
+        ],
+        [
+          "chomp",
+          0.5,
+          0.7
+        ],
+        [
+          "pop",
+          0.75,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "But the next morning, nothing happened.",
+      "music": "tense",
+      "effects": [
+        [
+          "clang",
+          0.05,
+          0.7
+        ],
+        [
+          "clang",
+          0.25,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "I banged two pots. I banged Dad's helmet. Dad was in it.",
+      "music": "tense",
+      "effects": [
+        [
+          "clang",
+          0.05,
+          0.8
+        ],
+        [
+          "clang",
+          0.18,
+          0.8
+        ],
+        [
+          "ding",
+          0.42,
+          0.8
+        ],
+        [
+          "ding",
+          0.58,
+          0.8
+        ],
+        [
+          "thud",
+          0.75,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "It stayed dark.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.6
+        ],
+        [
+          "boom",
+          0.2,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Ice grew over the window. Then the door. Then the toast.",
+      "music": "tense",
+      "effects": [
+        [
+          "crack",
+          0.05,
+          0.8
+        ],
+        [
+          "crack",
+          0.42,
+          0.8
+        ],
+        [
+          "crack",
+          0.72,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Our rocket was frozen. So we took the bathtub.",
+      "music": "tense",
+      "effects": [
+        [
+          "crack",
+          0.02,
+          0.5
+        ],
+        [
+          "swish",
+          0.42,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.55,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "It was so dark, Button was our only light.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.6
+        ],
+        [
+          "pop",
+          0.3,
+          0.4
+        ],
+        [
+          "pop",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Then something huge moved.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.9
+        ],
+        [
+          "boom",
+          0.15,
+          0.8
+        ],
+        [
+          "creak",
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "It was the sun. And it was wide awake.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.0,
+          0.8
+        ],
+        [
+          "boom",
+          0.22,
+          0.9
+        ],
+        [
+          "gasp",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It was looking behind every planet.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.52,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It even looked under a moon.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "thud",
+          0.8,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Then my jar got hot. Button was jumping.",
+      "music": "tense",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.6
+        ],
+        [
+          "pop",
+          0.35,
+          0.7
+        ],
+        [
+          "zap",
+          0.52,
+          0.6
+        ],
+        [
+          "knock",
+          0.75,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Those weren't sparks. They were its children.",
+      "music": "epic",
+      "effects": [
+        [
+          "sparkle",
+          0.05,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "And I had one in a jar.",
+      "music": "epic",
+      "effects": [
+        [
+          "heartbeat",
+          0.05,
+          0.9
+        ],
+        [
+          "gasp",
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "I opened the lid. \"Sorry,\" I whispered. \"He likes toast.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "pop",
+          0.12,
+          0.8
+        ],
+        [
+          "sparkle",
+          0.35,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.72,
+          1.0
+        ]
+      ]
+    },
+    {
+      "say": "Whoosh. It was morning everywhere.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.0,
+          0.8
+        ],
+        [
+          "boom",
+          0.12,
+          1.0
+        ],
+        [
+          "chime",
+          0.3,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Now Button comes over for breakfast every day.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.6
+        ],
+        [
+          "chomp",
+          0.5,
+          0.7
+        ],
+        [
+          "sparkle",
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "But I don't wake up the sun anymore.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.3
+        ],
+        [
+          "chime",
+          0.4,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Because this morning, bang, bang, bang. Button had my pot.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.24,
+          0.9
+        ],
+        [
+          "clang",
+          0.34,
+          0.9
+        ],
+        [
+          "clang",
+          0.44,
+          0.9
+        ],
+        [
+          "gasp",
+          0.42,
+          0.8
+        ],
+        [
+          "sparkle",
+          0.8,
+          0.6
+        ]
+      ]
+    }
+  ]
+}

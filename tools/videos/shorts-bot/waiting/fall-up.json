@@ -1,0 +1,486 @@
+{
+  "title": "Take Off Your Boots Here and You Fall Up",
+  "description": "Everyone in our town wears heavy boots. Even the chicken. #story #animation #sky #plottwist #storytime",
+  "story": "fall-up",
+  "scenes": [
+    {
+      "say": "Take off your boots here, and you fall up.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.0,
+          0.5
+        ],
+        [
+          "whoosh",
+          0.32,
+          0.8
+        ],
+        [
+          "pop",
+          0.3,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "So everyone wears iron boots. Even the chicken.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0.05,
+          0.8
+        ],
+        [
+          "thud",
+          0.2,
+          0.8
+        ],
+        [
+          "thud",
+          0.36,
+          0.8
+        ],
+        [
+          "clang",
+          0.62,
+          0.5
+        ],
+        [
+          "clang",
+          0.8,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "And everything is nailed down. Even lunch.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0.1,
+          0.6
+        ],
+        [
+          "creak",
+          0.5,
+          0.6
+        ],
+        [
+          "pop",
+          0.75,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Last year, Grandma's hat blew away. Grandpa jumped after it.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.18,
+          0.7
+        ],
+        [
+          "gasp",
+          0.28,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Every night, Grandma waves at the sky.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.4,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "\"The sky takes things,\" said my teacher.",
+      "music": "tense",
+      "effects": [
+        [
+          "knock",
+          0.1,
+          0.5
+        ],
+        [
+          "whoosh",
+          0.45,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "But our birds fly on their backs. Isn't that weird?",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.5
+        ],
+        [
+          "swish",
+          0.35,
+          0.5
+        ],
+        [
+          "ding",
+          0.62,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then the ground shook. The nails popped out.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.08,
+          0.9
+        ],
+        [
+          "pop",
+          0.45,
+          0.8
+        ],
+        [
+          "pop",
+          0.55,
+          0.8
+        ],
+        [
+          "pop",
+          0.65,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "The bakery went first, bread, buns and all.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.0,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.15,
+          0.9
+        ],
+        [
+          "pop",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then my left boot cracked.",
+      "music": "tense",
+      "effects": [
+        [
+          "crack",
+          0.2,
+          0.9
+        ],
+        [
+          "crack",
+          0.4,
+          0.8
+        ],
+        [
+          "clang",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "I grabbed the fence. The fence came with me.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.05,
+          0.5
+        ],
+        [
+          "crack",
+          0.44,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "I fell into the sky with one very angry chicken.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.0,
+          0.9
+        ],
+        [
+          "quack",
+          0.4,
+          0.6
+        ],
+        [
+          "quack",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I shut my eyes.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Then I heard a moo.",
+      "music": "tense",
+      "effects": [
+        [
+          "growl",
+          0.35,
+          0.5
+        ],
+        [
+          "heartbeat",
+          0.0,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The sky had grass on it. And trees. And a cow.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.5
+        ],
+        [
+          "sparkle",
+          0.25,
+          0.7
+        ],
+        [
+          "growl",
+          0.72,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "I wasn't falling up. I was falling down.",
+      "music": "epic",
+      "effects": [
+        [
+          "riser",
+          0.0,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.3,
+          1.0
+        ],
+        [
+          "boom",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Our town was stuck to the bottom of a floating rock.",
+      "music": "epic",
+      "effects": [
+        [
+          "boom",
+          0.1,
+          0.8
+        ],
+        [
+          "wind",
+          0.3,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "We were the ones upside down.",
+      "music": "epic",
+      "effects": [
+        [
+          "creak",
+          0.1,
+          0.6
+        ],
+        [
+          "chime",
+          0.4,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Splash! I landed in a lake.",
+      "music": "epic",
+      "effects": [
+        [
+          "splash",
+          0.17,
+          1.0
+        ],
+        [
+          "splash",
+          0.58,
+          0.8
+        ],
+        [
+          "splash",
+          0.78,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I took off my last boot. I just stood there.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.18,
+          0.7
+        ],
+        [
+          "sparkle",
+          0.45,
+          0.6
+        ],
+        [
+          "pop",
+          0.7,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "An old man sat by the lake, in Grandma's pink hat.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.35,
+          0.5
+        ],
+        [
+          "chime",
+          0.55,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"You took your time,\" said Grandpa.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.7
+        ],
+        [
+          "thud",
+          0.45,
+          0.5
+        ],
+        [
+          "chime",
+          0.55,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "So we shouted up to the whole town, as loud as we could.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.4,
+          0.6
+        ],
+        [
+          "riser",
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "\"Take off your boots!\"",
+      "music": "epic",
+      "effects": [
+        [
+          "clang",
+          0.2,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.3,
+          0.9
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.6
+        ]
+      ]
+    }
+  ]
+}

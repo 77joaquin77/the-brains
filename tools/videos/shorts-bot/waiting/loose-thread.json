@@ -1,0 +1,500 @@
+{
+  "title": "I Pulled a Loose Thread in the Sky",
+  "description": "Everybody said not to touch it. So I waited until they left. #story #animation #magic #plottwist #storytime",
+  "story": "loose-thread",
+  "scenes": [
+    {
+      "say": "There was a loose thread in the sky.",
+      "music": "playful",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.5
+        ],
+        [
+          "sparkle",
+          0.4,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Everybody said, \"Don't touch it.\" I waited until they left.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.48,
+          0.7
+        ],
+        [
+          "swish",
+          0.3,
+          0.4
+        ],
+        [
+          "ding",
+          0.86,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "I gave it one tiny pull. A cloud came off.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.12,
+          0.6
+        ],
+        [
+          "pop",
+          0.4,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "I pulled again. There went the moon. That felt bad.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.2,
+          0.8
+        ],
+        [
+          "pop",
+          0.6,
+          0.7
+        ],
+        [
+          "gasp",
+          0.66,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I ran home. \"Grandma! I broke the moon!\"",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.8
+        ],
+        [
+          "creak",
+          0.4,
+          0.7
+        ],
+        [
+          "gasp",
+          0.45,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Grandma just kept knitting.",
+      "music": "tense",
+      "effects": [
+        [
+          "knock",
+          0.1,
+          0.3
+        ],
+        [
+          "creak",
+          0.2,
+          0.5
+        ],
+        [
+          "knock",
+          0.6,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "Every birthday, she makes me a sweater. One sleeve is always too long.",
+      "music": "playful",
+      "effects": [
+        [
+          "sparkle",
+          0.1,
+          0.4
+        ],
+        [
+          "swish",
+          0.55,
+          0.6
+        ],
+        [
+          "swish",
+          0.78,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Outside, the thread kept going.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.8
+        ],
+        [
+          "wind",
+          0.2,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.55,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "The hill came undone. Then the bus.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.3,
+          0.7
+        ],
+        [
+          "pop",
+          0.55,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.62,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Then the baker's house. He was in the bath.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.02,
+          0.9
+        ],
+        [
+          "pop",
+          0.55,
+          0.8
+        ],
+        [
+          "splash",
+          0.6,
+          0.6
+        ],
+        [
+          "gasp",
+          0.65,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Behind it was nothing. Just white.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.4,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "I tied the thread to a lamp post. Goodbye, lamp post.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "swish",
+          0.25,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.52,
+          0.9
+        ],
+        [
+          "pop",
+          0.93,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "So I followed the thread.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.2,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Up the stairs. Right to Grandma's chair.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.9
+        ],
+        [
+          "creak",
+          0.45,
+          0.5
+        ],
+        [
+          "gasp",
+          0.8,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It ended at her needles.",
+      "music": "epic",
+      "effects": [
+        [
+          "heartbeat",
+          0.05,
+          0.8
+        ],
+        [
+          "knock",
+          0.4,
+          0.4
+        ],
+        [
+          "knock",
+          0.7,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "Her blanket had tiny hills on it. And tiny houses.",
+      "music": "epic",
+      "effects": [
+        [
+          "sparkle",
+          0.08,
+          0.7
+        ],
+        [
+          "pop",
+          0.35,
+          0.5
+        ],
+        [
+          "pop",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "\"That's not a blanket,\" I said. \"No, dear,\" she said. \"That's everything.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "gasp",
+          0.02,
+          0.5
+        ],
+        [
+          "riser",
+          0.3,
+          0.6
+        ],
+        [
+          "chime",
+          0.72,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"But my hands are tired. Your turn.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "creak",
+          0.0,
+          0.5
+        ],
+        [
+          "swish",
+          0.3,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I didn't know how. I did it anyway.",
+      "music": "epic",
+      "effects": [
+        [
+          "clang",
+          0.1,
+          0.4
+        ],
+        [
+          "whoosh",
+          0.45,
+          0.8
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The hill came back. The baker got his walls.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.02,
+          0.8
+        ],
+        [
+          "chime",
+          0.35,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.5,
+          0.7
+        ],
+        [
+          "sparkle",
+          0.85,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The new moon has a sleeve. I'm still learning.",
+      "music": "playful",
+      "effects": [
+        [
+          "chime",
+          0.05,
+          0.7
+        ],
+        [
+          "swish",
+          0.4,
+          0.5
+        ],
+        [
+          "pop",
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "I gave Grandma a big hug.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.5
+        ],
+        [
+          "thud",
+          0.32,
+          0.5
+        ],
+        [
+          "sparkle",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "And on her back, I felt a loose thread.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.15,
+          1.0
+        ],
+        [
+          "swish",
+          0.45,
+          0.5
+        ],
+        [
+          "gasp",
+          0.6,
+          0.7
+        ]
+      ]
+    }
+  ]
+}
