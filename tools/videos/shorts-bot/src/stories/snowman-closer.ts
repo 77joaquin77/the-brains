@@ -544,9 +544,9 @@ export default function snowmanCloser(w: World): Shot[] {
       pal.rotation.x = 0.28;
       pal.arms[0].rotation.y = -1.2; pal.arms[1].rotation.y = 1.2;
       put(track, HOME - 0.1 + slide / 2 - 0.4, 0.03, -19.6).scale.x = Math.max(0.1, slide + 0.8);
-      chips(((t * 0.9) % 1.4), HOME - 0.3 + slide, 3, -19.4, 1.8);
+      chips(((t * 0.9) % 1.4), HOME - 0.9 + slide, 2.2, -20.4, 1.4);
       if (p < 0.5) w.look([HOME - 0.6, 2.8, -3.6], [HOME - 1.4, 3.2, -20], 48, 0.05, t);
-      else w.look([HOME + 1.2, 2.3, -11.4 - (p - 0.5)], [HOME + 0.3, 2.3, -20], 48, 0.06, t);
+      else w.look([HOME + 1.4, 2.2, -5.4 - (p - 0.5) * 2], [HOME - 0.7, 3.2, -20], 48, 0.06, t);
     },
     // Then the sun came up. The giant ran away.
     (t, p) => {

@@ -1,0 +1,505 @@
+{
+  "title": "Our Train Runs on Jokes",
+  "description": "No coal, no power, just terrible jokes. And something gray is chasing it. #story #animation #train #plottwist #storytime",
+  "story": "joke-train",
+  "scenes": [
+    {
+      "say": "Our train runs on jokes, not coal.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.6
+        ],
+        [
+          "pop",
+          0.3,
+          0.5
+        ],
+        [
+          "ding",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "If the engine laughs, we go. If it doesn't, we don't.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.8
+        ],
+        [
+          "pop",
+          0.15,
+          0.5
+        ],
+        [
+          "creak",
+          0.52,
+          0.9
+        ],
+        [
+          "thud",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"Why can't ducks drive?\" says Grandpa. \"They always quack up.\"",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.5
+        ],
+        [
+          "quack",
+          0.35,
+          0.9
+        ],
+        [
+          "pop",
+          0.75,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Every morning, he starts one. \"Why did the chicken get on the train?\"",
+      "music": "playful",
+      "effects": [
+        [
+          "ding",
+          0.05,
+          0.6
+        ],
+        [
+          "swish",
+          0.3,
+          0.5
+        ],
+        [
+          "steps",
+          0.55,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But the engine laughs too soon. Nobody ever hears the end.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.08,
+          0.9
+        ],
+        [
+          "steps",
+          0.1,
+          0.8
+        ],
+        [
+          "pop",
+          0.3,
+          0.6
+        ],
+        [
+          "swish",
+          0.55,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "But there's one problem. The Grump.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.8
+        ],
+        [
+          "boom",
+          0.55,
+          0.9
+        ],
+        [
+          "growl",
+          0.62,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "It has chased our train for eleven whole years.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.9
+        ],
+        [
+          "growl",
+          0.3,
+          0.9
+        ],
+        [
+          "wind",
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Last Sunday, on the high bridge, our engine stopped laughing.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.7
+        ],
+        [
+          "creak",
+          0.35,
+          0.9
+        ],
+        [
+          "thud",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Grandpa told the duck one. Nothing.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.15,
+          0.6
+        ],
+        [
+          "quack",
+          0.35,
+          0.7
+        ],
+        [
+          "wind",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I put a bucket on my head and fell over. Nothing.",
+      "music": "tense",
+      "effects": [
+        [
+          "clang",
+          0.1,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.45,
+          0.5
+        ],
+        [
+          "clang",
+          0.6,
+          1
+        ],
+        [
+          "wind",
+          0.75,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "The Grump rolled closer. Our lights went out.",
+      "music": "tense",
+      "effects": [
+        [
+          "growl",
+          0.05,
+          1
+        ],
+        [
+          "wind",
+          0.1,
+          0.7
+        ],
+        [
+          "zap",
+          0.62,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"I'm all out of jokes,\" said Grandpa.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0,
+          0.6
+        ],
+        [
+          "creak",
+          0.3,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "A giant frown came down to the window.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.6
+        ],
+        [
+          "growl",
+          0.3,
+          0.9
+        ],
+        [
+          "boom",
+          0.65,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "It opened its mouth. \"Why?\"",
+      "music": "tense",
+      "effects": [
+        [
+          "riser",
+          0,
+          0.6
+        ],
+        [
+          "growl",
+          0.4,
+          0.6
+        ],
+        [
+          "boom",
+          0.62,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "\"Why what?\" I said.",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "\"Why did the chicken get on the train?\"",
+      "music": "epic",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.4
+        ],
+        [
+          "chime",
+          0.35,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "It never wanted us. It wanted the end of the joke!",
+      "music": "epic",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.7
+        ],
+        [
+          "chime",
+          0.4,
+          0.7
+        ],
+        [
+          "steps",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Grandpa smiled. \"Because the road was closed.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "chime",
+          0.1,
+          0.7
+        ],
+        [
+          "swish",
+          0.4,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "The Grump laughed so hard, it rained.",
+      "music": "epic",
+      "effects": [
+        [
+          "boom",
+          0.1,
+          0.7
+        ],
+        [
+          "pop",
+          0.2,
+          0.5
+        ],
+        [
+          "splash",
+          0.45,
+          1
+        ],
+        [
+          "splash",
+          0.7,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "The engine laughed too. So hard, it flew.",
+      "music": "epic",
+      "effects": [
+        [
+          "pop",
+          0.1,
+          0.6
+        ],
+        [
+          "steps",
+          0.1,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.4,
+          1
+        ],
+        [
+          "sparkle",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Now the Grump rides in the last car. It's nearly white.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.6
+        ],
+        [
+          "ding",
+          0.3,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.65,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Last night it whispered, \"I have a joke. Knock, knock.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.5
+        ],
+        [
+          "swish",
+          0.3,
+          0.4
+        ],
+        [
+          "knock",
+          0.72,
+          1
+        ],
+        [
+          "knock",
+          0.84,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "And from under the train, something said, \"Who's there?\"",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.1,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.35,
+          0.9
+        ],
+        [
+          "riser",
+          0.4,
+          0.8
+        ],
+        [
+          "ding",
+          0.62,
+          0.8
+        ]
+      ]
+    }
+  ]
+}

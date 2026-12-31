@@ -1,0 +1,459 @@
+{
+  "title": "Every Grown-Up Freezes at Noon",
+  "description": "At noon, every grown-up in town stops for one minute. Then one day, the minute did not end. #story #animation #plottwist #mystery #storytime",
+  "story": "noon-freeze",
+  "scenes": [
+    {
+      "say": "Every day at noon, the grown-ups freeze.",
+      "music": "playful",
+      "effects": [
+        [
+          "ding",
+          0.05,
+          1
+        ],
+        [
+          "steps",
+          0.35,
+          0.4
+        ],
+        [
+          "ding",
+          0.6,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "For one whole minute. And nobody knows why.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.05,
+          0.5
+        ],
+        [
+          "swish",
+          0.45,
+          0.6
+        ],
+        [
+          "swish",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But us kids don't freeze. So that minute is ours.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.3,
+          0.6
+        ],
+        [
+          "pop",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "I always put a fish on the mayor. Every single day.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.15,
+          0.6
+        ],
+        [
+          "splash",
+          0.55,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"Why do I smell like fish?\"",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.5
+        ],
+        [
+          "swish",
+          0.3,
+          0.6
+        ],
+        [
+          "pop",
+          0.75,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "But last Friday, the minute didn't end.",
+      "music": "tense",
+      "effects": [
+        [
+          "ding",
+          0.05,
+          0.7
+        ],
+        [
+          "creak",
+          0.2,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.65,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Mom was stuck in the middle of a sneeze.",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.1,
+          0.5
+        ],
+        [
+          "steps",
+          0.3,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Then we heard it. Tick. Tick. Tick.",
+      "music": "tense",
+      "effects": [
+        [
+          "knock",
+          0.42,
+          0.9
+        ],
+        [
+          "knock",
+          0.6,
+          0.9
+        ],
+        [
+          "knock",
+          0.78,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Something tall climbed down from the clock tower.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.8
+        ],
+        [
+          "clang",
+          0.35,
+          0.8
+        ],
+        [
+          "clang",
+          0.7,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "It had clock hands for arms. And no face.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.8
+        ],
+        [
+          "knock",
+          0.4,
+          0.6
+        ],
+        [
+          "riser",
+          0.45,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It was looking for somebody who could still move.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.8
+        ],
+        [
+          "swish",
+          0.5,
+          0.6
+        ],
+        [
+          "knock",
+          0.8,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "So Rosie and I stood very, very still.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.15,
+          0.8
+        ],
+        [
+          "thud",
+          0.5,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.7,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "The fish did not. Splat.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.15,
+          0.5
+        ],
+        [
+          "splash",
+          0.5,
+          1
+        ],
+        [
+          "clang",
+          0.68,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "I ran up the tower stairs. It came right after me.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          1
+        ],
+        [
+          "clang",
+          0.45,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Dead end. It opened its hand.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.1,
+          0.8
+        ],
+        [
+          "gasp",
+          0.2,
+          0.6
+        ],
+        [
+          "creak",
+          0.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "It was holding a tiny gold key.",
+      "music": "epic",
+      "effects": [
+        [
+          "chime",
+          0.05,
+          1
+        ],
+        [
+          "sparkle",
+          0.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"Grown-ups run down,\" it creaked. \"I wind them up. But I'm getting slow.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.7
+        ],
+        [
+          "clang",
+          0.4,
+          0.5
+        ],
+        [
+          "creak",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "That's when I saw the keyhole in the mayor's back.",
+      "music": "epic",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.6
+        ],
+        [
+          "sparkle",
+          0.45,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.7,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "So I turned the key. Click. And everybody woke up.",
+      "music": "epic",
+      "effects": [
+        [
+          "creak",
+          0.2,
+          0.8
+        ],
+        [
+          "ding",
+          0.62,
+          0.9
+        ],
+        [
+          "chime",
+          0.68,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "Mom finished her sneeze. The mayor said, \"Why do I smell like fish?\"",
+      "music": "playful",
+      "effects": [
+        [
+          "splash",
+          0.18,
+          0.8
+        ],
+        [
+          "pop",
+          0.25,
+          0.6
+        ],
+        [
+          "swish",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Now noon is my job. Kids never need winding.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.7
+        ],
+        [
+          "chime",
+          0.1,
+          0.6
+        ],
+        [
+          "wind",
+          0.5,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "But yesterday at noon, I called Rosie. And she didn't move.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.2,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.5,
+          0.9
+        ],
+        [
+          "riser",
+          0.55,
+          0.7
+        ],
+        [
+          "ding",
+          0.88,
+          0.7
+        ]
+      ]
+    }
+  ]
+}
