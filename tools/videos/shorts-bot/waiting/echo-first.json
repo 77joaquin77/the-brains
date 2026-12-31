@@ -1,0 +1,495 @@
+{
+  "title": "My Echo Talks Before I Do",
+  "description": "The jungle says it first, in my voice. Then it said, run. #story #animation #jungle #plottwist #storytime",
+  "story": "echo-first",
+  "scenes": [
+    {
+      "say": "I heard my echo before I said anything.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.5
+        ],
+        [
+          "chime",
+          0.3,
+          0.6
+        ],
+        [
+          "swish",
+          0.45,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "\"Ouch,\" said the jungle, in my voice. Then I hit my toe.",
+      "music": "playful",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.6
+        ],
+        [
+          "swish",
+          0.15,
+          0.5
+        ],
+        [
+          "thud",
+          0.58,
+          0.9
+        ],
+        [
+          "pop",
+          0.68,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "\"It echoes backwards,\" said my aunt.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.2,
+          0.4
+        ],
+        [
+          "swish",
+          0.45,
+          0.4
+        ],
+        [
+          "ding",
+          0.6,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "\"Yum, banana,\" it said. A banana fell on my head.",
+      "music": "playful",
+      "effects": [
+        [
+          "chime",
+          0.05,
+          0.5
+        ],
+        [
+          "swish",
+          0.4,
+          0.5
+        ],
+        [
+          "knock",
+          0.56,
+          0.9
+        ],
+        [
+          "chomp",
+          0.78,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "\"Bad kitty!\" it said. But we don't have a kitty.",
+      "music": "playful",
+      "effects": [
+        [
+          "chime",
+          0.03,
+          0.5
+        ],
+        [
+          "swish",
+          0.1,
+          0.4
+        ],
+        [
+          "pop",
+          0.52,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then it screamed. \"Run!\"",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.1,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.18,
+          0.9
+        ],
+        [
+          "wind",
+          0.3,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "We looked at the bushes. The bushes looked back.",
+      "music": "tense",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.5
+        ],
+        [
+          "heartbeat",
+          0.2,
+          0.6
+        ],
+        [
+          "pop",
+          0.56,
+          0.7
+        ],
+        [
+          "growl",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Out came a stone cat, as big as a truck.",
+      "music": "tense",
+      "effects": [
+        [
+          "crack",
+          0.02,
+          0.7
+        ],
+        [
+          "boom",
+          0.25,
+          0.9
+        ],
+        [
+          "boom",
+          0.55,
+          1.0
+        ]
+      ]
+    },
+    {
+      "say": "\"Run!\" I yelled. Right on time.",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.03,
+          0.6
+        ],
+        [
+          "steps",
+          0.34,
+          0.9
+        ],
+        [
+          "boom",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "I listened for my next echo.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0.0,
+          0.8
+        ],
+        [
+          "steps",
+          0.1,
+          0.8
+        ],
+        [
+          "wind",
+          0.2,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "There wasn't one. Not a single sound.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.4
+        ],
+        [
+          "heartbeat",
+          0.4,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Was I never going to talk again?",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.4
+        ],
+        [
+          "heartbeat",
+          0.2,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "We hid in a cave. It had no way out.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.8
+        ],
+        [
+          "thud",
+          0.53,
+          0.8
+        ],
+        [
+          "knock",
+          0.65,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The green eyes came closer.",
+      "music": "tense",
+      "effects": [
+        [
+          "growl",
+          0.1,
+          0.8
+        ],
+        [
+          "boom",
+          0.35,
+          0.7
+        ],
+        [
+          "boom",
+          0.75,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Then I saw a hole in the wall. It was shaped like an ear.",
+      "music": "epic",
+      "effects": [
+        [
+          "riser",
+          0.05,
+          0.5
+        ],
+        [
+          "chime",
+          0.3,
+          0.7
+        ],
+        [
+          "sparkle",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I looked in. I saw me, this morning.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.5
+        ],
+        [
+          "sparkle",
+          0.25,
+          0.6
+        ],
+        [
+          "steps",
+          0.4,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "The jungle never made those echoes. I did.",
+      "music": "epic",
+      "effects": [
+        [
+          "heartbeat",
+          0.05,
+          0.6
+        ],
+        [
+          "ding",
+          0.5,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "So I shouted into it. \"Ouch! Yum, banana! Run!\"",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.33,
+          0.8
+        ],
+        [
+          "whoosh",
+          0.52,
+          0.8
+        ],
+        [
+          "boom",
+          0.78,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "One left. I turned around. \"Bad kitty!\"",
+      "music": "epic",
+      "effects": [
+        [
+          "swish",
+          0.2,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.05,
+          0.6
+        ],
+        [
+          "zap",
+          0.52,
+          0.7
+        ],
+        [
+          "whoosh",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "And the cat sat down. Boom.",
+      "music": "playful",
+      "effects": [
+        [
+          "boom",
+          0.4,
+          1.0
+        ],
+        [
+          "pop",
+          0.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "It purred all the way to our boat.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0.0,
+          0.5
+        ],
+        [
+          "growl",
+          0.1,
+          0.4
+        ],
+        [
+          "chime",
+          0.4,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then the jungle spoke again. My voice. But very old.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.7
+        ],
+        [
+          "heartbeat",
+          0.3,
+          0.6
+        ],
+        [
+          "riser",
+          0.45,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "\"Whatever you do,\" it said, \"don't take the cat home.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0.0,
+          0.4
+        ],
+        [
+          "swish",
+          0.4,
+          0.5
+        ],
+        [
+          "ding",
+          0.66,
+          0.8
+        ],
+        [
+          "splash",
+          0.7,
+          0.4
+        ]
+      ]
+    }
+  ]
+}

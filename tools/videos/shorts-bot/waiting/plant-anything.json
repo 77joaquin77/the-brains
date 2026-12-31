@@ -1,0 +1,485 @@
+{
+  "title": "Never Plant a Toy on Our Farm",
+  "description": "On this farm, anything you put in the ground will grow. Anything. #story #animation #farm #plottwist #storytime",
+  "story": "plant-anything",
+  "scenes": [
+    {
+      "say": "Whatever you plant on our farm, it grows.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0.15,
+          0.5
+        ],
+        [
+          "thud",
+          0.32,
+          0.5
+        ],
+        [
+          "pop",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Plant a sock, get a sock tree.",
+      "music": "playful",
+      "effects": [
+        [
+          "riser",
+          0.05,
+          0.5
+        ],
+        [
+          "pop",
+          0.4,
+          0.9
+        ],
+        [
+          "swish",
+          0.65,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Plant a spoon, get a spoon bush. Bad for hugs.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.12,
+          0.6
+        ],
+        [
+          "steps",
+          0.2,
+          0.5
+        ],
+        [
+          "clang",
+          0.7,
+          0.8
+        ],
+        [
+          "gasp",
+          0.78,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "I asked Grandma for my baby photo once. She showed me a flowerpot.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.4
+        ],
+        [
+          "swish",
+          0.5,
+          0.6
+        ],
+        [
+          "ding",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "Grandma needs new glasses.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0.3,
+          0.5
+        ],
+        [
+          "thud",
+          0.5,
+          0.5
+        ],
+        [
+          "pop",
+          0.75,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "She only has one rule. \"Never plant a toy.\"",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.35,
+          0.5
+        ],
+        [
+          "swish",
+          0.5,
+          0.5
+        ],
+        [
+          "thud",
+          0.62,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But little Sam next door doesn't do rules.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.1,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "He planted his dinosaur.",
+      "music": "tense",
+      "effects": [
+        [
+          "pop",
+          0.12,
+          0.6
+        ],
+        [
+          "thud",
+          0.45,
+          0.8
+        ],
+        [
+          "thud",
+          0.62,
+          0.8
+        ],
+        [
+          "thud",
+          0.8,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "That night, the whole house shook. Even the photo.",
+      "music": "tense",
+      "effects": [
+        [
+          "boom",
+          0.1,
+          0.9
+        ],
+        [
+          "creak",
+          0.4,
+          0.8
+        ],
+        [
+          "boom",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "In the morning, our barn was walking.",
+      "music": "tense",
+      "effects": [
+        [
+          "thud",
+          0.1,
+          0.9
+        ],
+        [
+          "creak",
+          0.35,
+          0.8
+        ],
+        [
+          "thud",
+          0.6,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "It was on the dinosaur's head. Like a hat.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.5
+        ],
+        [
+          "boom",
+          0.45,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "It ate the corn. It ate the sock tree. Then it saw Sam.",
+      "music": "tense",
+      "effects": [
+        [
+          "chomp",
+          0.18,
+          1
+        ],
+        [
+          "chomp",
+          0.5,
+          1
+        ],
+        [
+          "growl",
+          0.75,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "I ran in front. \"Stop!\" I yelled.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.15,
+          0.8
+        ],
+        [
+          "thud",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "And it stopped. Just like that.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.7
+        ],
+        [
+          "thud",
+          0.3,
+          0.8
+        ],
+        [
+          "heartbeat",
+          0.55,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "\"Sit,\" I said. It sat. On the tractor.",
+      "music": "epic",
+      "effects": [
+        [
+          "thud",
+          0.4,
+          0.6
+        ],
+        [
+          "boom",
+          0.52,
+          1
+        ],
+        [
+          "clang",
+          0.7,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Then I looked around. All the corn was sitting, too.",
+      "music": "epic",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.6
+        ],
+        [
+          "swish",
+          0.3,
+          0.7
+        ],
+        [
+          "swish",
+          0.55,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "\"Grandma,\" I said. \"Why do plants listen to me?\"",
+      "music": "epic",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.4
+        ],
+        [
+          "swish",
+          0.55,
+          0.5
+        ],
+        [
+          "heartbeat",
+          0.65,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "She got out that photo again. The pot had a label.",
+      "music": "epic",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "riser",
+          0.3,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "It was my name. Daisy.",
+      "music": "epic",
+      "effects": [
+        [
+          "gasp",
+          0.1,
+          0.9
+        ],
+        [
+          "chime",
+          0.35,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "\"I was lonely,\" said Grandma. \"So I planted my favorite hat.\"",
+      "music": "epic",
+      "effects": [
+        [
+          "thud",
+          0.3,
+          0.4
+        ],
+        [
+          "pop",
+          0.58,
+          0.9
+        ],
+        [
+          "sparkle",
+          0.65,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "So that's why it never comes off.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0.15,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.45,
+          0.6
+        ],
+        [
+          "pop",
+          0.8,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Then I looked at the photo again. There were two pots.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.1,
+          0.8
+        ],
+        [
+          "riser",
+          0.35,
+          0.7
+        ],
+        [
+          "thud",
+          0.78,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "\"Grandma,\" I said. \"What did you plant in the other one?\"",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.05,
+          0.8
+        ],
+        [
+          "steps",
+          0.68,
+          0.9
+        ],
+        [
+          "whoosh",
+          0.72,
+          0.6
+        ],
+        [
+          "gasp",
+          0.85,
+          0.7
+        ]
+      ]
+    }
+  ]
+}
