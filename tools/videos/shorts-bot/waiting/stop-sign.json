@@ -1,0 +1,45 @@
+{
+  "title": "Why Did Stop Signs Used To Be Yellow?",
+  "description": "Red was the obvious colour. It just didn't last.",
+  "palette": "night",
+  "sources": [
+    "https://mutcd.fhwa.dot.gov/kno-history.htm",
+    "https://99percentinvisible.org/article/red-white-sometimes-blue-how-safety-shaped-the-octagonal-stop-sign/",
+    "https://en.wikipedia.org/wiki/Stop_sign"
+  ],
+  "inspired_by": [
+    "https://mutcd.fhwa.dot.gov/kno-history.htm"
+  ],
+  "scenes": [
+    {
+      "say": "For about thirty years, American stop signs were yellow.",
+      "title": "This was real",
+      "svg": "<rect x=\"485\" y=\"560\" width=\"30\" height=\"220\" rx=\"0\" fill=\"var(--ink)\" /><g><g class=\"pop\" style=\"--d:0s\"><polygon points=\"740,439 599,580 401,580 260,439 260,241 401,100 599,100 740,241\" fill=\"var(--ink)\" /><polygon points=\"721,432 592,561 408,561 279,432 279,248 408,119 592,119 721,248\" fill=\"#ffd21f\" /><text x=\"500\" y=\"392.0\" font-size=\"150.79999999999998\" text-anchor=\"middle\" fill=\"#111\">STOP</text></g></g>"
+    },
+    {
+      "say": "Red would have made more sense. It already meant stop on traffic lights.",
+      "title": "Red made sense",
+      "svg": "<rect x=\"370\" y=\"60\" width=\"260\" height=\"660\" rx=\"60\" fill=\"var(--panel)\" /><circle cx=\"500\" cy=\"190\" r=\"88\" fill=\"#d3202f\" class=\"pulse\"/><circle cx=\"500\" cy=\"390\" r=\"88\" fill=\"#ffd21f\" opacity=\".25\"/><circle cx=\"500\" cy=\"590\" r=\"88\" fill=\"#3ecf6b\" opacity=\".25\"/>"
+    },
+    {
+      "say": "But back then, red paint faded in the sun. And it was hard to see at night.",
+      "title": "Red didn't last",
+      "svg": "<polygon points=\"446,503 343,606 197,606 94,503 94,357 197,254 343,254 446,357\" fill=\"var(--ink)\" /><polygon points=\"431,497 337,591 203,591 109,497 109,363 203,269 337,269 431,363\" fill=\"#d3202f\" /><text x=\"270\" y=\"468.0\" font-size=\"110.19999999999999\" text-anchor=\"middle\" fill=\"#fff\">STOP</text><g transform=\"translate(470 430) rotate(0)\"><g class=\"slide\" style=\"--d:0.5s\"><line x1=\"0\" y1=\"0\" x2=\"65\" y2=\"0\" stroke=\"var(--ink)\" stroke-width=\"18\" stroke-linecap=\"round\"/><polygon points=\"95,0 49,-32 49,32\" fill=\"var(--ink)\"/></g></g><g><g class=\"pop\" style=\"--d:0.9s\"><polygon points=\"936,503 833,606 687,606 584,503 584,357 687,254 833,254 936,357\" fill=\"var(--ink)\" /><polygon points=\"921,497 827,591 693,591 599,497 599,363 693,269 827,269 921,363\" fill=\"#c99a9d\" /><text x=\"760\" y=\"468.0\" font-size=\"110.19999999999999\" text-anchor=\"middle\" fill=\"#e9d5d6\">STOP</text></g></g><g><g class=\"pulse\" style=\"--d:0s\"><circle cx=\"500\" cy=\"130\" r=\"60\" fill=\"#ffd21f\" /></g></g>"
+    },
+    {
+      "say": "So in the twenties, they picked yellow with black letters.",
+      "title": "They chose yellow",
+      "svg": "<g><g class=\"float\" style=\"--d:0s\"><polygon points=\"749,503 603,649 397,649 251,503 251,297 397,151 603,151 749,297\" fill=\"var(--ink)\" /><polygon points=\"729,495 595,629 405,629 271,495 271,305 405,171 595,171 729,305\" fill=\"#ffd21f\" /><text x=\"500\" y=\"454.0\" font-size=\"156.6\" text-anchor=\"middle\" fill=\"#111\">STOP</text></g></g>"
+    },
+    {
+      "say": "Then a better red came along. One that didn't fade.",
+      "title": "A better red",
+      "svg": "<rect x=\"330\" y=\"250\" width=\"340\" height=\"420\" rx=\"24\" fill=\"#d3202f\" /><rect x=\"300\" y=\"210\" width=\"400\" height=\"70\" rx=\"18\" fill=\"var(--ink)\" /><text x=\"500\" y=\"500\" font-size=\"92\" text-anchor=\"middle\" fill=\"#fff\">RED</text><path d=\"M 390 210 q 110 -150 220 0\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"  />"
+    },
+    {
+      "say": "In 1954, the rules changed. Stop signs turned red, and they stayed that way.",
+      "title": "1954",
+      "svg": "<rect x=\"485\" y=\"560\" width=\"30\" height=\"220\" rx=\"0\" fill=\"var(--ink)\" /><g><g class=\"pop\" style=\"--d:0.3s\"><polygon points=\"740,439 599,580 401,580 260,439 260,241 401,100 599,100 740,241\" fill=\"var(--ink)\" /><polygon points=\"721,432 592,561 408,561 279,432 279,248 408,119 592,119 721,248\" fill=\"#d3202f\" /><text x=\"500\" y=\"392.0\" font-size=\"150.79999999999998\" text-anchor=\"middle\" fill=\"#fff\">STOP</text></g></g>"
+    }
+  ]
+}

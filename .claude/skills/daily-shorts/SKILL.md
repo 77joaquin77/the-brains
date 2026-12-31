@@ -54,7 +54,7 @@ an MP3, `make.py` uses a free voice: only for private timing checks, never to po
 - One credit per character, about 450 a video. Check `account_get_usage` first, and
   finish the script and drawings before recording; a second take is charged again.
 - Not enough characters: make only as many videos as the characters cover. For the
-  rest, prepare fact-checked scripts and drawings, and tell the owner they are waiting
+  rest, save fact-checked scripts in `tools/videos/shorts-bot/waiting/` and tell the owner they are waiting
   for characters. Never swap in another voice, copy the ElevenLabs voice into another
   tool, or buy anything without the owner's yes.
 
