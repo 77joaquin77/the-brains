@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Shopify + CJdropshipping bot. Commands: orders | sync | import <CJ product id>.
+"""Shopify + CJdropshipping bot. Commands: orders | sync | pick | import <CJ product id>.
 
 MODE=practice (default) only reports what it would do. MODE=sandbox runs Shopify
 test orders through CJ's fake payments. MODE=live spends real money.
-import works in every mode and only ever creates a draft product.
+pick and import work in every mode and only ever create draft products.
 Progress is stored as tags on the Shopify order, so the bot needs no database.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -38,6 +39,8 @@ VARIANTS = """query($after: String) { productVariants(first: 50, after: $after, 
   nodes { id sku price product { id title }
     inventoryItem { id tracked inventoryLevels(first: 1) { nodes {
       location { id } quantities(names: ["available"]) { quantity } } } } } } }"""
+PRODUCTS = """query($after: String) { products(first: 100, after: $after, query: "tag:cj-bot") {
+  pageInfo { hasNextPage endCursor } nodes { id tags } } }"""
 LOCATION = "{ locations(first: 1) { nodes { id } } }"
 CURRENCY = "{ shop { currencyCode } }"
 TAGS_ADD = "mutation($id: ID!, $tags: [String!]!) { tagsAdd(id: $id, tags: $tags) { userErrors { message } } }"
@@ -50,6 +53,14 @@ SET_PRICE = """mutation($productId: ID!, $variants: [ProductVariantsBulkInput!]!
   productVariantsBulkUpdate(productId: $productId, variants: $variants) { userErrors { message } } }"""
 PRODUCT_SET = """mutation($input: ProductSetInput!) { productSet(synchronous: true, input: $input) {
   product { id title } userErrors { message } } }"""
+
+# Never picked: famous brands (counterfeit risk) and goods Shopify, card processors or ad platforms restrict.
+BLOCKED = re.compile(r"""\b(nike|adidas|gucci|chanel|prada|dior|louis\ vuitton|rolex|supreme|apple|airpods?|iphone|samsung
+    |disney|marvel|pokemon|pikachu|hello\ kitty|sanrio|stanley|dyson|lego|barbie|labubu|stitch|nfl|nba|fifa
+    |vapes?|e-?cigarettes?|tobacco|cbd|hemp|knife|knives|daggers?|swords?|guns?|ammo|tasers?|stun|pepper\ spray
+    |supplements?|pills?|capsules?|slimming|weight\ loss|medical|sex|sexy|erotic|adult\ toys?|lock\ ?pick
+    |car\ seats?|cribs?|baby\ sleep\w*)\b""", re.I | re.X)
+PICK_PRICE = (Decimal(15), Decimal(80))  # USD selling price: enough margin to advertise, still an impulse buy
 
 
 class ApiError(Exception):
@@ -136,7 +147,7 @@ class CJ:
         for attempt in range(4):
             time.sleep(1.1 if attempt == 0 else 5 * attempt)  # CJ's basic tier allows one request per second
             r = http(method, url, self.headers, body, retry)
-            if r.get("code") == 200 and r.get("result", r.get("success")) is True:
+            if r.get("code") in (0, 200) and r.get("result", r.get("success")) is True:
                 return r["data"]
             busy = r.get("code") in CJ_BUSY
             if not (busy and retry):
@@ -208,6 +219,16 @@ class CJ:
     def product(self, pid):
         return self.call("GET", "product/query", pid=pid)
 
+    def search(self, **filters):
+        r = self.call("GET", "product/listV2", size=100, **filters)
+        return [p for block in r.get("content") or [] for p in block.get("productList") or []]
+
+    def rating(self, pid):
+        """(average score, number of reviews) from the first 50 reviews"""
+        r = self.call("GET", "product/productComments", pid=pid, pageSize=50)
+        scores = [int(x["score"]) for x in (r or {}).get("list") or [] if x.get("score")]
+        return (sum(scores) / len(scores) if scores else 0), len(scores)
+
 
 def reasons(r):
     tips = [x.get("completeTip") or x.get("simpleTip") or "" for o in r.get("interceptOrders") or []
@@ -225,6 +246,8 @@ def config(env):
         "origin": env.get("SHIP_FROM") or "CN",
         "dest": env.get("SHIP_TO") or "US",  # only used to estimate shipping when pricing
         "max_days": int(env.get("MAX_SHIP_DAYS") or "20"),
+        "niche": [w.strip() for w in (env.get("NICHE") or "").split(",") if w.strip()],
+        "picks": int(env.get("PICKS") or "3"),
     }
     if c["mode"] not in ("practice", "sandbox", "live"):
         raise SystemExit("Bad settings: MODE must be practice, sandbox or live")
@@ -426,8 +449,63 @@ def run_sync(shop, cj, c):
     return alerts
 
 
+def heat(p, now):
+    """How fast other sellers are adding this product. Favours rising products over old, saturated ones."""
+    age_days = max(0, now - (p.get("createAt") or 0) / 1000) / 86400
+    return (p.get("listedNum") or 0) / (age_days + 30)
+
+
+def run_pick(shop, cj, c):
+    """Find products other sellers are adding fast, that also ship in time, sell at a healthy price and review well."""
+    have = {t[len("cj-pid:"):] for p in shop.pages(PRODUCTS, "products") for t in p["tags"] if t.startswith("cj-pid:")}
+    filters = {"countryCode": c["origin"], "startWarehouseInventory": 100, "orderBy": 1, "sort": "desc"}
+    searches = [{"keyWord": word} for word in c["niche"]] or [{"productFlag": 0, "page": n} for n in (1, 2, 3)]
+    found = {p["id"]: p for s in searches for p in cj.search(**filters, **s)}
+    now = time.time()
+    ranked = sorted((p for p in found.values() if p["id"] not in have and p.get("nameEn") and not BLOCKED.search(p["nameEn"])
+                     and not p.get("customization") and not p.get("isPersonalized")),
+                    key=lambda p: heat(p, now), reverse=True)
+    print(f"{len(found)} products found, {len(ranked)} worth checking")
+    picked, categories = [], set()
+    for p in ranked[:40]:
+        if len(picked) == c["picks"]:
+            break
+        if p.get("categoryId") in categories:
+            continue  # one per category, otherwise every pick is the same gadget
+        try:
+            score, reviews = cj.rating(p["id"])
+            if reviews >= 3 and score < 4:
+                print(f"passed on {p['nameEn']}: rated {score:.1f}/5")
+                continue
+            detail = cj.product(p["id"])
+            if not 1 <= len(detail["variants"]) <= 50:
+                continue
+            first = detail["variants"][0]
+            freight = cj.freight({first["vid"]: 1}, c["origin"], c["dest"], c["max_days"])
+            if not freight:
+                continue
+            price = retail(Decimal(str(first["variantSellPrice"])) + freight[1], c) / c["rate"]
+            if not PICK_PRICE[0] <= price <= PICK_PRICE[1]:
+                continue
+            import_product(shop, cj, c, detail)
+        except Exception as e:  # one odd listing must not stop the search
+            print(f"skipped {p['nameEn']}: {type(e).__name__}: {e}")
+            continue
+        picked.append(p)
+        categories.add(p.get("categoryId"))
+        rated = f"rated {score:.1f}/5 by {reviews}" if reviews else "no reviews yet"
+        print(f"PICK: {p['nameEn']} - {p.get('listedNum') or 0} sellers list it, {rated}, sells for about ${price:.2f}")
+    if not picked:
+        return ["no product passed every check this time. Try other NICHE words"]
+    return [f"{len(picked)} new picks are waiting as drafts in Shopify. Set the ones you like to Active, archive the rest"]
+
+
 def run_import(shop, cj, c, pid):
-    p = cj.product(pid)
+    import_product(shop, cj, c, cj.product(pid))
+    return []
+
+
+def import_product(shop, cj, c, p):
     location = shop.gql(LOCATION)["locations"]["nodes"][0]["id"]
     variants, names = [], set()
     for v in p["variants"]:
@@ -448,19 +526,19 @@ def run_import(shop, cj, c, pid):
             "inventoryQuantities": [{"locationId": location, "name": "available",
                                      "quantity": stock}]})
     if not variants:
-        raise SystemExit("No variant of this product can be shipped within your limits")
+        raise ApiError("no variant of this product can be shipped within your limits")
     images = p.get("productImageSet") or []
     product = shop.gql(PRODUCT_SET, input={
         "title": p["productNameEn"], "descriptionHtml": p.get("description") or "", "status": "DRAFT",
+        "tags": ["cj-bot", f"cj-pid:{p['pid']}"],
         "files": [{"originalSource": u, "contentType": "IMAGE"} for u in images],
         "productOptions": [{"name": "Style", "values": [{"name": v["optionValues"][0]["name"]} for v in variants]}],
         "variants": variants})["productSet"]["product"]
     print(f"Draft created: {product['title']} ({len(variants)} variants). Review it in Shopify, then set it to Active.")
-    return []
 
 
 def main(argv, env):
-    if argv not in (["orders"], ["sync"]) and not (len(argv) == 2 and argv[0] == "import"):
+    if argv not in (["orders"], ["sync"], ["pick"]) and not (len(argv) == 2 and argv[0] == "import"):
         raise SystemExit(__doc__)
     missing = [k for k in ("SHOPIFY_STORE", "SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET", "CJ_API_KEY") if not env.get(k)]
     if missing:
@@ -470,7 +548,7 @@ def main(argv, env):
     if shop.gql(CURRENCY)["shop"]["currencyCode"] != "USD" and not env.get("USD_RATE"):
         raise SystemExit("Your store is not in USD: set USD_RATE (how much of your currency equals 1 USD)")
     cj = CJ(env["CJ_API_KEY"])
-    alerts = {"orders": run_orders, "sync": run_sync, "import": run_import}[argv[0]](shop, cj, c, *argv[1:])
+    alerts = {"orders": run_orders, "sync": run_sync, "pick": run_pick, "import": run_import}[argv[0]](shop, cj, c, *argv[1:])
     for a in alerts:
         print("NEEDS YOU:", a)
     return 1 if alerts else 0  # a failed run is what makes GitHub email you

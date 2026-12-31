@@ -3,11 +3,12 @@ on:
   schedule:
     - cron: "13,43 * * * *" # orders and tracking
     - cron: "27 5 * * *" # stock and prices
+    - cron: "17 4 * * 1" # new product picks, Mondays
   workflow_dispatch:
     inputs:
       command:
         type: choice
-        options: [orders, sync, import]
+        options: [orders, sync, pick, import]
       product_id:
         description: CJ product id (import only)
 permissions:
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 bot.py "$COMMAND" ${PRODUCT_ID:+"$PRODUCT_ID"}
         env:
-          COMMAND: ${{ inputs.command || (github.event.schedule == '27 5 * * *' && 'sync') || 'orders' }}
+          COMMAND: ${{ inputs.command || (github.event.schedule == '27 5 * * *' && 'sync') || (github.event.schedule == '17 4 * * 1' && 'pick') || 'orders' }}
           PRODUCT_ID: ${{ inputs.product_id }}
           SHOPIFY_STORE: ${{ vars.SHOPIFY_STORE }}
           SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
@@ -36,4 +37,6 @@ jobs:
           USD_RATE: ${{ vars.USD_RATE }}
           SHIP_FROM: ${{ vars.SHIP_FROM }}
           SHIP_TO: ${{ vars.SHIP_TO }}
+          NICHE: ${{ vars.NICHE }}
+          PICKS: ${{ vars.PICKS }}
           MAX_SHIP_DAYS: ${{ vars.MAX_SHIP_DAYS }}

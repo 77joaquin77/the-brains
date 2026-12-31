@@ -34,11 +34,12 @@ def order(**changes):
 
 
 class FakeShop:
-    def __init__(self, *orders, variants=()):
-        self.orders, self.variants, self.calls, self.fail_tag = orders, variants, [], False
+    def __init__(self, *orders, variants=(), products=()):
+        self.lists = {"orders": orders, "productVariants": variants, "products": products}
+        self.orders, self.calls, self.fail_tag = orders, [], False
 
     def pages(self, query, field):
-        return iter(self.orders if field == "orders" else self.variants)
+        return iter(self.lists[field])
 
     def gql(self, query, **v):
         if query == bot.ORDER:
@@ -60,6 +61,7 @@ class FakeCJ:
     def __init__(self):
         self.balance, self.price, self.stock, self.bill = 100, 10, 50, 25.0
         self.orders, self.charged, self.lose_pay_reply, self.block = {}, [], False, False
+        self.catalog, self.scores = [], {}
 
     def __call__(self, method, url, headers=None, body=None, retry=False, form=False):
         path = url.split("/v1/")[1].split("?")[0]
@@ -78,8 +80,15 @@ class FakeCJ:
                        {"logisticAging": "7-12", "logisticPrice": 5, "logisticName": "Packet"},
                        {"logisticAging": "2-4", "logisticPrice": 20, "logisticName": "Express"}])
         if path == "product/query":
-            return ok({"productNameEn": "Lamp", "productImageSet": ["https://x/1.jpg"], "variants": [
-                {"vid": "v1", "variantKey": "Black"}, {"vid": "v2", "variantKey": "Black"}]})
+            pid = url.split("pid=")[1]
+            return ok({"pid": pid, "productNameEn": "Lamp", "productImageSet": ["https://x/1.jpg"], "variants": [
+                {"vid": "v1", "variantKey": "Black", "variantSellPrice": self.price},
+                {"vid": "v2", "variantKey": "Black", "variantSellPrice": self.price}]})
+        if path == "product/listV2":
+            return ok({"content": [{"productList": self.catalog}]})
+        if path == "product/productComments":  # this endpoint reports success as code 0
+            scores = self.scores.get(url.split("pid=")[1].split("&")[0], [])
+            return {"success": True, "code": 0, "data": {"list": [{"score": str(n)} for n in scores]}}
         if path == "shopping/order/createOrderV2":
             o = self.orders.setdefault(body["orderNumber"], {
                 "orderId": "SD1", "orderStatus": "CREATED", "cjOrderId": None, "trackNumber": None,
@@ -275,6 +284,45 @@ class BotTest(unittest.TestCase):
         self.assertEqual([v["sku"] for v in product["variants"]], ["CJ-v1", "CJ-v2"])
         self.assertEqual([v["name"] for v in product["productOptions"][0]["values"]], ["Black", "Black v2"])
         self.assertEqual(product["variants"][0]["price"], "30.99")
+
+    def candidate(self, pid, listed=100, days_old=10, **changes):
+        return {"id": pid, "nameEn": "Item " + pid, "listedNum": listed, "categoryId": "cat-" + pid,
+                "createAt": (bot.time.time() - days_old * 86400) * 1000, **changes}
+
+    def picks(self, shop=None, **env):
+        shop = shop or FakeShop()
+        alerts = self.run_bot(shop, "practice", bot.run_pick, **env)
+        products = [v["input"] for q, v in shop.calls if q == bot.PRODUCT_SET]
+        self.assertTrue(all(p["status"] == "DRAFT" for p in products))
+        return [p["tags"][1] for p in products], alerts
+
+    def test_pick_prefers_rising_products_and_filters_bad_ones(self):
+        self.cj.catalog = [
+            self.candidate("saturated", 900, days_old=2000), self.candidate("rising", 400), self.candidate("ok", 200),
+            self.candidate("hated", 999), self.candidate("brand", 999, nameEn="Nike style shoes"),
+            self.candidate("owned", 999), self.candidate("custom", 999, customization=1),
+            self.candidate("twin", 300, categoryId="cat-rising"), self.candidate("extra", 5),
+            self.candidate("nameless", 999, nameEn=None), self.candidate("odd", 999)]
+        self.cj.scores = {"odd": ["?"], "hated": [1, 2, 5], "rising": [5, 4, 5]}
+        shop = FakeShop(products=[{"id": "x", "tags": ["cj-bot", "cj-pid:owned"]}])
+        got, alerts = self.picks(shop)
+        self.assertEqual(got, ["cj-pid:rising", "cj-pid:ok", "cj-pid:saturated"])
+        self.assertIn("3 new picks", alerts[0])
+
+    def test_pick_respects_price_range_and_reports_nothing_found(self):
+        self.cj.catalog = [self.candidate("a")]
+        self.cj.price = 90
+        got, alerts = self.picks()
+        self.assertEqual(got, [])
+        self.assertIn("no product passed", alerts[0])
+        self.cj.price = 10
+        self.assertEqual(self.picks(PICKS="1", NICHE="lamp, dog toy")[0], ["cj-pid:a"])
+
+    def test_blocked_words_match_whole_words_only(self):
+        for bad in ("Pokemon Plush", "Folding KNIFE", "Weight Loss Belt", "Lock Pick Set"):
+            self.assertTrue(bot.BLOCKED.search(bad), bad)
+        for fine in ("Pineapple Lamp", "Pillow", "Stunning Vase", "Sunglasses"):
+            self.assertFalse(bot.BLOCKED.search(fine), fine)
 
     def test_settings(self):
         for bad in ({"MODE": "yes"}, {"MIN_MARGIN": "1"}, {"MARKUP": "1"}, {"USD_RATE": "0"}):

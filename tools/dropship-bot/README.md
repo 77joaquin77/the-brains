@@ -4,9 +4,10 @@ Runs in the cloud on GitHub, so your computer can be off.
 
 - **Every 30 minutes:** buys new paid orders from CJ with your CJ balance, and sends customers their tracking numbers.
 - **Once a day:** copies CJ stock to Shopify, and raises a price if CJ's cost has eaten your margin. It never lowers prices.
-- **When you ask:** imports a CJ product as a draft for you to review.
+- **Every Monday:** picks 3 promising products and adds them as drafts for you to approve.
+- **When you ask:** imports a specific CJ product as a draft for you to review.
 
-It does not choose products, advertise, answer customers or handle refunds.
+It does not advertise, answer customers or handle refunds.
 If you refund or cancel after CJ has been paid, cancel it in CJ yourself.
 
 ## Setup
@@ -23,11 +24,26 @@ If you refund or cancel after CJ has been paid, cancel it in CJ yourself.
    - Secrets: `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, `CJ_API_KEY`
    - Variables: `SHOPIFY_STORE` (like `my-store.myshopify.com`), plus any settings below
 
+## How it picks products
+
+It searches CJ's trending products (or your `NICHE` words) and ranks them by how fast other sellers are adding them,
+so rising products beat old, saturated ones. It then drops anything that:
+
+- is rated under 4/5 (when it has at least 3 reviews)
+- cannot arrive within `MAX_SHIP_DAYS`, or would sell for less than $15 or more than $80
+- names a well-known brand or a restricted type of product (`BLOCKED` in `bot.py`)
+- is already in your store, or is in the same category as another pick from that run
+
+These are good candidates, not guaranteed winners: CJ shares how many sellers list a product, not how many buyers buy it.
+Only your own sales prove a winner. Before setting a pick to Active, check the photos and text for brand names or logos
+the filter missed, and order a sample if you plan to advertise it. **Archive picks you don't want; if you delete them
+the bot may pick them again.**
+
 ## Go live in three steps
 
 Start runs from the repo's Actions tab > dropship-bot > Run workflow.
 
-1. **Practice** (`MODE` not set): run `import` with a CJ product id, review the draft, set it to Active.
+1. **Practice** (`MODE` not set): run `pick` (or `import` with a CJ product id), review the drafts, set the ones you like to Active.
    Run `orders` to see what it would do. Nothing is bought.
 2. **Sandbox** (`MODE` = `sandbox`): turn on Shopify's payment test mode, place a test order, run `orders`.
    It goes through CJ with fake money. Only Shopify test orders are touched.
@@ -43,6 +59,8 @@ To stop everything, delete the `MODE` variable. To cap what can ever be spent, k
 | `MAX_ORDER_COST` | `100` | Hold any order costing you more than this, in USD |
 | `MARKUP` | `2` | Selling price = (product + shipping) x this |
 | `USD_RATE` | `1` | How much of your store's currency equals 1 USD. Required if your store is not in USD |
+| `NICHE` | empty | Words to search when picking, separated by commas, like `dog toy, pet bed`. Empty means anything trending |
+| `PICKS` | `3` | Products to pick each week |
 | `SHIP_FROM` | `CN` | CJ warehouse country |
 | `SHIP_TO` | `US` | Country used to estimate shipping when setting prices |
 | `MAX_SHIP_DAYS` | `20` | Ignore slower shipping methods |
