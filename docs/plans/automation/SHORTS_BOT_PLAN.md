@@ -45,8 +45,8 @@ The owner approved the plan with A.
   project beside it (which cannot render: four of its scene files are missing). It shares no code with the CodeLocal product.
 - One scene layout with a title, captions and one visual: a drawing made for that
   scene, a big number, or comparison bars.
-- Voice: the owner's "youtube bot" ElevenLabs voice, chosen on 2026-12-31. When its
-  characters run out, scripts and drawings wait; no other voice is posted.
+- Voice: Puck, a free voice from Kokoro, an open model that runs locally. The owner chose it
+  on 2026-12-31, after the ElevenLabs characters ran out.
 - `.claude/skills/daily-shorts/`: instructions so Claude can run steps 1 to 6 when asked to
   "make a Short".
 - Tests for the file checks and caption timing, plus one full sample video.

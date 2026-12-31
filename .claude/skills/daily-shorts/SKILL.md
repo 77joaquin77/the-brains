@@ -45,18 +45,13 @@ cd tools/videos/shorts-bot
 ./setup.sh                      # first time in a new container
 .venv/bin/python make.py <script.json> [voice.mp3]
 ```
-Every video uses the owner's voice, "youtube bot" in their ElevenLabs account
-(`voices_list_mine`). They rejected the free voices `am_michael` and `am_eric`. Without
-an MP3, `make.py` uses a free voice: only for private timing checks, never to post.
-- Record the scenes' `say` lines joined with spaces: `creative_generate_speech`,
-  `eleven_v4`, `generations_count: 1`. Save the MP3 from
-  `creative_get_flow_run_status`. `make.py` fits scenes and captions to it.
-- One credit per character, about 450 a video. Check `account_get_usage` first, and
-  finish the script and drawings before recording; a second take is charged again.
-- Not enough characters: make only as many videos as the characters cover. For the
-  rest, save fact-checked scripts in `tools/videos/shorts-bot/waiting/` and tell the owner they are waiting
-  for characters. Never swap in another voice, copy the ElevenLabs voice into another
-  tool, or buy anything without the owner's yes.
+Every video uses the free voice "Puck" (`am_puck`), the default in `make.py`. The owner
+picked it on 2026-12-31. It runs here, with no limit and no cost. Never post another
+voice unless the owner asks; they rejected `am_michael` and `am_eric`. A recording passed
+as the MP3 replaces it. Never copy an ElevenLabs voice into another tool.
+
+`tools/videos/shorts-bot/waiting/` holds checked scripts not yet posted. Use those first,
+and delete each one once it is posted.
 
 Pull a frame from every scene and look at them. Fix overlaps, cut-off text and
 drawings that do not match the words.
