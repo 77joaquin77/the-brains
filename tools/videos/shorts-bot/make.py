@@ -93,7 +93,7 @@ def speak(script):
     for scene in script["scenes"]:
         start, words = samples / rate, []
         for sentence in re.split(r"(?<=[.!?])\s+", scene["say"].strip()):
-            audio, rate = kokoro.create(sentence, voice=script.get("voice", "am_michael"), speed=1.08, lang="en-us")
+            audio, rate = kokoro.create(sentence, voice=script.get("voice", "am_eric"), speed=1.08, lang="en-us")
             words += time_words(sentence, samples / rate, len(audio) / rate)
             pause = np.zeros(int(rate * 0.18), dtype=audio.dtype)
             pieces += [audio, pause]
