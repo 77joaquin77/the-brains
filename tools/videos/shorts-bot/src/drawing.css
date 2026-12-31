@@ -1,0 +1,30 @@
+/* Motion for script drawings. Paused, and moved by the frame time in --t, so every render is identical.
+   Put a class on any shape; style="--d:1s" makes it start one second into the scene. */
+body { margin: 0; }
+.drawing text { font-family: Inter, Arial, sans-serif; font-weight: 800; }
+.drawing :is(.pop, .fade, .rise, .slide, .draw, .spin, .float, .flow, .pulse) {
+  animation-play-state: paused;
+  animation-fill-mode: both;
+  animation-delay: calc(var(--d, 0s) - var(--t));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.drawing .pop { animation-name: pop; animation-duration: 0.45s; }
+.drawing .fade { animation-name: fade; animation-duration: 0.4s; }
+.drawing .rise { animation-name: rise; animation-duration: 0.5s; }
+.drawing .slide { animation-name: slide; animation-duration: 0.5s; }
+/* Shapes with class draw also need pathLength="1". */
+.drawing .draw { stroke-dasharray: 1; animation-name: draw; animation-duration: 0.7s; }
+.drawing .spin { animation-name: spin; animation-duration: 3s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.drawing .float { animation-name: float; animation-duration: 2.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.drawing .flow { stroke-dasharray: 26 22; animation-name: flow; animation-duration: 0.8s; animation-iteration-count: infinite; animation-timing-function: linear; }
+.drawing .pulse { animation-name: pulse; animation-duration: 1.1s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(70px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-90px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-18px); } }
+@keyframes flow { to { stroke-dashoffset: -48; } }
+@keyframes pulse { 50% { transform: scale(1.12); } }

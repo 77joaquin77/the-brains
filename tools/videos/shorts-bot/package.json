@@ -1,0 +1,20 @@
+{
+  "name": "shorts-bot",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "typecheck": "tsc",
+    "test": ".venv/bin/python -m unittest -v test_make.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.553",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.553"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

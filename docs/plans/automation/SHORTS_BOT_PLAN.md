@@ -1,6 +1,9 @@
 # Shorts Bot: short plan
 
-Status: draft, awaiting approval. Nothing is built.
+Status: approach A approved. The video maker is built; posting and the daily schedule
+are not set up yet.
+
+Schedule: five videos a day, at 3 AM, 5 AM, 7 AM, 1 PM and 7 PM in the owner's time zone.
 
 ## Goal
 
@@ -31,16 +34,16 @@ video, then Claude posts it to their YouTube and TikTok.
 | B. AI video clips | Realistic, but about 180 credits per 30 seconds |
 | C. Graphics plus a 4-second AI hook | About 24 credits per video; can be added to A later |
 
-The owner was offered all three and has not picked one. A is the recommendation.
+The owner approved the plan with A.
 
 ## What gets built
 
-- `tools/videos/shorts-bot/`: the video maker, following the existing Remotion
-  project beside it. It shares no code with the CodeLocal product.
-- Four reusable scene types: big hook text, labelled diagram, number or
-  comparison, and closing line. New types are added only when a script needs one.
+- `tools/videos/shorts-bot/`: the video maker, using Remotion like the
+  project beside it (which cannot render: four of its scene files are missing). It shares no code with the CodeLocal product.
+- One scene layout with a title, captions and one visual: a drawing made for that
+  scene, a big number, or comparison bars.
 - Voice: Kokoro, an open voice model that runs locally.
-- A short instruction file so Claude can run steps 1 to 6 when asked to
+- `.claude/skills/daily-shorts/`: instructions so Claude can run steps 1 to 6 when asked to
   "make a Short".
 - Tests for the file checks and caption timing, plus one full sample video.
 
@@ -55,12 +58,12 @@ The owner was offered all three and has not picked one. A is the recommendation.
 
 ## Not in the first version
 
-Automatic posting, a daily schedule, AI video clips, background music, a website.
+Posting without the owner's yes, AI video clips, background music, a website.
 
 ## Build order
 
 1. Voice and captions from a script file.
-2. The four scene types and the one-command MP4.
+2. The scene layout and the one-command MP4.
 3. Checks and tests.
 4. Claude's instructions, then one real Short for the owner to review.
 
@@ -68,9 +71,12 @@ Automatic posting, a daily schedule, AI video clips, background music, a website
 
 - Kokoro installed and spoke a 7-second line in about 2 seconds.
 - ffmpeg produced a 1080x1920 MP4 with that voice.
-- Not tested: rendering with Remotion here, uploading, or posting.
+- The sample script rendered to a 38-second 1080x1920 MP4 with sound and captions.
+- Not tested: uploading, posting, or a scheduled run.
 
 ## Open questions for the owner
 
-- Approve approach A?
-- Is "surprising how-does-that-work facts" the right topic?
+- Which time zone?
+- Privacy, comments, AI label and TikTok music confirmation for the posts?
+- YouTube can remove monetization from channels of near-identical template videos.
+  Is five a day worth that risk from the start?

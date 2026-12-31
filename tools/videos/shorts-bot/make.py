@@ -1,0 +1,160 @@
+"""Turn one script file into a finished vertical Short: make.py script.json"""
+import json
+import os
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FPS = 30
+MIN_SECONDS, MAX_SECONDS = 20, 40
+PALETTES = ("sunset", "ocean", "forest", "candy", "night")
+CHROMIUM = Path("/opt/pw-browsers/chromium")
+
+
+def check_script(script):
+    """Return every problem in the script, so they can all be fixed in one go."""
+    errors = []
+    title = script.get("title", "")
+    if not 1 <= len(title) <= 100 or re.search(r"[<>]", title):
+        errors.append("title must be 1-100 characters without < or >")
+    if not script.get("description"):
+        errors.append("description is missing")
+    if script.get("palette") not in PALETTES:
+        errors.append(f"palette must be one of {', '.join(PALETTES)}")
+    for key in ("sources", "inspired_by"):
+        links = script.get(key) or []
+        if not links or not all(str(link).startswith("https://") for link in links):
+            errors.append(f"{key} needs at least one https link")
+    scenes = script.get("scenes") or []
+    if not 4 <= len(scenes) <= 9:
+        errors.append("a video needs 4-9 scenes")
+    for number, scene in enumerate(scenes, 1):
+        for key in ("say", "title"):
+            if not str(scene.get(key, "")).strip():
+                errors.append(f"scene {number}: {key} is missing")
+        if len(scene.get("title", "")) > 45:
+            errors.append(f"scene {number}: title is over 45 characters")
+        if sum(key in scene for key in ("svg", "number", "bars")) != 1:
+            errors.append(f"scene {number}: needs exactly one of svg, number or bars")
+        if "svg" in scene and (problem := svg_problem(scene["svg"])):
+            errors.append(f"scene {number}: {problem}")
+        if "number" in scene and not all(scene["number"].get(k) for k in ("value", "label")):
+            errors.append(f"scene {number}: number needs value and label")
+        if "bars" in scene:
+            bars = scene["bars"]
+            if not 2 <= len(bars) <= 4 or not all(
+                bar.get("label") and bar.get("text") and bar.get("value", 0) > 0 for bar in bars
+            ):
+                errors.append(f"scene {number}: bars needs 2-4 items with label, text and value above 0")
+    return errors
+
+
+def svg_problem(svg):
+    """Drawings are put on the page as they are, so refuse anything that can run or load."""
+    try:
+        root = ET.fromstring(f"<svg>{svg}</svg>")
+    except ET.ParseError as error:
+        return f"svg is not valid: {error}"
+    if len(root) == 0:
+        return "svg is empty"
+    allowed = {"g", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan"}
+    for element in root.iter():
+        if element is not root and element.tag not in allowed:
+            return f"svg may not use <{element.tag}>"
+        for name, value in element.attrib.items():
+            if name.lower().startswith("on") or "href" in name.lower() or "url(" in value.lower():
+                return f"svg may not use {name}"
+    return None
+
+
+def time_words(sentence, start, seconds):
+    """Share a sentence's time between its words by length."""
+    # shortcut: estimated from word length and reset each sentence, use a forced aligner if captions look late
+    words = sentence.split()
+    weights = [len(word) + 2 for word in words]
+    timed, at = [], start
+    for word, weight in zip(words, weights):
+        end = at + seconds * weight / sum(weights)
+        timed.append({"text": word, "start": round(at, 3), "end": round(end, 3)})
+        at = end
+    return timed
+
+
+def speak(script):
+    """Return (audio samples, sample rate, scenes with start, end and timed words)."""
+    import numpy as np
+    from kokoro_onnx import Kokoro
+
+    kokoro = Kokoro(str(HERE / "models/kokoro-v1.0.int8.onnx"), str(HERE / "models/voices-v1.0.bin"))
+    pieces, scenes, samples, rate = [], [], 0, 24000
+    for scene in script["scenes"]:
+        start, words = samples / rate, []
+        for sentence in re.split(r"(?<=[.!?])\s+", scene["say"].strip()):
+            audio, rate = kokoro.create(sentence, voice=script.get("voice", "am_michael"), speed=1.08, lang="en-us")
+            words += time_words(sentence, samples / rate, len(audio) / rate)
+            pause = np.zeros(int(rate * 0.18), dtype=audio.dtype)
+            pieces += [audio, pause]
+            samples += len(audio) + len(pause)
+        scenes.append({**scene, "start": start, "end": samples / rate, "words": words})
+    return np.concatenate(pieces), rate, scenes
+
+
+def run(*command):
+    result = subprocess.run([str(part) for part in command], cwd=HERE, capture_output=True, text=True)
+    if result.returncode:
+        sys.exit(f"{command[0]} failed:\n{result.stdout[-3000:]}\n{result.stderr[-3000:]}")
+    return result
+
+
+def check_video(path, seconds):
+    info = json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path).stdout)
+    streams = {stream["codec_type"]: stream for stream in info["streams"]}
+    if "audio" not in streams:
+        sys.exit("The video has no sound")
+    if (streams["video"]["width"], streams["video"]["height"]) != (1080, 1920):
+        sys.exit("The video is not 1080x1920")
+    if abs(float(info["format"]["duration"]) - seconds) > 0.5:
+        sys.exit("The video is not as long as its voice")
+    volume = run("ffmpeg", "-i", path, "-af", "volumedetect", "-vn", "-f", "null", "-").stderr
+    if float(re.search(r"mean_volume: (\S+) dB", volume)[1]) < -40:
+        sys.exit("The video is almost silent")
+
+
+def main(path):
+    import soundfile
+
+    script = json.loads(Path(path).read_text())
+    if errors := check_script(script):
+        sys.exit("Fix the script first:\n- " + "\n- ".join(errors))
+    name = Path(path).stem
+    out, public = HERE / "out", HERE / "public"
+    out.mkdir(exist_ok=True)
+    public.mkdir(exist_ok=True)
+
+    audio, rate, scenes = speak(script)
+    seconds = len(audio) / rate
+    if not MIN_SECONDS <= seconds <= MAX_SECONDS:
+        sys.exit(f"The voice runs {seconds:.1f}s; edit the script to land between {MIN_SECONDS} and {MAX_SECONDS}s")
+    raw = out / f"{name}.raw.wav"
+    soundfile.write(raw, audio, rate)
+    run("ffmpeg", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5", "-ar", 48000, "-ac", 2, public / f"{name}.wav")
+    raw.unlink()
+
+    props = out / f"{name}.props.json"
+    props.write_text(json.dumps(
+        {"audio": f"{name}.wav", "seconds": seconds, "palette": script["palette"], "scenes": scenes}))
+    video = out / f"{name}.mp4"
+    browser = [f"--browser-executable={CHROMIUM}"] if CHROMIUM.exists() else []
+    run("npx", "remotion", "render", "src/index.ts", "Short", video, f"--props={props}",
+        f"--concurrency={os.cpu_count()}", *browser)
+    check_video(video, seconds)
+    print(f"{video} ({seconds:.1f}s)")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    main(sys.argv[1])
