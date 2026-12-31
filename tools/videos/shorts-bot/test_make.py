@@ -26,6 +26,20 @@ class MakeTest(unittest.TestCase):
         story["scenes"][0]["say"] = ""
         self.assertEqual(len(check_script({**story, "story": "missing"})), 2)
 
+    def test_story_sound_is_checked_and_keeps_its_length(self):
+        import numpy as np
+
+        from sound import EFFECTS, MOODS, RATE, soundtrack
+
+        story = json.loads((HERE / "examples/no-shadow.json").read_text())
+        story["scenes"][0] |= {"music": "jazz", "effects": [["moo", 0, 1]]}
+        self.assertEqual(len(check_script(story)), 2)
+        voice = np.sin(np.arange(24000 * 6) / 20)
+        scenes = [{"start": i * 2, "end": i * 2 + 2, "music": mood, "effects": [[name, 0.9, 1] for name in EFFECTS]} for i, mood in enumerate(MOODS)]
+        sound, rate = soundtrack(voice, 24000, scenes)
+        self.assertEqual((len(sound), rate), (RATE * 6, RATE))
+        self.assertTrue(np.isfinite(sound).all())
+
     def test_refuses_drawings_that_run_or_load(self):
         for svg in (
             "<script>alert(1)</script>",

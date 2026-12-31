@@ -7,10 +7,12 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from sound import EFFECTS, MOODS, soundtrack
+
 HERE = Path(__file__).resolve().parent
 FPS = 30
 MIN_SECONDS, MAX_SECONDS = 20, 40
-STORY_SECONDS = 50, 70
+STORY_SECONDS = 61, 75  # TikTok's reward program only counts videos longer than one minute.
 STORIES = {path.stem for path in (HERE / "src/stories").glob("*.ts")}
 PALETTES = ("sunset", "ocean", "forest", "candy", "night")
 CHROMIUM = Path("/opt/pw-browsers/chromium")
@@ -30,6 +32,12 @@ def check_script(script):
             errors.append(f"story must be one of {', '.join(sorted(STORIES))}")
         if not script.get("scenes") or not all(str(scene.get("say", "")).strip() for scene in script["scenes"]):
             errors.append("every scene in a story needs say")
+        for number, scene in enumerate(script.get("scenes") or [], 1):
+            if scene.get("music", "tense") not in MOODS:
+                errors.append(f"scene {number}: music must be one of {', '.join(MOODS)}")
+            for effect in scene.get("effects", []):
+                if len(effect) != 3 or effect[0] not in EFFECTS or not all(0 <= x <= 1 for x in effect[1:]):
+                    errors.append(f"scene {number}: an effect is [name, when 0-1, loudness 0-1] with a name from {', '.join(EFFECTS)}")
         return errors
     if script.get("palette") not in PALETTES:
         errors.append(f"palette must be one of {', '.join(PALETTES)}")
@@ -104,7 +112,7 @@ def speak(script):
         for sentence in re.split(r"(?<=[.!?])\s+", scene["say"].strip()):
             audio, rate = kokoro.create(sentence, voice=script.get("voice", "am_puck"), speed=1.08, lang="en-us")
             words += time_words(sentence, samples / rate, len(audio) / rate)
-            pause = np.zeros(int(rate * 0.18), dtype=audio.dtype)
+            pause = np.zeros(int(rate * (0.3 if "story" in script else 0.18)), dtype=audio.dtype)
             pieces += [audio, pause]
             samples += len(audio) + len(pause)
         scenes.append({**scene, "start": start, "end": samples / rate, "words": words})
@@ -205,6 +213,8 @@ def main(path, recording=None):
     shortest, longest = STORY_SECONDS if "story" in script else (MIN_SECONDS, MAX_SECONDS)
     if not shortest <= seconds <= longest:
         sys.exit(f"The voice runs {seconds:.1f}s; edit the script to land between {shortest} and {longest}s")
+    if "story" in script:
+        audio, rate = soundtrack(audio, rate, scenes)
     raw = out / f"{name}.raw.wav"
     soundfile.write(raw, audio, rate)
     run("ffmpeg", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5", "-ar", 48000, "-ac", 2, public / f"{name}.wav")

@@ -2,10 +2,11 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions, type Word } from "./Short";
-import { noShadow, type Shot } from "./stories/no-shadow";
-import { World } from "./world";
+import { World, type Shot } from "./world";
 
-const stories: Record<string, (world: World) => Shot[]> = { "no-shadow": noShadow };
+// Every file in stories/ is found by its name, so adding one needs no list to update.
+declare const require: { context: (folder: string, deep: boolean, match: RegExp) => (path: string) => { default: (world: World) => Shot[] } };
+const stories = require.context("./stories", false, /\.ts$/);
 
 export type StoryProps = { audio: string; seconds: number; story: string; scenes: { start: number; end: number; words: Word[] }[] };
 
@@ -15,7 +16,7 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
   const renderer = useRef<THREE.WebGLRenderer>(null);
   const { world, shots } = useMemo(() => {
     const world = new World();
-    const shots = stories[story](world);
+    const shots = stories(`./${story}.ts`).default(world);
     if (shots.length !== scenes.length) throw new Error(`${story} draws ${shots.length} scenes but the script has ${scenes.length}`);
     return { world, shots };
   }, [story, scenes.length]);
@@ -26,7 +27,7 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
     if (!renderer.current) {
       renderer.current = new THREE.WebGLRenderer({ canvas: canvas.current!, antialias: true, preserveDrawingBuffer: true });
       renderer.current.setPixelRatio(1);
-      renderer.current.setSize(1080, 1920, false);
+      renderer.current.setSize(720, 1280, false); // Drawn smaller and scaled up: without a graphics card, full size takes twice as long.
       renderer.current.shadowMap.enabled = true;
       renderer.current.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.current.toneMapping = THREE.ACESFilmicToneMapping;
@@ -40,8 +41,8 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: "Inter, Arial, sans-serif", "--ink": "#fff", "--accent": "#FFD23F" } as React.CSSProperties}>
       {audio ? <Audio src={staticFile(audio)} /> : null}
-      <canvas ref={canvas} width={1080} height={1920} style={{ width: 1080, height: 1920 }} />
-      <div style={{ scale: "1.12", transformOrigin: "540px 1380px", position: "absolute", inset: 0, WebkitTextStroke: "14px #14101c", paintOrder: "stroke fill" }}>
+      <canvas ref={canvas} width={720} height={1280} style={{ width: 1080, height: 1920 }} />
+      <div style={{ scale: "1.06", transformOrigin: "540px 1380px", position: "absolute", inset: 0, WebkitTextStroke: "14px #14101c", paintOrder: "stroke fill" }}>
         <Captions words={scenes[index].words} />
       </div>
     </AbsoluteFill>

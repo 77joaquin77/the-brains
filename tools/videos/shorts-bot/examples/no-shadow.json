@@ -4,76 +4,195 @@
   "story": "no-shadow",
   "scenes": [
     {
-      "say": "In my town, your shadow fights for you."
+      "say": "In my town, your shadow fights for you.",
+      "music": "playful",
+      "effects": [
+        ["steps", 0, 0.6],
+        ["wind", 0.3, 0.3]
+      ]
     },
     {
-      "say": "Duke's shadow is a wolf."
+      "say": "Duke's shadow is a wolf.",
+      "music": "playful",
+      "effects": [
+        ["thud", 0, 0.7],
+        ["growl", 0.15, 0.8]
+      ]
     },
     {
-      "say": "My mom's shadow is a duck. It's doing its best."
+      "say": "My mom's shadow is a duck. It's doing its best.",
+      "music": "playful",
+      "effects": [
+        ["pop", 0, 0.5],
+        ["quack", 0.55, 0.7],
+        ["quack", 0.8, 0.6]
+      ]
     },
     {
-      "say": "And me? I don't have one."
+      "say": "And me? I don't have one.",
+      "music": "playful",
+      "effects": [
+        ["thud", 0, 0.5],
+        ["whoosh", 0.38, 0.5]
+      ]
     },
     {
-      "say": "\"No shadow, no lunch,\" Duke says. Then his wolf eats my sandwich."
+      "say": "\"No shadow, no lunch,\" Duke says. Then his wolf eats my sandwich.",
+      "music": "playful",
+      "effects": [
+        ["whoosh", 0.45, 0.5],
+        ["chomp", 0.72, 0.9]
+      ]
     },
     {
-      "say": "Only Grandpa never laughs. He just says one thing."
+      "say": "Only Grandpa never laughs. He just says one thing.",
+      "music": "tense"
     },
     {
-      "say": "\"Never open the black door.\""
+      "say": "\"Never open the black door.\"",
+      "music": "tense",
+      "effects": [
+        ["whoosh", 0, 0.4]
+      ]
     },
     {
-      "say": "So, of course, Duke opened it."
+      "say": "So, of course, Duke opened it.",
+      "music": "tense",
+      "effects": [
+        ["steps", 0, 0.5],
+        ["creak", 0.35, 0.9],
+        ["boom", 0.6, 0.6]
+      ]
     },
     {
-      "say": "Something crawled out. And it was hungry."
+      "say": "Something crawled out. And it was hungry.",
+      "music": "tense",
+      "effects": [
+        ["growl", 0.1, 1],
+        ["boom", 0, 0.5]
+      ]
     },
     {
-      "say": "It didn't eat people. It ate shadows."
+      "say": "It didn't eat people. It ate shadows.",
+      "music": "tense",
+      "effects": [
+        ["whoosh", 0.5, 0.6],
+        ["chomp", 0.82, 0.9]
+      ]
     },
     {
-      "say": "The wolf? One bite."
+      "say": "The wolf? One bite.",
+      "music": "tense",
+      "effects": [
+        ["chomp", 0.52, 1]
+      ]
     },
     {
-      "say": "My teacher's bear? Two bites."
+      "say": "My teacher's bear? Two bites.",
+      "music": "tense",
+      "effects": [
+        ["chomp", 0.45, 1],
+        ["chomp", 0.7, 1]
+      ]
     },
     {
-      "say": "Then it turned to my mom."
+      "say": "Then it turned to my mom.",
+      "music": "tense",
+      "effects": [
+        ["gasp", 0.2, 0.6],
+        ["growl", 0, 0.8]
+      ]
     },
     {
-      "say": "Her little duck stood in front of her. It was shaking."
+      "say": "Her little duck stood in front of her. It was shaking.",
+      "music": "tense",
+      "effects": [
+        ["quack", 0.6, 0.6]
+      ]
     },
     {
-      "say": "So I stood in front of the duck."
+      "say": "So I stood in front of the duck.",
+      "music": "tense",
+      "effects": [
+        ["whoosh", 0.05, 0.7],
+        ["steps", 0.1, 0.7]
+      ]
     },
     {
-      "say": "It sniffed me. \"No shadow?\" it laughed. \"Where's your shadow, little boy?\""
+      "say": "It sniffed me. \"No shadow?\" it laughed. \"Where's your shadow, little boy?\"",
+      "music": "tense",
+      "effects": [
+        ["gasp", 0, 0.7],
+        ["growl", 0.62, 0.9]
+      ]
     },
     {
-      "say": "Then it stopped laughing. It was looking up."
+      "say": "Then it stopped laughing. It was looking up.",
+      "music": "tense",
+      "effects": [
+        ["heartbeat", 0.3, 0.9]
+      ]
     },
     {
-      "say": "\"Kid,\" whispered Grandpa, \"why do you think it gets dark at night?\""
+      "say": "\"Kid,\" whispered Grandpa, \"why do you think it gets dark at night?\"",
+      "music": "tense",
+      "effects": [
+        ["heartbeat", 0, 0.6],
+        ["heartbeat", 0.5, 0.6]
+      ]
     },
     {
-      "say": "I looked up. And the night opened its eyes."
+      "say": "I looked up. And the night opened its eyes.",
+      "music": "epic",
+      "effects": [
+        ["gasp", 0.05, 0.5],
+        ["riser", 0, 0.7],
+        ["boom", 0.58, 0.9]
+      ]
     },
     {
-      "say": "It was never the night. It was my shadow."
+      "say": "It was never the night. It was my shadow.",
+      "music": "epic",
+      "effects": [
+        ["heartbeat", 0, 0.8]
+      ]
     },
     {
-      "say": "I made a fist. So did the sky."
+      "say": "I made a fist. So did the sky.",
+      "music": "epic",
+      "effects": [
+        ["whoosh", 0.05, 0.6],
+        ["thud", 0.5, 0.8],
+        ["riser", 0.3, 0.7]
+      ]
     },
     {
-      "say": "Boom."
+      "say": "Boom.",
+      "music": "epic",
+      "effects": [
+        ["boom", 0.15, 1],
+        ["crack", 0.2, 0.8]
+      ]
     },
     {
-      "say": "Everyone got their shadows back. And now, Duke's wolf carries my lunch."
+      "say": "Everyone got their shadows back. And now, Duke's wolf carries my lunch.",
+      "music": "playful",
+      "effects": [
+        ["chime", 0, 0.8],
+        ["quack", 0.25, 0.5],
+        ["steps", 0.5, 0.6]
+      ]
     },
     {
-      "say": "But last night, something knocked on the black door. From my side."
+      "say": "But last night, something knocked on the black door. From my side.",
+      "music": "tense",
+      "effects": [
+        ["knock", 0.12, 1],
+        ["knock", 0.27, 1],
+        ["knock", 0.42, 1],
+        ["heartbeat", 0.65, 1],
+        ["gasp", 0.75, 0.7]
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@ const SceneView: React.FC<{ scene: Scene; first: boolean }> = ({ scene, first })
 };
 
 export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
-  const now = useCurrentFrame() / FPS;
+  const now = useCurrentFrame() / useVideoConfig().fps;
   const groups: Word[][] = [[]];
   for (const word of words) {
     const group = groups[groups.length - 1];
@@ -164,7 +164,7 @@ export const Root: React.FC = () => (
   <>
     <Composition id="Short" component={Short} {...size} calculateMetadata={length}
       defaultProps={{ audio: "", seconds: 1, palette: "ocean", scenes: [] } as Props} />
-    <Composition id="Story" component={Story} {...size} calculateMetadata={length}
+    <Composition id="Story" component={Story} {...size} fps={24} calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, Math.round(props.seconds * 24)) })}
       defaultProps={{ audio: "", seconds: 1, story: "no-shadow", scenes: [] } as StoryProps} />
   </>
 );

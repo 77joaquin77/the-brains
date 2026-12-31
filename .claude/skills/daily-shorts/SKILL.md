@@ -57,12 +57,13 @@ Pull a frame from every scene and look at them. Fix overlaps, cut-off text and
 drawings that do not match the words.
 
 ### 3D story videos
-The owner asked for these on 2026-12-31, one minute long (50-70 seconds): blocky 3D
-characters, a story told by a kid, a rule in the first line, about 24 short scenes, a
+The owner asked for these on 2026-12-31, just over one minute (61-75 seconds, because TikTok's
+reward program only counts videos longer than a minute): blocky, Roblox-style 3D characters, a story told by a kid, a rule in the first line, about 24 short scenes, a
 twist and a cliffhanger. Always our own characters, places and plot.
 - `examples/no-shadow.json` is the shape: `story` plus one `say` per scene, no sources.
-- `src/stories/<story>.ts` draws one function per scene, in order; add it to `stories`
-  in `src/Story.tsx`. `src/world.ts` has the town, people and creatures to reuse.
+- `src/stories/<story>.ts` draws one function per scene, in order. `src/world.ts` has the town, people and creatures to reuse.
+- Each scene has `music` (playful, tense, epic) and `effects` from `sound.py`: [name, when 0-1,
+  loudness 0-1]. Put a sound on every action you can see.
 - Rendering is slow without a graphics card, so run it in the background, one at a time.
 
 ## 4. Approve and post

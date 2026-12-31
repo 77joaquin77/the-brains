@@ -1,21 +1,20 @@
 // "Everyone has a shadow except me": one function per scene in the script, in the same order.
 // Each gets t (seconds into the scene) and p (0 to 1 through it), and draws that moment from scratch.
 import * as THREE from "three";
-import { DOOR, KITCHEN, World, beast, duck, giant, monster, person, type Actor } from "../world";
+import { DOOR, KITCHEN, World, beast, duck, giant, monster, person, type Actor, type Shot } from "../world";
 
-export type Shot = (t: number, p: number) => void;
 const mix = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 const ease = (p: number) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
 
-export function noShadow(w: World): Shot[] {
-  const kid = person({ skin: "#d9a066", shirt: "#f2c230", pants: "#3a5a8c", style: "hood", size: 0.92 });
+export default function noShadow(w: World): Shot[] {
+  const kid = person({ skin: "#d9a066", shirt: "#f2c230", pants: "#3a5a8c", style: "hood", outfit: "hoodie", hair: "#3b2212", backpack: "#d1495b", size: 0.92 });
   kid.traverse((part) => (part.castShadow = false)); // The whole story depends on it.
-  const duke = person({ skin: "#f0c090", shirt: "#c0392b", pants: "#2c2c3a", hair: "#8a3d14", style: "spiky", letter: "D", size: 1.12 });
-  const mom = person({ skin: "#c98f5c", shirt: "#3fa796", pants: "#4a3a5c", hair: "#2a1712", style: "bun", dress: true });
-  const grandpa = person({ skin: "#d9a066", shirt: "#6b5b8c", pants: "#4a4038", style: "bald", glasses: true });
-  const teacher = person({ skin: "#8d5a3b", shirt: "#e8e0d0", pants: "#33415c", hair: "#1b1210", style: "short", glasses: true });
-  const girl = person({ skin: "#f3cfa8", shirt: "#e573a5", pants: "#5a4a8c", hair: "#d98a2b", style: "bun", size: 0.9 });
-  const boy = person({ skin: "#6f4427", shirt: "#4a90d9", pants: "#3a3a44", hair: "#1b1210", style: "cap", size: 0.95 });
+  const duke = person({ skin: "#f0c090", shirt: "#c0392b", pants: "#2c2c3a", hair: "#8a3d14", style: "spiky", outfit: "jacket", trim: "#f4f1ea", letter: "D", size: 1.12 });
+  const mom = person({ skin: "#c98f5c", shirt: "#3fa796", pants: "#4a3a5c", hair: "#2a1712", style: "long", outfit: "stripes", trim: "#e8f5ef", dress: true });
+  const grandpa = person({ skin: "#d9a066", shirt: "#6b5b8c", pants: "#4a4038", style: "bald", outfit: "plaid", trim: "#c9b8e8", hair: "#e8e4dc", beard: true, glasses: true });
+  const teacher = person({ skin: "#8d5a3b", shirt: "#e8e0d0", pants: "#33415c", hair: "#1b1210", style: "short", outfit: "suit", trim: "#ffffff", glasses: true });
+  const girl = person({ skin: "#f3cfa8", shirt: "#e573a5", pants: "#5a4a8c", hair: "#d98a2b", style: "bun", outfit: "overalls", size: 0.9 });
+  const boy = person({ skin: "#6f4427", shirt: "#4a90d9", pants: "#3a3a44", hair: "#1b1210", style: "cap", outfit: "stripes", trim: "#f4f1ea", size: 0.95 });
   const wolf = beast("wolf"), bear = beast("bear"), cat = beast("cat"), quack = duck(), big = giant(), beastie = monster();
   w.cast<Actor>(kid, duke, mom, grandpa, teacher, girl, boy, wolf, bear, cat, quack, big, beastie);
 
