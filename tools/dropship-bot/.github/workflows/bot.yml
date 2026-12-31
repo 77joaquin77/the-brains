@@ -1,0 +1,39 @@
+name: dropship-bot
+on:
+  schedule:
+    - cron: "13,43 * * * *" # orders and tracking
+    - cron: "27 5 * * *" # stock and prices
+  workflow_dispatch:
+    inputs:
+      command:
+        type: choice
+        options: [orders, sync, import]
+      product_id:
+        description: CJ product id (import only)
+permissions:
+  contents: read
+concurrency: dropship-bot # never two runs at once
+jobs:
+  run:
+    # The schedule stays off until the MODE variable is "live". Manual runs always work.
+    if: github.event_name != 'schedule' || vars.MODE == 'live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bot.py "$COMMAND" ${PRODUCT_ID:+"$PRODUCT_ID"}
+        env:
+          COMMAND: ${{ inputs.command || (github.event.schedule == '27 5 * * *' && 'sync') || 'orders' }}
+          PRODUCT_ID: ${{ inputs.product_id }}
+          SHOPIFY_STORE: ${{ vars.SHOPIFY_STORE }}
+          SHOPIFY_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_ID }}
+          SHOPIFY_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_SECRET }}
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          MODE: ${{ vars.MODE }}
+          MIN_MARGIN: ${{ vars.MIN_MARGIN }}
+          MAX_ORDER_COST: ${{ vars.MAX_ORDER_COST }}
+          MARKUP: ${{ vars.MARKUP }}
+          USD_RATE: ${{ vars.USD_RATE }}
+          SHIP_FROM: ${{ vars.SHIP_FROM }}
+          SHIP_TO: ${{ vars.SHIP_TO }}
+          MAX_SHIP_DAYS: ${{ vars.MAX_SHIP_DAYS }}
