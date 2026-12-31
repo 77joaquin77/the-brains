@@ -3,13 +3,15 @@
 Status: approach A approved. The video maker is built; posting and the daily schedule
 are not set up yet.
 
-Schedule: five videos a day, at 3 AM, 5 AM, 7 AM, 1 PM and 7 PM in the owner's time zone.
+Schedule (Central time): up to 15 new videos a day on TikTok as tests, then at most two
+TikTok winners a day on YouTube, at 7 AM and 7 PM. The owner asked for 20 on TikTok;
+TikTok caps posting tools at about 15.
 
 ## Goal
 
 Claude finds faceless Shorts and TikToks that are taking off, and this bot turns
 the ideas into finished vertical videos with a voice. The owner approves each
-video, then Claude posts it to their YouTube and TikTok.
+video, then Claude posts it to TikTok, and the winners to YouTube.
 
 ## How one video gets made
 
@@ -24,7 +26,8 @@ video, then Claude posts it to their YouTube and TikTok.
    is empty, the length is wrong, or the video has no sound.
 5. **Approve.** The owner watches the video and chooses privacy, comments and the
    AI label. Nothing posts without a yes for that video.
-6. **Learn.** Claude compares views with earlier videos to choose the next idea.
+6. **Learn.** Claude compares TikTok views and likes, sends the winners to YouTube,
+   and leans the next batch the same way.
 
 ## Approaches
 
@@ -73,10 +76,3 @@ Posting without the owner's yes, AI video clips, background music, a website.
 - ffmpeg produced a 1080x1920 MP4 with that voice.
 - The sample script rendered to a 38-second 1080x1920 MP4 with sound and captions.
 - Not tested: uploading, posting, or a scheduled run.
-
-## Open questions for the owner
-
-- Which time zone?
-- Privacy, comments, AI label and TikTok music confirmation for the posts?
-- YouTube can remove monetization from channels of near-identical template videos.
-  Is five a day worth that risk from the start?
