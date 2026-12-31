@@ -1,0 +1,4 @@
+.venv/
+model/
+# Recordings of real people: never commit without their yes.
+voices/
