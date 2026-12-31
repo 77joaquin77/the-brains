@@ -9,8 +9,9 @@ TikTok is the testing ground; YouTube only gets what won there. Times are Centra
 (America/Chicago).
 
 - **TikTok:** up to 15 new videos a day. The owner asked for 20, but TikTok caps
-  posting tools at about 15 per account per 24 hours. Times: 3, 5, 6, 7, 8, 9:30
-  and 11 AM; 1, 2:30, 4, 5:30, 7, 8, 9:30 and 11 PM.
+  posting tools at about 15 per account per 24 hours. Post at the best hours that
+  day from `vidiq_best_time_to_post` (free), not at fixed times. Post videos that
+  are being compared in pairs at the same time, so the test is fair.
 - **YouTube:** at most 2 a day, at 7 AM and 7 PM, only videos that did well on TikTok.
   Never send a new, untested video to YouTube.
 
