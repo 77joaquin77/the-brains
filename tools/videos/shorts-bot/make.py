@@ -1,4 +1,4 @@
-"""Turn one script file into a finished vertical Short: make.py script.json"""
+"""Turn one script file into a finished vertical Short: make.py script.json [recorded-voice.mp3]"""
 import json
 import os
 import re
@@ -102,6 +102,61 @@ def speak(script):
     return np.concatenate(pieces), rate, scenes
 
 
+def follow_recording(path, guide, rate, scenes):
+    """Swap the guide voice for a recording of the same words, moving every time to match it."""
+    import numpy as np
+
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    recording = np.frombuffer(pcm, dtype=np.float32)
+    loud = np.flatnonzero(np.abs(recording) > 0.02 * np.abs(recording).max())
+    recording = recording[max(0, loud[0] - rate // 20): loud[-1] + rate // 4]
+    hop = rate // 50
+    path_guide, path_recording = align(sound_shape(guide, hop), sound_shape(recording, hop))
+
+    def move(seconds):
+        return round(float(np.interp(seconds * rate / hop, path_guide, path_recording)) * hop / rate, 3)
+
+    moved = [{**scene, "start": move(scene["start"]), "end": move(scene["end"]),
+              "words": [{**word, "start": move(word["start"]), "end": move(word["end"])} for word in scene["words"]]}
+             for scene in scenes]
+    moved[0]["start"], moved[-1]["end"] = 0.0, len(recording) / rate
+    return recording, rate, moved
+
+
+def sound_shape(audio, hop):
+    """One row per 20 ms: how loud each of 24 pitch bands is, evened out so different voices compare."""
+    import numpy as np
+
+    size = hop * 2
+    frames = np.lib.stride_tricks.sliding_window_view(np.pad(audio, (0, size)), size)[::hop]
+    power = np.abs(np.fft.rfft(frames * np.hanning(size))) ** 2
+    edges = np.geomspace(3, power.shape[1] - 1, 25).astype(int)
+    bands = np.log(np.stack([power[:, a:max(b, a + 1)].sum(1) for a, b in zip(edges, edges[1:])], 1) + 1e-4)
+    return (bands - bands.mean(0)) / (bands.std(0) + 1e-6)
+
+
+def align(a, b):
+    """Dynamic time warping: matching frame numbers in a and b, both only moving forward."""
+    import numpy as np
+
+    cost = np.sqrt(np.maximum((a**2).sum(1)[:, None] + (b**2).sum(1)[None] - 2 * a @ b.T, 0))
+    total = np.full((len(a) + 1, len(b) + 1), np.inf)
+    total[0, 0] = 0
+    for i, row in enumerate(cost.tolist(), 1):
+        above, left = total[i - 1].tolist(), np.inf
+        current = [np.inf]
+        for j, here in enumerate(row, 1):
+            left = here + min(above[j - 1], above[j], left)
+            current.append(left)
+        total[i] = current
+    i, j, pairs = len(a), len(b), []
+    while i and j:
+        pairs.append((i - 1, j - 1))
+        i, j = min(((i - 1, j - 1), (i - 1, j), (i, j - 1)), key=lambda step: total[step])
+    return np.array(pairs[::-1]).T
+
+
 def run(*command):
     result = subprocess.run([str(part) for part in command], cwd=HERE, capture_output=True, text=True)
     if result.returncode:
@@ -123,7 +178,7 @@ def check_video(path, seconds):
         sys.exit("The video is almost silent")
 
 
-def main(path):
+def main(path, recording=None):
     import soundfile
 
     script = json.loads(Path(path).read_text())
@@ -135,6 +190,8 @@ def main(path):
     public.mkdir(exist_ok=True)
 
     audio, rate, scenes = speak(script)
+    if recording:
+        audio, rate, scenes = follow_recording(recording, audio, rate, scenes)
     seconds = len(audio) / rate
     if not MIN_SECONDS <= seconds <= MAX_SECONDS:
         sys.exit(f"The voice runs {seconds:.1f}s; edit the script to land between {MIN_SECONDS} and {MAX_SECONDS}s")
@@ -155,6 +212,6 @@ def main(path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(*sys.argv[1:])

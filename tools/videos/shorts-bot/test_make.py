@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from make import HERE, check_script, svg_problem, time_words
+from make import HERE, align, check_script, svg_problem, time_words
 
 
 class MakeTest(unittest.TestCase):
@@ -38,6 +38,15 @@ class MakeTest(unittest.TestCase):
         self.assertAlmostEqual(words[-1]["end"], 3.5, places=2)
         for before, after in zip(words, words[1:]):
             self.assertEqual(before["end"], after["start"])
+
+    def test_align_follows_a_slower_reading(self):
+        import numpy as np
+
+        guide = np.eye(6)
+        slower = np.repeat(guide, 3, axis=0)
+        a, b = align(guide, slower)
+        for frame in range(6):
+            self.assertEqual({int(x) // 3 for x in b[a == frame]}, {frame})
 
 
 if __name__ == "__main__":

@@ -43,8 +43,18 @@ Make each batch the day before.
 ```
 cd tools/videos/shorts-bot
 ./setup.sh                      # first time in a new container
-.venv/bin/python make.py <script.json>
+.venv/bin/python make.py <script.json> <voice.mp3>
 ```
+The owner chose one voice for every video: "youtube bot" in their ElevenLabs account
+(`voices_list_mine`). They rejected the deep free voice, `am_michael`; never post it.
+- Record the scenes' `say` lines joined with spaces: `creative_generate_speech`,
+  `eleven_v4`, `generations_count: 1`. Save the MP3 from
+  `creative_get_flow_run_status`. `make.py` fits scenes and captions to it.
+- One credit per character, about 450 a video. Check `account_get_usage` first, and
+  finish the script and drawings before recording; a second take is charged again.
+- Not enough characters: make fewer videos and tell the owner. Never swap in
+  another voice or buy anything without their yes.
+
 Pull a frame from every scene and look at them. Fix overlaps, cut-off text and
 drawings that do not match the words.
 

@@ -21,7 +21,7 @@ video, then Claude posts it to TikTok, and the winners to YouTube.
    against sources, and saves the video as one file: title, scenes, spoken lines,
    on-screen words, sources, and links to the videos that inspired it.
 3. **Make.** One command turns that file into a 1080x1920 MP4 of 20 to 40 seconds:
-   free voice, animated scenes, captions in time with the voice.
+   the owner's chosen voice, animated scenes, captions in time with the voice.
 4. **Check.** The bot stops with a clear error if the file is incomplete, a scene
    is empty, the length is wrong, or the video has no sound.
 5. **Approve.** The owner watches the video and chooses privacy, comments and the
@@ -45,7 +45,8 @@ The owner approved the plan with A.
   project beside it (which cannot render: four of its scene files are missing). It shares no code with the CodeLocal product.
 - One scene layout with a title, captions and one visual: a drawing made for that
   scene, a big number, or comparison bars.
-- Voice: Kokoro, an open voice model that runs locally.
+- Voice: the owner's "youtube bot" ElevenLabs voice, chosen on 2026-12-31. Kokoro, an
+  open voice model that runs locally, now only supplies the caption timing.
 - `.claude/skills/daily-shorts/`: instructions so Claude can run steps 1 to 6 when asked to
   "make a Short".
 - Tests for the file checks and caption timing, plus one full sample video.
