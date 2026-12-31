@@ -20,6 +20,12 @@ class MakeTest(unittest.TestCase):
     def test_empty_script_is_refused(self):
         self.assertTrue(check_script({}))
 
+    def test_story_needs_known_scenes_and_words(self):
+        story = json.loads((HERE / "examples/no-shadow.json").read_text())
+        self.assertEqual(check_script(story), [])
+        story["scenes"][0]["say"] = ""
+        self.assertEqual(len(check_script({**story, "story": "missing"})), 2)
+
     def test_refuses_drawings_that_run_or_load(self):
         for svg in (
             "<script>alert(1)</script>",

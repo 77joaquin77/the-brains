@@ -56,6 +56,15 @@ and delete each one once it is posted.
 Pull a frame from every scene and look at them. Fix overlaps, cut-off text and
 drawings that do not match the words.
 
+### 3D story videos
+The owner asked for these on 2026-12-31, one minute long (50-70 seconds): blocky 3D
+characters, a story told by a kid, a rule in the first line, about 24 short scenes, a
+twist and a cliffhanger. Always our own characters, places and plot.
+- `examples/no-shadow.json` is the shape: `story` plus one `say` per scene, no sources.
+- `src/stories/<story>.ts` draws one function per scene, in order; add it to `stories`
+  in `src/Story.tsx`. `src/world.ts` has the town, people and creatures to reuse.
+- Rendering is slow without a graphics card, so run it in the background, one at a time.
+
 ## 4. Approve and post
 - Send the owner the videos with their titles and times.
 - `vidiq_video_upload` (`localFile`), then one `vidiq_social_post_draft_create`

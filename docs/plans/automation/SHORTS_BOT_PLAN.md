@@ -45,6 +45,7 @@ The owner approved the plan with A.
   project beside it (which cannot render: four of its scene files are missing). It shares no code with the CodeLocal product.
 - One scene layout with a title, captions and one visual: a drawing made for that
   scene, a big number, or comparison bars.
+- One-minute 3D stories in a blocky toy town, drawn with three.js, for scripts with `story`.
 - Voice: Puck, a free voice from Kokoro, an open model that runs locally. The owner chose it
   on 2026-12-31, after the ElevenLabs characters ran out.
 - `.claude/skills/daily-shorts/`: instructions so Claude can run steps 1 to 6 when asked to

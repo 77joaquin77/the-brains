@@ -10,6 +10,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FPS = 30
 MIN_SECONDS, MAX_SECONDS = 20, 40
+STORY_SECONDS = 50, 70
+STORIES = {path.stem for path in (HERE / "src/stories").glob("*.ts")}
 PALETTES = ("sunset", "ocean", "forest", "candy", "night")
 CHROMIUM = Path("/opt/pw-browsers/chromium")
 
@@ -22,6 +24,13 @@ def check_script(script):
         errors.append("title must be 1-100 characters without < or >")
     if not script.get("description"):
         errors.append("description is missing")
+    if "story" in script:
+        # A story is made up and has its 3D scenes in src/stories, so it needs no sources or drawings.
+        if script["story"] not in STORIES:
+            errors.append(f"story must be one of {', '.join(sorted(STORIES))}")
+        if not script.get("scenes") or not all(str(scene.get("say", "")).strip() for scene in script["scenes"]):
+            errors.append("every scene in a story needs say")
+        return errors
     if script.get("palette") not in PALETTES:
         errors.append(f"palette must be one of {', '.join(PALETTES)}")
     for key in ("sources", "inspired_by"):
@@ -193,8 +202,9 @@ def main(path, recording=None):
     if recording:
         audio, rate, scenes = follow_recording(recording, audio, rate, scenes)
     seconds = len(audio) / rate
-    if not MIN_SECONDS <= seconds <= MAX_SECONDS:
-        sys.exit(f"The voice runs {seconds:.1f}s; edit the script to land between {MIN_SECONDS} and {MAX_SECONDS}s")
+    shortest, longest = STORY_SECONDS if "story" in script else (MIN_SECONDS, MAX_SECONDS)
+    if not shortest <= seconds <= longest:
+        sys.exit(f"The voice runs {seconds:.1f}s; edit the script to land between {shortest} and {longest}s")
     raw = out / f"{name}.raw.wav"
     soundfile.write(raw, audio, rate)
     run("ffmpeg", "-y", "-i", raw, "-af", "loudnorm=I=-14:TP=-1.5", "-ar", 48000, "-ac", 2, public / f"{name}.wav")
@@ -202,10 +212,13 @@ def main(path, recording=None):
 
     props = out / f"{name}.props.json"
     props.write_text(json.dumps(
-        {"audio": f"{name}.wav", "seconds": seconds, "palette": script["palette"], "scenes": scenes}))
+        {"audio": f"{name}.wav", "seconds": seconds, "scenes": scenes,
+         **{key: script[key] for key in ("palette", "story") if key in script}}))
     video = out / f"{name}.mp4"
     browser = [f"--browser-executable={CHROMIUM}"] if CHROMIUM.exists() else []
-    run("npx", "remotion", "render", "src/index.ts", "Short", video, f"--props={props}",
+    if "story" in script:
+        browser += ["--gl=swangle", "--timeout=120000"]  # 3D drawn without a graphics card, slow to warm up.
+    run("npx", "remotion", "render", "src/index.ts", "Story" if "story" in script else "Short", video, f"--props={props}",
         f"--concurrency={os.cpu_count()}", *browser)
     check_video(video, seconds)
     print(f"{video} ({seconds:.1f}s)")

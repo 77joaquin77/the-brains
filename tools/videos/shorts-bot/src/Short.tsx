@@ -1,4 +1,5 @@
 import "./drawing.css";
+import { Story, type StoryProps } from "./Story";
 import {
   AbsoluteFill,
   Audio,
@@ -11,7 +12,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
-type Word = { text: string; start: number; end: number };
+export type Word = { text: string; start: number; end: number };
 type Scene = {
   title: string;
   start: number;
@@ -113,13 +114,13 @@ const SceneView: React.FC<{ scene: Scene; first: boolean }> = ({ scene, first })
   );
 };
 
-const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const now = useCurrentFrame() / FPS;
   const groups: Word[][] = [[]];
   for (const word of words) {
     const group = groups[groups.length - 1];
     const text = [...group, word].map((item) => item.text).join(" ");
-    const sentenceEnded = /[.!?]$/.test(group[group.length - 1]?.text ?? "");
+    const sentenceEnded = /[.!?]"?$/.test(group[group.length - 1]?.text ?? "");
     if (group.length && (group.length === 4 || text.length > 24 || sentenceEnded)) groups.push([word]);
     else group.push(word);
   }
@@ -156,15 +157,14 @@ const Short: React.FC<Props> = ({ audio, seconds, palette, scenes }) => {
   );
 };
 
+const size = { width: 1080, height: 1920, fps: FPS, durationInFrames: 1 };
+const length = ({ props }: { props: { seconds: number } }) => ({ durationInFrames: Math.max(1, Math.round(props.seconds * FPS)) });
+
 export const Root: React.FC = () => (
-  <Composition
-    id="Short"
-    component={Short}
-    width={1080}
-    height={1920}
-    fps={FPS}
-    durationInFrames={1}
-    defaultProps={{ audio: "", seconds: 1, palette: "ocean", scenes: [] } as Props}
-    calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, Math.round(props.seconds * FPS)) })}
-  />
+  <>
+    <Composition id="Short" component={Short} {...size} calculateMetadata={length}
+      defaultProps={{ audio: "", seconds: 1, palette: "ocean", scenes: [] } as Props} />
+    <Composition id="Story" component={Story} {...size} calculateMetadata={length}
+      defaultProps={{ audio: "", seconds: 1, story: "no-shadow", scenes: [] } as StoryProps} />
+  </>
 );
