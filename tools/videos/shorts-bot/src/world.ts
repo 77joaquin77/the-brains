@@ -558,7 +558,7 @@ void main() {
   vec2 q = d.xz / (d.y + .22) * 2.3;
   float thick = smoothstep(.5, .74, puffs(q)) * high * cloudy, lit = clamp((puffs(q) - puffs(q + vec2(.12, .16))) * 3.2 + .62, 0., 1.);
   vec2 cell = floor(d.xz / (d.y + .3) * 90.);
-  c += dark * high * step(.9965, dice(cell)) * (1. - thick) * (.35 + .65 * dice(cell + 4.));
+  c += dark * high * step(.9965, dice(cell)) * smoothstep(.3, .05, length(fract(d.xz / (d.y + .3) * 90.) - .5)) * (1. - thick) * (.35 + .65 * dice(cell + 4.));
   vec3 white = mix(mix(low, vec3(1.), .25) * .82, mix(low, vec3(1.), .86), lit);
   c = mix(c, mix(white, mix(top, low, .5) * (.7 + lit * .5), dark), thick * .92);
   gl_FragColor = vec4(c, 1.);
