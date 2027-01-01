@@ -1,0 +1,89 @@
+{
+  "title": "Everybody Gets One Call From the Future. I Got Two.",
+  "description": "One of them was lying. Part 2 soon. #story #animation #mystery #plottwist #storytime",
+  "story": "second-call",
+  "cast": {
+    "caller": {
+      "voice": "The same kind of friendly man, a few years older, speaking through an old telephone, calm and a little tired, not deep",
+      "hello": "Hey. It's me. Well, it's you. Listen, we don't have long."
+    }
+  },
+  "scenes": [
+    {
+      "say": "In my town, everybody gets one phone call from their future self. I got two."
+    },
+    {
+      "say": "You turn ten, the red phone rings, and you get ten seconds."
+    },
+    {
+      "say": "The baker's call said, buy a boat. Everybody laughed."
+    },
+    {
+      "say": "Then it rained for a month.",
+      "beat": 0.7
+    },
+    {
+      "say": "My teacher's said, don't sit down. She still hasn't."
+    },
+    {
+      "say": "My friend Theo's just said, duck. He's been ducking for six years."
+    },
+    {
+      "say": "So I turn ten. It rings. And it's me. Older, but it's me."
+    },
+    {
+      "say": "Go to the lighthouse. Open the green door.",
+      "who": "caller"
+    },
+    {
+      "say": "Okay. Easy. I'm halfway out the door, and it rings again."
+    },
+    {
+      "say": "It never rings again.",
+      "beat": 0.6
+    },
+    {
+      "say": "Same voice. But this time, he's whispering."
+    },
+    {
+      "say": "That wasn't me.",
+      "who": "caller",
+      "how": "whispering, scared, in a hurry",
+      "beat": 1.2
+    },
+    {
+      "say": "So there's two of me. And one of them's lying."
+    },
+    {
+      "say": "I went to the lighthouse anyway. I know. I know."
+    },
+    {
+      "say": "Two hundred stairs. One green door."
+    },
+    {
+      "say": "And behind it, a phone is ringing.",
+      "beat": 0.8
+    },
+    {
+      "say": "It's a whole room of red phones. One for every kid in town."
+    },
+    {
+      "say": "And somebody's sitting there, with his back to me, talking."
+    },
+    {
+      "say": "In my voice.",
+      "beat": 1.2
+    },
+    {
+      "say": "He hangs up. He turns around. And he smiles.",
+      "beat": 0.7
+    },
+    {
+      "say": "You're early.",
+      "who": "caller"
+    },
+    {
+      "say": "And he hands me the phone."
+    }
+  ]
+}

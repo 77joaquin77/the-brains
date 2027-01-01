@@ -58,5 +58,7 @@ to the side]`. Aim for a new angle every 1 to 1.5 seconds. Look at a frame from 
 
 ## Choosing
 Claude cannot judge how a voice sounds. Send two or three versions of the same lines and let the
-owner pick, then record the pick in the Note Bot Log. Until they pick, `daily-shorts` keeps Puck.
+owner pick, then record the pick in the Note Bot Log.
+The owner picked the storyteller for every new story: it is the narrator `narrate.py` uses when a
+script's `cast` has none, so leave `narrator` out. Never make it deep or dark. Fact videos keep Puck.
 Label every post as AI-made.

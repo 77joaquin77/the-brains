@@ -45,7 +45,7 @@ cd tools/videos/shorts-bot
 ./setup.sh                      # first time in a new container
 .venv/bin/python make.py <script.json> [voice.mp3]
 ```
-Every video uses the free voice "Puck" (`am_puck`), the default in `make.py`. The owner
+New 3D stories are told by the storyteller voice: write and record them with `voice-bot`. Every other video uses the free voice "Puck" (`am_puck`), the default in `make.py`. The owner
 picked it on 2026-12-31. It runs here, with no limit and no cost. Never post another
 voice unless the owner asks; they rejected `am_michael` and `am_eric`. A recording passed
 as the MP3 replaces it. Never copy an ElevenLabs voice into another tool.
