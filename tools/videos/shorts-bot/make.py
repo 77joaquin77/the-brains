@@ -128,8 +128,8 @@ def speak(script):
     kokoro = Kokoro(str(HERE / "models/kokoro-v1.0.onnx"), str(HERE / "models/voices-v1.0.bin"))
     # Read in one go, so the voice carries on from one sentence to the next the way a person does.
     audio, rate, sounds = kokoro.create_timed(
-        " ".join(word for say in says for word in say), voice=script.get("voice", "am_puck"), speed=0.92 if story else 1.05,
-        lang="en-us", continuous=True, sentence_pause=0.34 if story else 0.2, clause_pause=0.12 if story else 0.08)
+        " ".join(word for say in says for word in say), voice=script.get("voice", "am_puck"), speed=0.92,
+        lang="en-us", continuous=True, sentence_pause=0.34, clause_pause=0.12)
     spoken, letters = [], []
     for sound in sounds:
         if sound.phoneme != " ":
