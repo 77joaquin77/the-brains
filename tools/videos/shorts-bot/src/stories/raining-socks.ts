@@ -65,7 +65,7 @@ function tower(color: string, trim: string, wide: number, tall: number) {
 
 /** A sneaker nine steps long, toe towards +x. */
 function sneaker() {
-  const group = new THREE.Group(), red = paint("#ff5a4e"), white = paint("#fffaf0");
+  const group = new THREE.Group(), red = paint("#ff5a4e", { userData: { finish: "cloth" } }), white = paint("#fffaf0", { userData: { finish: "grain" } });
   add(group, block(9, 0.9, 3.8, 0.4), white, [0, 0.45, 0]);
   add(group, block(8.6, 0.24, 3.9, 0.1), paint("#2f6fd0"), [0, 0.55, 0]);
   add(group, block(4.6, 3.6, 3.4, 0.7), red, [-1.8, 2.3, 0]);

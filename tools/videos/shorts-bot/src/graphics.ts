@@ -148,7 +148,7 @@ function drawn(finish: Exclude<Finish, "none">) {
 /** Decide what something is made of from its colour, shape and size. */
 export function judge(material: Standard, size: THREE.Vector3, shape: string): Finish {
   if (material.userData.finish) return material.userData.finish;
-  if (material.transparent || material.metalness > 0.4 || material.roughness < 0.35) return "none";
+  if (material.transparent || material.metalness > 0.2 || material.roughness < 0.35) return "none";
   const { h, s, l } = material.color.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace);
   const hue = h * 360, wide = Math.max(size.x, size.z);
   if (material.map) return "none";
@@ -157,6 +157,8 @@ export function judge(material: Standard, size: THREE.Vector3, shape: string): F
   if ((shape === "ConeGeometry" || shape === "CylinderGeometry") && wide > 3.5 && wide < 20 && size.y > 1.5 && hue !== 0 && l < 0.5 && s < 0.6) return "roof";
   if (hue > 75 && hue < 165 && s > 0.2 && material.flatShading) return wide > 6 ? "grain" : "leaves";
   if (hue > 12 && hue < 42 && s > 0.2 && s < 0.7 && l > 0.12 && l < 0.56) return "wood";
+  if (hue > 75 && hue < 165 && s > 0.2 && l < 0.35 && wide > 3) return "leaves";
+  if (!shape.includes("Box")) return "grain"; // Only flat-sided things are built from bricks, boards or blocks.
   if (size.y > 3 && wide > 3) return (hue < 20 || hue > 345) && s > 0.3 && l < 0.6 ? "brick" : s < 0.14 && l < 0.8 ? "stone" : "siding";
   if (s < 0.14 && l > 0.2 && l < 0.75 && wide > 0.8) return "stone";
   return "grain";
