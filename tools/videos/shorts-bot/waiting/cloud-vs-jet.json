@@ -1,0 +1,64 @@
+{
+  "title": "Which Is Heavier: A Cloud Or A Jumbo Jet?",
+  "description": "A fluffy cloud or a fully loaded jumbo jet? Most people get this wrong. #whichone #science #didyouknow",
+  "palette": "ocean",
+  "sources": [
+    "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+    "https://www.loc.gov/everyday-mysteries/meteorology-climatology/item/how-much-does-a-cloud-weigh/",
+    "https://www.boeing.com/resources/boeingdotcom/company/about_bca/startup/pdf/historical/747-8I_-_passenger.pdf"
+  ],
+  "inspired_by": [
+    "https://www.usgs.gov/media/images/how-much-does-a-cloud-weigh"
+  ],
+  "scenes": [
+    {
+      "say": "Which weighs more? One fluffy white cloud, or a fully loaded jumbo jet? Pick one, right now.",
+      "title": "Which is heavier?",
+      "svg": "<g class=\"float\"><g transform=\"translate(-30 -190) scale(0.9)\"><circle cx=\"330\" cy=\"430\" r=\"130\" fill=\"#ffffff\"/><circle cx=\"480\" cy=\"330\" r=\"175\" fill=\"#ffffff\"/><circle cx=\"660\" cy=\"400\" r=\"150\" fill=\"#ffffff\"/><rect x=\"210\" y=\"400\" width=\"600\" height=\"165\" rx=\"82\" fill=\"#ffffff\"/></g></g><g class=\"float\" style=\"--d:.8s\"><g transform=\"translate(140 330) scale(0.72)\"><path d=\"M 90 430 Q 130 340 300 340 L 760 340 Q 900 350 930 430 Q 900 510 760 510 L 300 510 Q 130 510 90 430 Z\" fill=\"var(--ink)\"/><path d=\"M 130 375 Q 190 335 320 330 Q 420 280 560 340 L 300 345 Z\" fill=\"var(--ink)\"/><polygon points=\"800,345 900,170 970,170 925,410\" fill=\"var(--accent)\"/><polygon points=\"430,440 600,440 780,660 680,660\" fill=\"var(--accent2)\"/><rect x=\"520\" y=\"540\" width=\"120\" height=\"52\" rx=\"26\" fill=\"var(--accent)\"/><rect x=\"230\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"292\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"354\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"416\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"478\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"540\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"602\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"664\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/><rect x=\"726\" y=\"395\" width=\"30\" height=\"40\" rx=\"14\" fill=\"var(--bg)\"/></g></g>"
+    },
+    {
+      "say": "Let's weigh the jet first. A giant 747 can take off at 987,000 pounds.",
+      "title": "The jumbo jet",
+      "number": {
+        "value": "987,000",
+        "label": "pounds, fully loaded"
+      }
+    },
+    {
+      "say": "Now the cloud. Take a normal puffy one, about a kilometer wide, long, and tall.",
+      "title": "The cloud",
+      "svg": "<g class=\"float\"><g transform=\"translate(-10 -20) scale(1)\"><circle cx=\"330\" cy=\"430\" r=\"130\" fill=\"#ffffff\"/><circle cx=\"480\" cy=\"330\" r=\"175\" fill=\"#ffffff\"/><circle cx=\"660\" cy=\"400\" r=\"150\" fill=\"#ffffff\"/><rect x=\"210\" y=\"400\" width=\"600\" height=\"165\" rx=\"82\" fill=\"#ffffff\"/></g></g><path class=\"draw\" pathLength=\"1\" style=\"--d:.9s\" d=\"M 200 680 L 810 680\" stroke=\"var(--accent)\" stroke-width=\"14\" fill=\"none\"/><text class=\"fade\" style=\"--d:1.5s\" x=\"505\" y=\"760\" font-size=\"60\" text-anchor=\"middle\" fill=\"var(--ink)\">1 kilometer</text>"
+    },
+    {
+      "say": "It looks as light as cotton. But inside, there are tiny drops of water everywhere.",
+      "title": "Look inside...",
+      "svg": "<g transform=\"translate(-10 0) scale(1)\"><circle cx=\"330\" cy=\"430\" r=\"130\" fill=\"#ffffff\"/><circle cx=\"480\" cy=\"330\" r=\"175\" fill=\"#ffffff\"/><circle cx=\"660\" cy=\"400\" r=\"150\" fill=\"#ffffff\"/><rect x=\"210\" y=\"400\" width=\"600\" height=\"165\" rx=\"82\" fill=\"#ffffff\"/></g><circle class=\"pop\" style=\"--d:0.26s\" cx=\"407\" cy=\"373\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.32s\" cx=\"544\" cy=\"456\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.38s\" cx=\"681\" cy=\"299\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.44s\" cx=\"338\" cy=\"382\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.50s\" cx=\"475\" cy=\"465\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.56s\" cx=\"612\" cy=\"308\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.62s\" cx=\"749\" cy=\"391\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.68s\" cx=\"406\" cy=\"474\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.74s\" cx=\"543\" cy=\"317\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.80s\" cx=\"680\" cy=\"400\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.86s\" cx=\"337\" cy=\"483\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.92s\" cx=\"474\" cy=\"326\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:0.98s\" cx=\"611\" cy=\"409\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.04s\" cx=\"748\" cy=\"492\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.10s\" cx=\"405\" cy=\"335\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.16s\" cx=\"542\" cy=\"418\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.22s\" cx=\"679\" cy=\"501\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.28s\" cx=\"336\" cy=\"344\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.34s\" cx=\"473\" cy=\"427\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.40s\" cx=\"610\" cy=\"510\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.46s\" cx=\"747\" cy=\"353\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.52s\" cx=\"404\" cy=\"436\" r=\"17\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.58s\" cx=\"541\" cy=\"519\" r=\"21\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.64s\" cx=\"678\" cy=\"362\" r=\"13\" fill=\"var(--accent2)\"/><circle class=\"pop\" style=\"--d:1.70s\" cx=\"335\" cy=\"445\" r=\"17\" fill=\"var(--accent2)\"/>"
+    },
+    {
+      "say": "Add up all that water, and it comes to about 1.1 million pounds.",
+      "title": "The cloud wins!",
+      "bars": [
+        {
+          "label": "Cloud",
+          "text": "1,100,000 lb",
+          "value": 1100000
+        },
+        {
+          "label": "Jumbo jet",
+          "text": "987,000 lb",
+          "value": 987000
+        }
+      ]
+    },
+    {
+      "say": "So why doesn't it fall on us? The drops are so tiny, and so spread out, that rising air keeps them up.",
+      "title": "Why doesn't it fall?",
+      "svg": "<g class=\"float\"><g transform=\"translate(-10 -140) scale(1)\"><circle cx=\"330\" cy=\"430\" r=\"130\" fill=\"#ffffff\"/><circle cx=\"480\" cy=\"330\" r=\"175\" fill=\"#ffffff\"/><circle cx=\"660\" cy=\"400\" r=\"150\" fill=\"#ffffff\"/><rect x=\"210\" y=\"400\" width=\"600\" height=\"165\" rx=\"82\" fill=\"#ffffff\"/></g></g><path class=\"flow\" d=\"M 300 770 L 300 520\" stroke=\"var(--accent)\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><polygon points=\"266,515 334,515 300,460\" fill=\"var(--accent)\"/><path class=\"flow\" d=\"M 500 770 L 500 520\" stroke=\"var(--accent)\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><polygon points=\"466,515 534,515 500,460\" fill=\"var(--accent)\"/><path class=\"flow\" d=\"M 700 770 L 700 520\" stroke=\"var(--accent)\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><polygon points=\"666,515 734,515 700,460\" fill=\"var(--accent)\"/>"
+    },
+    {
+      "say": "Did you get it right? Next one: a blue whale, or ten elephants? Tell me in the comments.",
+      "title": "Blue whale or 10 elephants?",
+      "svg": "<g class=\"float\"><path d=\"M 110 400 Q 130 210 430 210 Q 690 215 800 380 Q 850 330 850 250 Q 900 300 915 340 Q 950 310 985 300 Q 970 420 870 450 Q 760 590 430 590 Q 130 580 110 400 Z\" fill=\"var(--accent2)\"/><path d=\"M 120 440 Q 300 500 620 560 Q 540 590 430 590 Q 150 580 120 440 Z\" fill=\"var(--ink)\"/><circle cx=\"235\" cy=\"375\" r=\"17\" fill=\"var(--bg)\"/></g><text class=\"pop\" style=\"--d:1.8s\" x=\"500\" y=\"745\" font-size=\"130\" text-anchor=\"middle\" fill=\"var(--accent)\">VS 10</text>"
+    }
+  ]
+}
