@@ -3,27 +3,31 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 from difflib import SequenceMatcher
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # The other download route is blocked in cloud sessions.
-MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
-# Ready-made voices that come with the model. None is a copy of a real person we picked.
-VOICES = ("aiden", "ryan", "uncle_fu", "dylan", "eric", "vivian", "serena", "ono_anna", "sohee")
-NARRATOR = {"voice": "aiden", "how": "Fast, casual and upbeat, like a young guy telling his friend a story. Not an announcer."}
+MODEL = "openbmb/VoxCPM2"  # Apache-2.0. Invents a voice from a description, so nobody real is copied.
+NARRATOR = {"voice": "A teenage boy telling his friend a funny story, casual and amused, natural everyday speech, not a narrator"}
+HELLO = "Yeah, no, I was there. I saw the whole thing, and, uh, honestly? I still don't know what to tell you."
 
 
-def lines(script):
-    """Return (words, voice, direction) per scene. cast gives each character a voice; a scene names who speaks."""
+def passages(script):
+    """Return [words, who, direction, beat] with neighbouring scenes joined, so a voice talks on instead of starting over every line."""
     cast = {"narrator": NARRATOR, **script.get("cast", {})}
     out = []
     for number, scene in enumerate(script["scenes"], 1):
-        part = cast.get(scene.get("who", "narrator"))
-        if not part or part.get("voice") not in VOICES:
-            sys.exit(f"scene {number}: who must be in cast, with a voice from {', '.join(VOICES)}")
-        out.append((scene["say"].replace('"', ""), part["voice"], scene.get("how") or part.get("how", "")))
-    return out
+        who, how, say = scene.get("who", "narrator"), scene.get("how", ""), scene["say"].replace('"', "")
+        if not cast.get(who, {}).get("voice"):
+            sys.exit(f"scene {number}: {who} needs a voice described in cast")
+        if out and out[-1][1:] == [who, how, 0] and len(f"{out[-1][0]} {say}".split()) <= 45:
+            out[-1][0] += " " + say
+        else:
+            out.append([say, who, how, 0])
+        out[-1][3] = scene.get("beat", 0)  # Seconds of silence after this line, while something happens.
+    return cast, out
 
 
 def same_words(wanted, heard):
@@ -45,34 +49,33 @@ def main(path, out):
     import soundfile
     import torch
     from faster_whisper import WhisperModel
-    from qwen_tts import Qwen3TTSModel
+    from voxcpm import VoxCPM
 
     script = json.loads(Path(path).read_text())
-    parts = lines(script)
-    voice = Qwen3TTSModel.from_pretrained(MODEL, device_map="cpu", dtype=torch.bfloat16)
+    cast, parts = passages(script)
+    voice = VoxCPM.from_pretrained(MODEL, load_denoiser=False, optimize=False)
     ears = WhisperModel("base.en", device="cpu", compute_type="int8")
-    best, todo, started = {}, list(range(len(parts))), time.time()
-    for take in range(3):
-        torch.manual_seed(take + 3)
-        for batch in (todo[i:i + 8] for i in range(0, len(todo), 8)):
-            says, voices, hows = zip(*(parts[i] for i in batch))
-            sounds, rate = voice.generate_custom_voice(
-                text=list(says), speaker=list(voices), instruct=list(hows), language=["English"] * len(batch), max_new_tokens=130)
-            for i, sound in zip(batch, sounds):
-                sound = trim(sound, rate)
+    rate, started, pieces = voice.tts_model.sample_rate, time.time(), []
+    with tempfile.TemporaryDirectory() as folder:
+        for who in dict.fromkeys(part[1] for part in parts):  # Meet each character once, then keep that voice.
+            torch.manual_seed(cast[who].get("seed", 7))
+            hello = voice.generate(text=f"({cast[who]['voice']}){cast[who].get('hello', HELLO)}")
+            soundfile.write(f"{folder}/{who}.wav", hello, rate)
+        for number, (say, who, how, beat) in enumerate(parts, 1):
+            best = (-1,)
+            for take in range(3):
+                torch.manual_seed(take + 3)
+                sound = trim(voice.generate(text=f"({how}){say}" if how else say, reference_wav_path=f"{folder}/{who}.wav"), rate)
                 heard = " ".join(x.text for x in ears.transcribe(librosa.resample(sound, orig_sr=rate, target_sr=16000))[0])
-                score = same_words(parts[i][0], heard)
-                if i not in best or score > best[i][0]:
-                    best[i] = (score, sound, heard)
-            print(f"take {take + 1}: {len(best)}/{len(parts)} lines, {time.time() - started:.0f}s", flush=True)
-        todo = [i for i in todo if best[i][0] < 0.85]
-        if not todo:
-            break
-    for i in todo:
-        print(f"scene {i + 1} may be misread. Wanted: {parts[i][0]} Heard: {best[i][2].strip()}")
-    gap = np.zeros(int(rate * script.get("pause", 0.35)), dtype=np.float32)
-    # Each line at the same loudness, so no character is hard to hear.
-    pieces = [x for i in range(len(parts)) for x in (best[i][1] * (0.08 / np.sqrt(np.mean(best[i][1] ** 2))), gap)]
+                best = max(best, (same_words(say, heard), take, sound, heard), key=lambda one: one[0])
+                if best[0] >= 0.88:
+                    break
+            if best[0] < 0.88:
+                print(f"may be misread. Wanted: {say} Heard: {best[3].strip()}")
+            print(f"{number}/{len(parts)} {who}, {time.time() - started:.0f}s", flush=True)
+            # People answer at different speeds: a beat after a question or a long passage, almost none after a short line.
+            gap = beat or (0.5 if say.endswith("?") else 0.2 + min(len(say.split()), 30) * 0.008)
+            pieces += [best[2] * (0.08 / np.sqrt(np.mean(best[2] ** 2))), np.zeros(int(rate * gap), dtype=np.float32)]
     audio = np.concatenate(pieces[:-1])
     soundfile.write(out, audio / max(1, np.abs(audio).max()), rate)
     print(f"{out} ({len(audio) / rate:.1f}s)")

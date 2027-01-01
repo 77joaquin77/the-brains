@@ -9,7 +9,7 @@ import { World, type Shot } from "./world";
 declare const require: { context: (folder: string, deep: boolean, match: RegExp) => (path: string) => { default: (world: World) => Shot[] } };
 const stories = require.context("./stories", false, /\.ts$/);
 
-export type StoryProps = { audio: string; seconds: number; story: string; dance?: boolean; scenes: { start: number; end: number; words: Word[] }[] };
+export type StoryProps = { audio: string; seconds: number; story: string; dance?: boolean; scenes: { start: number; end: number; words: Word[]; cuts?: [number, number, number?, number?, number?][] }[] };
 
 export const Story: React.FC<StoryProps> = ({ audio, story, dance, scenes }) => {
   const now = useCurrentFrame() / useVideoConfig().fps;
@@ -42,7 +42,9 @@ export const Story: React.FC<StoryProps> = ({ audio, story, dance, scenes }) => 
       graphics.current = new GraphicsBot(renderer.current, world, 720, 1280);
     }
     const { start, end } = scenes[index];
-    shots[index](now - start, (now - start) / (end - start));
+    const p = (now - start) / (end - start), cut = scenes[index].cuts?.filter(([at]) => at <= p).pop();
+    shots[index](now - start, p);
+    if (cut) world.cut(...(cut.slice(1) as [number]));
     graphics.current!.render();
     continueRender(waiting);
   }, [ready, waiting, index, now, scenes, shots, world]);

@@ -2,7 +2,7 @@ import json
 import unittest
 
 from make import HERE, align, check_script, dance, svg_problem, time_words
-from narrate import lines, same_words
+from narrate import passages, same_words
 
 
 class MakeTest(unittest.TestCase):
@@ -27,6 +27,12 @@ class MakeTest(unittest.TestCase):
         story["scenes"][0]["say"] = ""
         self.assertEqual(len(check_script({**story, "story": "missing"})), 2)
 
+    def test_camera_cuts_are_checked(self):
+        story = json.loads((HERE / "examples/goat-king-cast.json").read_text())
+        self.assertEqual(check_script(story), [])
+        story["scenes"][0]["cuts"] = [[1.5, 0.5]]
+        self.assertEqual(len(check_script(story)), 1)
+
     def test_story_sound_is_checked_and_keeps_its_length(self):
         import numpy as np
 
@@ -44,10 +50,13 @@ class MakeTest(unittest.TestCase):
     def test_voice_bot_casts_each_line_and_hears_mistakes(self):
         script = json.loads((HERE / "examples/goat-king-cast.json").read_text())
         self.assertEqual(check_script(script), [])
-        parts = lines(script)
-        self.assertEqual({voice for _, voice, _ in parts}, {"aiden", "uncle_fu", "ryan"})
+        cast, parts = passages(script)
+        self.assertEqual({who for _, who, _, _ in parts}, set(cast))
+        self.assertEqual(" ".join(say for say, *_ in parts), " ".join(scene["say"] for scene in script["scenes"]))
+        self.assertLess(len(parts), len(script["scenes"]))  # Lines are joined, so the voice talks on.
+        self.assertEqual([beat for *_, beat in parts if beat], [scene["beat"] for scene in script["scenes"] if scene.get("beat")])
         with self.assertRaises(SystemExit):
-            lines({"scenes": [{"say": "Hi", "who": "nobody"}]})
+            passages({"scenes": [{"say": "Hi", "who": "nobody"}]})
         self.assertEqual(same_words("He burped.", "he burped"), 1)
         self.assertLess(same_words("Bring me your king!", "Thanks for watching"), 0.85)
 

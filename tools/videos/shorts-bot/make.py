@@ -37,6 +37,9 @@ def check_script(script):
                 errors.append(f"scene {number}: a dance scene needs beats, 1-64")
             if scene.get("music", "tense") not in MOODS:
                 errors.append(f"scene {number}: music must be one of {', '.join(MOODS)}")
+            for cut in scene.get("cuts", []):
+                if not 2 <= len(cut) <= 5 or not 0 < cut[0] < 1 or not 0.2 <= cut[1] <= 2:
+                    errors.append(f"scene {number}: a cut is [when 0-1, zoom 0.2-2, degrees around, up, to the side]")
             for effect in scene.get("effects", []):
                 if len(effect) != 3 or effect[0] not in EFFECTS or not all(0 <= x <= 1 for x in effect[1:]):
                     errors.append(f"scene {number}: an effect is [name, when 0-1, loudness 0-1] with a name from {', '.join(EFFECTS)}")

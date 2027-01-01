@@ -4,7 +4,7 @@
   "story": "goat-king",
   "scenes": [
     {
-      "say": "Please don't tell the king he is a goat.",
+      "say": "Okay, so, please don't tell the king he's a goat.",
       "music": "playful",
       "effects": [
         [
@@ -17,10 +17,19 @@
           0.6,
           0.6
         ]
+      ],
+      "cuts": [
+        [
+          0.55,
+          0.5,
+          0,
+          0.7,
+          0.3
+        ]
       ]
     },
     {
-      "say": "He has the crown. Nobody dares to ask.",
+      "say": "I mean, he's got the crown. So nobody's gonna ask.",
       "music": "playful",
       "effects": [
         [
@@ -36,7 +45,7 @@
       ]
     },
     {
-      "say": "One day, it just fell on his head.",
+      "say": "It just, like, fell on his head one day.",
       "music": "playful",
       "effects": [
         [
@@ -54,10 +63,19 @@
           0.65,
           0.7
         ]
+      ],
+      "cuts": [
+        [
+          0.62,
+          0.6,
+          20,
+          0.1,
+          0
+        ]
       ]
     },
     {
-      "say": "If he likes a law, he eats it. If he doesn't, he eats it.",
+      "say": "If he likes a law, he eats it. If he doesn't like it? He eats it.",
       "music": "playful",
       "effects": [
         [
@@ -74,6 +92,22 @@
           "chomp",
           0.8,
           0.9
+        ]
+      ],
+      "cuts": [
+        [
+          0.27,
+          0.6,
+          -18,
+          0.2,
+          -0.1
+        ],
+        [
+          0.78,
+          0.6,
+          -18,
+          0.2,
+          -0.1
         ]
       ]
     },
@@ -92,10 +126,19 @@
           0.6
         ]
       ],
-      "who": "knight"
+      "who": "knight",
+      "cuts": [
+        [
+          0.55,
+          0.6,
+          0,
+          0.1,
+          0.9
+        ]
+      ]
     },
     {
-      "say": "Every day, he gets a letter with burnt edges. He eats that too.",
+      "say": "And every single day he gets this letter, all burnt around the edges. Yeah, he eats that too.",
       "music": "playful",
       "effects": [
         [
@@ -113,10 +156,26 @@
           0.75,
           1
         ]
+      ],
+      "cuts": [
+        [
+          0.3,
+          0.5,
+          15,
+          -0.3,
+          0.2
+        ],
+        [
+          0.64,
+          0.5,
+          -12,
+          1.1,
+          0.2
+        ]
       ]
     },
     {
-      "say": "Then one day, no letter came. A dragon did.",
+      "say": "Then one day, no letter. We got a dragon.",
       "music": "tense",
       "effects": [
         [
@@ -134,10 +193,19 @@
           0.75,
           0.7
         ]
+      ],
+      "cuts": [
+        [
+          0.28,
+          0.55,
+          -10,
+          0.3,
+          -0.6
+        ]
       ]
     },
     {
-      "say": "It landed on our tall tower. Now it's short.",
+      "say": "It landed on our really tall tower. It's, uh, not that tall anymore.",
       "music": "tense",
       "effects": [
         [
@@ -155,7 +223,17 @@
           0.5,
           0.9
         ]
-      ]
+      ],
+      "cuts": [
+        [
+          0.66,
+          0.55,
+          0,
+          2.5,
+          0
+        ]
+      ],
+      "beat": 0.7
     },
     {
       "say": "Bring me your king!",
@@ -175,7 +253,7 @@
       "who": "dragon"
     },
     {
-      "say": "Our bravest knight hid in a barrel.",
+      "say": "So our bravest knight goes and hides in a barrel.",
       "music": "tense",
       "effects": [
         [
@@ -193,10 +271,19 @@
           0.72,
           0.9
         ]
+      ],
+      "cuts": [
+        [
+          0.78,
+          0.55,
+          0,
+          0.3,
+          0.9
+        ]
       ]
     },
     {
-      "say": "So it was just me. And the goat.",
+      "say": "Which leaves me. And the goat.",
       "music": "tense",
       "effects": [
         [
@@ -209,10 +296,19 @@
           0.6,
           0.6
         ]
+      ],
+      "cuts": [
+        [
+          0.5,
+          0.5,
+          -10,
+          0.3,
+          0.9
+        ]
       ]
     },
     {
-      "say": "The dragon bent down. All the way down.",
+      "say": "And this dragon leans down. Like, all the way down.",
       "music": "tense",
       "effects": [
         [
@@ -230,7 +326,17 @@
           0.65,
           0.9
         ]
-      ]
+      ],
+      "cuts": [
+        [
+          0.5,
+          0.6,
+          14,
+          0.3,
+          0
+        ]
+      ],
+      "beat": 0.9
     },
     {
       "say": "You never answered my letters.",
@@ -247,10 +353,19 @@
           0.4
         ]
       ],
-      "who": "dragon"
+      "who": "dragon",
+      "cuts": [
+        [
+          0.5,
+          0.6,
+          -10,
+          0.3,
+          0
+        ]
+      ]
     },
     {
-      "say": "The king looked up. He thought about it. Then he burped.",
+      "say": "The king looks up. He thinks about it. And he burps.",
       "music": "tense",
       "effects": [
         [
@@ -263,10 +378,27 @@
           0.68,
           1
         ]
-      ]
+      ],
+      "cuts": [
+        [
+          0.33,
+          0.6,
+          16,
+          0.3,
+          0
+        ],
+        [
+          0.64,
+          0.75,
+          -8,
+          0.2,
+          0.1
+        ]
+      ],
+      "beat": 1.5
     },
     {
-      "say": "The dragon froze.",
+      "say": "And the dragon just freezes.",
       "music": "tense",
       "effects": [
         [
@@ -279,7 +411,17 @@
           0.5,
           0.5
         ]
-      ]
+      ],
+      "cuts": [
+        [
+          0.72,
+          0.6,
+          0,
+          0.3,
+          0
+        ]
+      ],
+      "beat": 0.8
     },
     {
       "say": "Gerald?",
@@ -297,10 +439,11 @@
         ]
       ],
       "who": "dragon",
-      "how": "A huge dragon suddenly tender, whispering, about to cry."
+      "how": "A huge dragon suddenly tender, whispering, about to cry.",
+      "beat": 1.3
     },
     {
-      "say": "I found a scrap of the last letter. Have you seen my goat?",
+      "say": "So I pick up this scrap of the last letter. And it says, have you seen my goat?",
       "music": "epic",
       "effects": [
         [
@@ -313,10 +456,26 @@
           0.65,
           0.7
         ]
+      ],
+      "cuts": [
+        [
+          0.32,
+          0.7,
+          0,
+          0.45,
+          0
+        ],
+        [
+          0.82,
+          0.55,
+          0,
+          -0.3,
+          0.8
+        ]
       ]
     },
     {
-      "say": "Every letter asked that. And Gerald ate them all.",
+      "say": "That's what every letter said. And Gerald ate all of them.",
       "music": "epic",
       "effects": [
         [
@@ -334,7 +493,24 @@
           0.6,
           0.8
         ]
-      ]
+      ],
+      "cuts": [
+        [
+          0.33,
+          0.55,
+          18,
+          0.1,
+          0
+        ],
+        [
+          0.66,
+          1.15,
+          -20,
+          0.6,
+          0
+        ]
+      ],
+      "beat": 0.6
     },
     {
       "say": "Very wise.",
@@ -351,10 +527,19 @@
           0.6
         ]
       ],
-      "who": "knight"
+      "who": "knight",
+      "cuts": [
+        [
+          0.5,
+          0.6,
+          0,
+          0.5,
+          0
+        ]
+      ]
     },
     {
-      "say": "They flew home together.",
+      "say": "So they flew home together. I'm not crying.",
       "music": "playful",
       "effects": [
         [
@@ -372,10 +557,20 @@
           0.8,
           0.7
         ]
-      ]
+      ],
+      "cuts": [
+        [
+          0.75,
+          0.85,
+          10,
+          0.5,
+          0
+        ]
+      ],
+      "beat": 0.8
     },
     {
-      "say": "But his crown fell off.",
+      "say": "Oh, but his crown fell off.",
       "music": "playful",
       "effects": [
         [
@@ -396,7 +591,7 @@
       ]
     },
     {
-      "say": "So now we have a brand new queen.",
+      "say": "So, um, we have a new queen now.",
       "music": "playful",
       "effects": [
         [
@@ -408,6 +603,22 @@
           "clang",
           0.45,
           0.5
+        ]
+      ],
+      "cuts": [
+        [
+          0.36,
+          0.5,
+          0,
+          0.4,
+          -2
+        ],
+        [
+          0.68,
+          0.5,
+          0,
+          0.5,
+          2
         ]
       ]
     },
@@ -435,21 +646,36 @@
           0.82,
           0.7
         ]
+      ],
+      "cuts": [
+        [
+          0.5,
+          0.6,
+          0,
+          0.1,
+          0
+        ],
+        [
+          0.78,
+          0.5,
+          -10,
+          0.2,
+          0
+        ]
       ]
     }
   ],
   "cast": {
     "narrator": {
-      "voice": "aiden",
-      "how": "Fast, hushed and funny, like a kid sharing a secret with a friend."
+      "voice": "A teenage boy telling his friend a funny story, casual and amused, natural everyday speech, not a narrator"
     },
     "dragon": {
-      "voice": "uncle_fu",
-      "how": "A huge dragon, deep and loud, slow and rumbling."
+      "voice": "A huge old dragon, very deep gravelly man's voice, slow and heavy",
+      "hello": "Who goes there? I have flown a very long way, and I am tired."
     },
     "knight": {
-      "voice": "ryan",
-      "how": "A nervous knight trying to sound important."
+      "voice": "A nervous middle-aged British man trying to sound important",
+      "hello": "Ah, yes. Quite right, sir. I was just, um, checking the door."
     }
   }
 }

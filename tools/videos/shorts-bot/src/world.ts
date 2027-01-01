@@ -627,12 +627,25 @@ void main() {
     });
   }
 
+  /** What the camera points at, kept so a cut can move in on it. */
+  aim = new THREE.Vector3();
+
   look(from: Vec, to: Vec, fov = 50, shake = 0, t = 0) {
+    this.aim.set(...to);
     this.camera.position.set(from[0] + Math.sin(t * 61) * shake, from[1] + Math.sin(t * 47 + 1) * shake, from[2]);
     this.camera.fov = fov;
     this.focus = Math.hypot(from[0] - to[0], from[1] - to[1], from[2] - to[2]);
     this.camera.lookAt(...to);
     this.camera.updateProjectionMatrix();
+  }
+
+  /** Another angle on the same moment: closer (zoom under 1), turned around it (degrees), and aimed up or to the side. */
+  cut(zoom: number, turn = 0, up = 0, side = 0) {
+    const { camera, aim } = this, a = turn * Math.PI / 180, x = camera.position.x - aim.x, z = camera.position.z - aim.z;
+    camera.position.set(aim.x + x * Math.cos(a) + z * Math.sin(a) + side * 0.5, camera.position.y + up * 0.5, aim.z - x * Math.sin(a) + z * Math.cos(a));
+    camera.fov *= zoom;
+    camera.lookAt(aim.x + side, aim.y + up, aim.z);
+    camera.updateProjectionMatrix();
   }
 
   private town() {

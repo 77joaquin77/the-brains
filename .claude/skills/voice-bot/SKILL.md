@@ -17,24 +17,36 @@ Learned so far, from a 66-second 3D story with 12.9 million views: about 120 wor
 every 1.5 seconds, up to 4.6 seconds with no talking while something happens, one big caption
 word at a time, a threat that picks people one by one, and a twist in the last line.
 
+Why ours sounded like AI, measured against it: our pauses were all nearly the same length (they
+varied by 0.16 seconds, theirs by 1.94), we talked faster (4.0 words a second against 2.8), and each
+line was recorded on its own, so the voice started over every sentence.
+
 ## Write for the voice
+- Write how people talk, not how they write: "he's", "gonna", "so", a rare "um" or "like", a line
+  that reacts ("I'm not crying"). Read it out loud; if nobody would say it to a friend, rewrite it.
+- Leave silence. Give a scene a `beat` (seconds, 0.6-1.5) after a joke or while something big happens.
 - One idea per line, 3-12 words. Cut any word the picture already shows.
 - Give characters their own short lines with `who`, so the narrator never says "he growled".
 - Spell out tricky numbers the way they are said.
 
 ## Direct it
-In the script file, `cast` gives each character a voice and a direction; a scene's `who` picks the
-speaker, and its `how` overrides the direction for one line. See `examples/goat-king-cast.json`.
-Voices: aiden and ryan are native English; uncle_fu is deep; the rest are in `narrate.py`.
-Direct it like an actor: "hushed and funny, like a kid sharing a secret".
+In the script file, `cast` gives each character a `voice`, described in plain words: age, mood, accent,
+who they are talking to. Say what it is not, too ("not a narrator"). The voice is invented from those
+words. An optional `hello` is the first thing they ever say, which sets how they sound; `seed` tries a
+different person. A scene's `who` picks the speaker, and `how` directs one line.
+See `examples/goat-king-cast.json`.
 ```
 cd tools/videos/shorts-bot
 python3 -m venv .voice && .voice/bin/pip install -q -r requirements-voice.txt   # once
-.voice/bin/python narrate.py script.json voice.wav      # about 3 minutes for a one-minute story
+.voice/bin/python narrate.py script.json voice.wav      # about 10 minutes for a one-minute story
 .venv/bin/python make.py script.json voice.wav
 ```
-`narrate.py` listens to each line, records it again if words are wrong, and names any line still
-wrong after three tries. Fix those lines; do not post them.
+`narrate.py` joins neighbouring lines so the voice talks on, listens back, records again if words are
+wrong, and names anything still wrong after three tries. Fix those lines; do not post them.
+
+## Cut faster
+In a 3D story, a scene's `cuts` move the camera partway through: `[when 0-1, zoom, degrees around, up,
+to the side]`. Aim for a new angle every 1 to 1.5 seconds. Look at a frame from each before rendering.
 
 ## Choosing
 Claude cannot judge how a voice sounds. Send two or three versions of the same lines and let the

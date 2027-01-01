@@ -1,5 +1,6 @@
 // "Do not tell the king he is a goat": one function per scene in the script, in the same order.
 import * as THREE from "three";
+import { dressHall, dressYard } from "../castle";
 import { Actor, World, add, ball, block, glow, meadow, paint, person, picture, speckles, tree, type Shot } from "../world";
 
 const mix = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
@@ -217,6 +218,8 @@ export default function goatKing(w: World): Shot[] {
   add(steps, block(6, 0.35, 4, 0.05), paint("#dcdff0"), [0, 0.17, 0]);
   add(steps, block(4.6, 0.35, 2.8, 0.05), paint("#c8202f"), [0, 0.5, -0.4]);
 
+  const court = dressHall(hall);
+
   // The castle yard.
   const yard = new THREE.Group();
   yard.position.x = YARD;
@@ -241,6 +244,7 @@ export default function goatKing(w: World): Shot[] {
     yard.add(cloth);
     return cloth;
   });
+  const village = dressYard(yard);
   const tower = new THREE.Group();
   add(tower, new THREE.CylinderGeometry(2.2, 2.4, 13, 20), new THREE.MeshStandardMaterial({ map: speckles("#9a9486", ["#d2cbba", "#c5beac", "#ddd6c5"], [4, 5], true), roughness: 1 }), [0, 6.5, 0]);
   add(tower, new THREE.CylinderGeometry(2.8, 2.4, 1, 20), paint("#cdc6b5"), [0, 13.2, 0]);
@@ -307,8 +311,13 @@ export default function goatKing(w: World): Shot[] {
     return thing;
   };
   /** Clear the stage, and put every part that can change back where it started. */
-  const start = (sky: "day" | "dusk" | "red" | "room", x = HALL) => {
+  const start = (sky: "day" | "dusk" | "red" | "room", t: number, x = HALL, lively = 0.12) => {
     w.reset(sky, x, 0);
+    if (x === HALL) { court.people.visible = true; court.people.move(t, lively); court.tick(t); }
+    else {
+      village.ground.visible = sky === "day"; // They run for it while the dragon is angry, and the brave ones watch from the wall.
+      village.ground.move(t, lively); village.top.move(t, sky === "red" ? 0.9 : lively); village.tick(t);
+    }
     if (sky === "red") w.scene.fog = new THREE.Fog("#b0504a", 45, 170);
     king.hat.visible = queen.hat.visible = true;
     king.jaw.position.set(0, -0.14, 0.3);
@@ -347,7 +356,7 @@ export default function goatKing(w: World): Shot[] {
   return [
     // Please don't tell the king he is a goat.
     (t, p) => {
-      start("day");
+      start("day", t);
       enthrone(-3.6);
       chew(t);
       boy.at(HALL - 1.15, 1.6, 0.35).mood("scared").reach(0, 2.25);
@@ -357,7 +366,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // He has the crown. Nobody dares to ask.
     (t, p) => {
-      start("day");
+      start("day", t);
       enthrone(-3.6);
       chew(t);
       if (p < 0.4) w.look([HALL + 0.4, 2.6, 2.4 - t * 0.6], [HALL, 2.9, -3.6], 46);
@@ -373,7 +382,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // One day, the crown just fell on his head.
     (t, p) => {
-      start("dusk");
+      start("dusk", t);
       put(hook, HALL, 4.9, -5.3);
       hook.scale.setScalar(1.3);
       const drop = p < 0.38 ? 0 : Math.min(1, ((p - 0.38) / 0.12) ** 2), on = drop >= 1;
@@ -387,7 +396,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // If he likes a law, he eats it. If he doesn't, he eats it.
     (t, p) => {
-      start("day");
+      start("day", t);
       put(steps, HALL, 0, -4.6); put(throne, HALL, 0.6, -5);
       const half = p < 0.5 ? 0 : 1, q = (p - half * 0.5) * 2, gone = ease((q - 0.45) * 2.6);
       boy.at(HALL - 1.5, 0, 1.15).mood(half ? "sad" : "happy").reach(0, 1.6);
@@ -403,7 +412,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // "Very wise," says the knight. Every time.
     (t, p) => {
-      start("day");
+      start("day", t);
       put(steps, HALL, 0, -4.6); put(throne, HALL, 0.6, -5);
       knight.at(HALL - 0.95, 0.3, 0.25).mood("calm").reach(p > 0.3 ? 1.1 : 0);
       knight.arms.forEach((arm, i) => (arm.rotation.z = (i ? -1 : 1) * 0.5));
@@ -416,7 +425,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // Every day, somebody sends him a letter with burnt edges. He eats that too.
     (t, p) => {
-      start("day");
+      start("day", t);
       put(steps, HALL, 0, -4.6); put(throne, HALL, 0.6, -5);
       const slide = ease(p * 2.6), gulp = ease((p - 0.66) * 7);
       king.at(HALL + 0.2, -1.4, 0.12);
@@ -438,7 +447,7 @@ export default function goatKing(w: World): Shot[] {
     // Then one day, no letter came. A dragon did.
     (t, p) => {
       const over = p > 0.55;
-      start(over ? "red" : "day");
+      start(over ? "red" : "day", t);
       put(steps, HALL, 0, -4.6); put(throne, HALL, 0.6, -5);
       if (!over) {
         boy.at(HALL - 0.6, 0.6, 0.3).mood("calm").reach(0.9, 0.9);
@@ -458,7 +467,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // It landed on our tall tower. Now it's short.
     (t, p) => {
-      start("day", YARD);
+      start("day", t, YARD);
       const down = ease((p - 0.38) * 7), fall = Math.min(1, p / 0.38);
       put(tower, YARD, 0, -7).scale.set(1 + down * 0.14, 1 - down * 0.55, 1 + down * 0.14);
       const top = 13.7 * (1 - down * 0.55);
@@ -472,7 +481,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // "Bring me your king!" it roared.
     (t, p) => {
-      start("red", YARD);
+      start("red", t, YARD);
       put(tower, YARD, 0, -9).scale.set(1.14, 0.45, 1.14);
       beast.at(YARD, -9, 0, 6.15);
       beast.scale.setScalar(1.7);
@@ -487,7 +496,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // Our bravest knight ran to hide in a barrel. It was full.
     (t, p) => {
-      start("day", YARD);
+      start("day", t, YARD);
       put(barrel, YARD + 0.7, 0, 0.6);
       const run = p / 0.35, pop = ease((p - 0.55) * 6);
       if (p < 0.35) knight.at(YARD + mix(-3.6, -1.05, run), 1.2, Math.PI / 2 - 0.2).mood("scared").run(t, 19).reach(2.2 + Math.sin(t * 20) * 0.4);
@@ -503,7 +512,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // So it was just me. And the goat.
     (t, p) => {
-      start("day", YARD);
+      start("day", t, YARD);
       put(cover, YARD + 0.3, 0.07, 1);
       boy.at(YARD - 0.8, 1, 0.1).mood("scared");
       boy.position.x += Math.sin(t * 36) * 0.015;
@@ -515,7 +524,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // The dragon bent down.
     (t, p) => {
-      start("red", YARD);
+      start("red", t, YARD);
       const q = ease(p * 1.3);
       beast.at(YARD, -6.4);
       beast.scale.setScalar(2.1);
@@ -527,7 +536,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // "You never answered my letters," it growled.
     (t) => {
-      start("red", YARD);
+      start("red", t, YARD);
       beast.at(YARD, -6.4);
       beast.scale.setScalar(2.1);
       bend(1.68, 0.2);
@@ -539,7 +548,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // The king looked up. Then he burped.
     (t, p) => {
-      start("day", YARD);
+      start("day", t, YARD);
       put(cover, YARD, 0.07, 0.5);
       king.at(YARD + 0.05, 0.3, 0.25);
       const burp = p > 0.66;
@@ -555,7 +564,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // The dragon froze. Its lip began to shake.
     (t, p) => {
-      start("dusk", YARD);
+      start("dusk", t, YARD);
       beast.at(YARD, -6.4);
       beast.scale.setScalar(2.1);
       const back = ease(p * 2);
@@ -570,7 +579,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // "Gerald?" it whispered.
     (t, p) => {
-      start("dusk", YARD);
+      start("dusk", t, YARD);
       beast.at(YARD, -6.4);
       beast.scale.setScalar(2.1);
       bend(mix(1.3, 1.62, ease(p * 1.5)), 0.2);
@@ -584,7 +593,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // I found a scrap of the last letter. It said, "Have you seen my goat?"
     (t, p) => {
-      start("day", YARD);
+      start("day", t, YARD);
       if (p < 0.6) {
         boy.at(YARD, 0.6).mood("calm").reach(1.5);
         boy.head.rotation.x = 0.08;
@@ -604,7 +613,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // Every single letter asked that. And Gerald ate them all.
     (t) => {
-      start("day", YARD);
+      start("day", t, YARD);
       king.at(YARD, 0.4, Math.sin(t * 5) * 0.35, Math.abs(Math.sin(t * 7)) * 0.35);
       king.head.rotation.x = -0.35 + Math.sin(t * 14) * 0.25;
       king.jaw.position.set(0, -0.16 - Math.max(0, Math.sin(t * 14)) * 0.18, 0.3);
@@ -619,7 +628,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // "Very wise," said the knight.
     (t, p) => {
-      start("day", YARD);
+      start("day", t, YARD);
       put(corner, YARD + 1.95, 4.5, 0);
       const out = ease(p * 3);
       knight.at(YARD + mix(1.5, 0.05, out), -0.9, -0.1).mood("calm").reach(0, 0.4);
@@ -630,7 +639,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // They flew home together. Gerald waved. Or he was chewing.
     (t, p) => {
-      start("dusk", YARD);
+      start("dusk", t, YARD);
       beast.angry.visible = false; beast.soft.visible = true;
       flap(t, 22);
       const near = p > 0.45;
@@ -657,7 +666,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // But his crown fell off. It rolled away.
     (t, p) => {
-      start("day");
+      start("day", t);
       put(steps, HALL, 0, -4.6); put(throne, HALL, 0.6, -5);
       if (p < 0.66) {
         const q = p / 0.66;
@@ -681,7 +690,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // So now we have a brand new queen.
     (t, p) => {
-      start("day");
+      start("day", t);
       put(throne, HALL, 0, 1.2, Math.PI);
       boy.at(HALL - 2.05, -0.5, 0.35).mood("happy").reach(0.2, 1.3);
       knight.at(HALL + 2.1, -0.6, -0.35).mood("scared").reach(1.3, 0.2);
@@ -691,7 +700,7 @@ export default function goatKing(w: World): Shot[] {
     },
     // Please don't tell her she's a chicken.
     (t, p) => {
-      start("day");
+      start("day", t);
       const turn = Math.PI * (1 - ease((p - 0.05) * 2.6));
       put(throne, HALL, 0, 1.2, turn);
       queen.at(HALL + Math.sin(turn) * 0.1, 1.2 + Math.cos(turn) * 0.1, turn, 1.25);

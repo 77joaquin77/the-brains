@@ -1,2 +1,6 @@
 faster-whisper==1.2.1
-qwen-tts==0.1.1
+librosa
+voxcpm==2.0.3
+# Newer torch drops a part voxcpm needs.
+torch==2.8.0
+torchaudio==2.8.0
