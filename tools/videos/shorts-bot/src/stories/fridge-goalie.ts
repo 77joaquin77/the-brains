@@ -49,7 +49,7 @@ function pitch(w: World, x: number, trim: string) {
 }
 
 /** Kevin: a hollow fridge with a door that swings, and somebody's bedroom inside. */
-function fridge() {
+export function fridge() {
   const actor = new Actor(), white = paint("#f7f9fc", { roughness: 0.3 }), cold = paint("#cfefff", { emissive: "#4aa3c8", emissiveIntensity: 0.35 });
   add(actor, block(2.1, 4.3, 0.16, 0.05), white, [0, 2.25, -0.75]);
   add(actor, block(1.8, 4, 0.06, 0.02), cold, [0, 2.25, -0.65]);
@@ -124,7 +124,7 @@ function crusher() {
   return actor;
 }
 
-function penguin() {
+export function penguin() {
   const actor = new Actor(), coat = paint("#26304f", { roughness: 0.5 }), belly = paint("#ffffff"), orange = paint("#ff8a1f", { roughness: 0.5 });
   add(actor, ball(0.52), coat, [0, 0.66, 0]).scale.set(1, 1.12, 0.95);
   add(actor, ball(0.45), belly, [0, 0.6, 0.13]).scale.set(0.95, 1.08, 0.95);

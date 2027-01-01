@@ -196,6 +196,55 @@ def music(mood, seconds):
     return track / np.abs(track).max()
 
 
+def dance_track(beats):
+    """Our own party beat at 120 a minute. It grows every 8 beats and goes biggest at the end. Returns (sound, rate)."""
+    beat = 0.5
+    track = np.zeros(int(RATE * beat * beats))
+
+    def put(sound, at, level):
+        start = int(at * beat * RATE)
+        end = min(len(track), start + len(sound))
+        if start < end:
+            track[start:end] += sound[: end - start] * level
+
+    def note(tone, seconds, decay, bright):
+        t = clock(seconds)
+        pitch = 110 * 2 ** (tone / 12)
+        return fade(sum(np.sin(2 * np.pi * pitch * k * t) / k for k in range(1, bright)), 0.004, decay)
+
+    kick, hat = fade(sweep(0.35, 150, 45), 0.001, 0.1), fade(noise(0.08, 7000, 15000), 0.001, 0.018)
+    clap = fade(noise(0.25, 900, 6500), 0.001, 0.055)
+    roots = (0, 0, -4, -2)  # A, A, F, G
+    tune = (12, None, 15, 12, None, 19, 17, 15, 12, None, 10, 12, None, 15, 10, 7)
+    finale = beats - 16
+    for step in range(beats * 4):  # Quarter beats.
+        at, root = step / 4, roots[step // 16 % 4]
+        big = at >= finale
+        if step % 4 == 0:
+            put(kick, at, 0.95)
+        if step % 8 == 4 and at >= 4:
+            put(clap / np.abs(clap).max(), at, 0.42)
+        if step % 4 == 2 or (big and step % 2 == 1):
+            put(hat / np.abs(hat).max(), at, 0.17)
+        if step % 4 != 0 and at >= 2:
+            put(note(root - 12 + (12 if step % 4 == 3 else 0), 0.2, 0.08, 6), at, 0.26)  # The bass bounces between kicks.
+        tone = tune[step // 2 % 16] if step % 2 == 0 else None
+        if tone is not None and at >= 4:
+            put(note(tone + 12, 0.35, 0.1, 5), at, 0.2)
+            put(note(tone + 12, 0.35, 0.1, 5), at + 0.75, 0.06)
+            if big:
+                put(note(tone + 24, 0.3, 0.08, 4), at, 0.1)
+        if step % 8 == 2 and at >= 4:
+            for tone in (0, 3 if root == 0 else 4, 7):
+                put(note(root + 12 + tone, 0.3, 0.11, 7), at, 0.09)
+    for at in range(4, beats, 8):  # A rush of air into every new dancer, and a crash on the change.
+        rush = riser()[-int(RATE * 0.5):]
+        put(rush / np.abs(rush).max(), at - 1, 0.25)
+        put(fade(noise(1.2, 3500, 14000), 0.001, 0.3), at, 0.12)
+    track[-RATE // 20:] *= np.linspace(1, 0, RATE // 20)
+    return np.tanh(track * 1.1), RATE
+
+
 def soundtrack(voice, rate, scenes):
     """Lay music and effects under the voice. Returns (sound, rate)."""
     size = int(len(voice) / rate * RATE)

@@ -23,7 +23,7 @@ function crown() {
 }
 
 /** The king. His jaw is a part of its own, because he never stops chewing. */
-function goat() {
+export function goat() {
   const actor = new Actor(), wool = paint("#fbf8f0"), shade = paint("#e4dccb"), pink = paint("#f3b3a6"), horn = paint("#a08a6a");
   actor.userData.size = 1.15;
   add(actor, block(0.82, 0.8, 1.45, 0.3), wool, [0, 1.12, 0]);
@@ -95,7 +95,7 @@ function chicken() {
   return Object.assign(actor, { hat });
 }
 
-function dragon() {
+export function dragon() {
   const actor = new Actor(), skin = paint("#a81f2d", { roughness: 0.5 }), belly = paint("#f0a35a"), bone = paint("#fff0d6"), dark = paint("#3a0810");
   actor.userData.size = 1.9;
   add(actor, ball(1.35), skin, [0, 1.9, 0]).scale.set(1, 1.05, 1.15);

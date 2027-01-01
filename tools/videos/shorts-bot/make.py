@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from sound import EFFECTS, MOODS, soundtrack
+from sound import EFFECTS, MOODS, dance_track, soundtrack
 
 HERE = Path(__file__).resolve().parent
 FPS = 30
@@ -33,6 +33,8 @@ def check_script(script):
         if not script.get("scenes") or not all(str(scene.get("say", "")).strip() for scene in script["scenes"]):
             errors.append("every scene in a story needs say")
         for number, scene in enumerate(script.get("scenes") or [], 1):
+            if script.get("dance") and scene.get("beats") not in range(1, 65):
+                errors.append(f"scene {number}: a dance scene needs beats, 1-64")
             if scene.get("music", "tense") not in MOODS:
                 errors.append(f"scene {number}: music must be one of {', '.join(MOODS)}")
             for effect in scene.get("effects", []):
@@ -153,6 +155,17 @@ def speak(script):
     return np.concatenate(pieces), rate, scenes
 
 
+def dance(script):
+    """Return (sound, sample rate, scenes): music instead of a voice, and a caption word on every beat."""
+    scenes, at = [], 0
+    for scene in script["scenes"]:
+        start, end = at / 2, (at + scene["beats"]) / 2
+        words = [{"text": word, "start": start + i / 2, "end": start + i / 2 + 0.5} for i, word in enumerate(scene["say"].split())]
+        scenes.append({**scene, "start": start, "end": end, "words": words})
+        at += scene["beats"]
+    return *dance_track(at), scenes
+
+
 def follow_recording(path, guide, rate, scenes):
     """Swap the guide voice for a recording of the same words, moving every time to match it."""
     import numpy as np
@@ -240,14 +253,15 @@ def main(path, recording=None):
     out.mkdir(exist_ok=True)
     public.mkdir(exist_ok=True)
 
-    audio, rate, scenes = speak(script)
+    dancing = script.get("dance")
+    audio, rate, scenes = dance(script) if dancing else speak(script)
     if recording:
         audio, rate, scenes = follow_recording(recording, audio, rate, scenes)
     seconds = len(audio) / rate
-    shortest, longest = STORY_SECONDS if "story" in script else (MIN_SECONDS, MAX_SECONDS)
+    shortest, longest = (10, 75) if dancing else STORY_SECONDS if "story" in script else (MIN_SECONDS, MAX_SECONDS)
     if not shortest <= seconds <= longest:
         sys.exit(f"The voice runs {seconds:.1f}s; edit the script to land between {shortest} and {longest}s")
-    if "story" in script:
+    if "story" in script and not dancing:
         audio, rate = soundtrack(audio, rate, scenes)
     raw = out / f"{name}.raw.wav"
     soundfile.write(raw, audio, rate)

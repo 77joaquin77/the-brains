@@ -1,0 +1,14 @@
+{
+  "title": "Who Danced Best?",
+  "description": "Who danced best? 1, 2, 3 or 4? #dance #animation #funny #3danimation",
+  "story": "town-dance",
+  "dance": true,
+  "scenes": [
+    { "say": "Who dances best?", "beats": 4 },
+    { "say": "#1 The Duck", "beats": 8 },
+    { "say": "#2 The Fridge", "beats": 8 },
+    { "say": "#3 The Dragon", "beats": 8 },
+    { "say": "#4 The Goat King", "beats": 8 },
+    { "say": "Everybody dance! Who won? Comment your number!", "beats": 16 }
+  ]
+}

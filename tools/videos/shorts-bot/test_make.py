@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from make import HERE, align, check_script, svg_problem, time_words
+from make import HERE, align, check_script, dance, svg_problem, time_words
 
 
 class MakeTest(unittest.TestCase):
@@ -60,6 +60,15 @@ class MakeTest(unittest.TestCase):
         self.assertEqual(len(times), 4)
         self.assertAlmostEqual(times[2][1], 1.2)
         self.assertEqual(times[3], (1.5, 1.9))
+
+    def test_dance_runs_on_the_beat(self):
+        script = {"title": "x", "description": "x", "story": "no-shadow", "dance": True, "scenes": [{"say": "Who wins?", "beats": 16}, {"say": "1. Duck", "beats": 8}]}
+        self.assertEqual(check_script(script), [])
+        sound, rate, scenes = dance(script)
+        self.assertEqual(len(sound) / rate, 12)
+        self.assertEqual((scenes[1]["start"], scenes[1]["end"], scenes[1]["words"][1]["start"]), (8, 12, 8.5))
+        del script["scenes"][1]["beats"]
+        self.assertEqual(len(check_script(script)), 1)
 
     def test_align_follows_a_slower_reading(self):
         import numpy as np
