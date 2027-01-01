@@ -35,6 +35,8 @@ def check_script(script):
         for number, scene in enumerate(script.get("scenes") or [], 1):
             if script.get("dance") and scene.get("beats") not in range(1, 65):
                 errors.append(f"scene {number}: a dance scene needs beats, 1-64")
+            if not isinstance(scene.get("pause", 0), (int, float)) or not 0 <= scene.get("pause", 0) <= 5:
+                errors.append(f"scene {number}: pause is 0-5 seconds without talking")
             if scene.get("music", "tense") not in MOODS:
                 errors.append(f"scene {number}: music must be one of {', '.join(MOODS)}")
             for effect in scene.get("effects", []):
@@ -142,14 +144,17 @@ def speak(script):
     times = time_words([word for say in says for word in say], spoken)
 
     # A beat between story scenes, a little longer when the story would end just short of a minute.
-    beat = min(0.65, max(0.38, (STORY_SECONDS[0] + 0.5 - len(audio) / rate) / len(says))) if story else 0
-    breath = np.zeros(int(rate * beat), dtype=audio.dtype)
-    pieces, scenes, cut, done = [], [], 0, 0
+    # A scene can ask for a longer pause, so something can happen with nobody talking.
+    pauses = [scene.get("pause", 0) for scene in script["scenes"]]
+    beat = min(0.65, max(0.38, (STORY_SECONDS[0] + 0.5 - len(audio) / rate - sum(pauses)) / len(says))) if story else 0
+    pieces, scenes, cut, done, silence = [], [], 0, 0, 0
     for number, (scene, say) in enumerate(zip(script["scenes"], says)):
         mine = times[done: done + len(say)]
         done += len(say)
         end = len(audio) if done == len(times) else int((mine[-1][1] + times[done][0]) / 2 * rate)
-        late = number * len(breath) / rate
+        late = silence / rate
+        breath = np.zeros(int(rate * (beat + pauses[number])), dtype=audio.dtype)
+        silence += len(breath)
         scenes.append({**scene, "start": cut / rate + late, "end": (end + len(breath)) / rate + late,
                        "words": [{"text": word, "start": round(start + late, 3), "end": round(stop + late, 3)} for word, (start, stop) in zip(say, mine)]})
         pieces += [audio[cut:end], breath]
@@ -273,7 +278,7 @@ def main(path, recording=None):
     props = out / f"{name}.props.json"
     props.write_text(json.dumps(
         {"audio": f"{name}.wav", "seconds": seconds, "scenes": scenes,
-         **{key: script[key] for key in ("palette", "story") if key in script}}))
+         **{key: script[key] for key in ("palette", "story", "one_word") if key in script}}))
     video = out / f"{name}.mp4"
     browser = [f"--browser-executable={CHROMIUM}"] if CHROMIUM.exists() else []
     if "story" in script:

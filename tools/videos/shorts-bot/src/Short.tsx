@@ -114,17 +114,26 @@ const SceneView: React.FC<{ scene: Scene; first: boolean }> = ({ scene, first })
   );
 };
 
-export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Captions: React.FC<{ words: Word[]; single?: boolean }> = ({ words, single }) => {
   const now = useCurrentFrame() / useVideoConfig().fps;
   const groups: Word[][] = [[]];
   for (const word of words) {
     const group = groups[groups.length - 1];
     const text = [...group, word].map((item) => item.text).join(" ");
     const sentenceEnded = /[.!?]"?$/.test(group[group.length - 1]?.text ?? "");
-    if (group.length && (group.length === 4 || text.length > 24 || sentenceEnded)) groups.push([word]);
+    if (group.length && (single || group.length === 4 || text.length > 24 || sentenceEnded)) groups.push([word]);
     else group.push(word);
   }
   const current = groups.filter((group) => group[0].start <= now).pop() ?? groups[0];
+  if (single) {
+    const [word] = current, age = now - word.start;
+    if (age < 0 || now > word.end + 0.35) return null; // Nothing on screen while nobody talks.
+    return (
+      <div style={{ position: "absolute", top: 1320, left: 70, right: 70, textAlign: "center", fontSize: 92, fontWeight: 900, color: "var(--accent)", scale: `${Math.min(1, 0.7 + age * 4)}` }}>
+        {word.text.replace(/[.,]$/, "")}
+      </div>
+    );
+  }
   return (
     // Kept above the bottom strip, where YouTube and TikTok draw their own buttons and text.
     <div style={{ position: "absolute", top: 1340, left: 70, right: 70, textAlign: "center", fontSize: 68, fontWeight: 900, lineHeight: 1.15 }}>

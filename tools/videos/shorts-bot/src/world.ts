@@ -127,6 +127,9 @@ export class Actor extends THREE.Group {
   head = new THREE.Group();
   arms: THREE.Group[] = [];
   legs: THREE.Group[] = [];
+  /** Only figures made with bend have these. Elbows fold with minus x, knees with plus x. */
+  elbows: THREE.Group[] = [];
+  knees: THREE.Group[] = [];
   face?: THREE.MeshBasicMaterial;
 
   at(x: number, z: number, turn = 0, y = 0) {
@@ -135,7 +138,7 @@ export class Actor extends THREE.Group {
     this.rotation.set(0, turn, 0);
     this.scale.setScalar(this.userData.size ?? 1);
     this.head.rotation.set(0, 0, 0);
-    for (const limb of [...this.arms, ...this.legs]) limb.rotation.set(0, 0, 0);
+    for (const limb of [...this.arms, ...this.legs, ...this.elbows, ...this.knees]) limb.rotation.set(0, 0, 0);
     this.mood("calm");
     return this;
   }
@@ -146,6 +149,8 @@ export class Actor extends THREE.Group {
   run(t: number, speed = 13, reach = 0.9) {
     this.legs.forEach((leg, i) => (leg.rotation.x = Math.sin(t * speed + (i % 2) * Math.PI + (i > 1 ? 1.2 : 0)) * reach));
     this.arms.forEach((arm, i) => (arm.rotation.x = Math.sin(t * speed + (i ? 0 : Math.PI)) * reach));
+    this.knees.forEach((knee, i) => (knee.rotation.x = 0.15 + Math.max(0, Math.cos(t * speed + (i % 2) * Math.PI)) * reach * 1.5));
+    this.elbows.forEach((elbow) => (elbow.rotation.x = -1.5 * Math.min(1, reach)));
     this.position.y += Math.abs(Math.sin(t * speed)) * 0.12;
     return this;
   }
@@ -168,7 +173,7 @@ function limb(actor: Actor, list: THREE.Group[], at: Vec, geometry: THREE.Buffer
 
 type Outfit = "tee" | "hoodie" | "jacket" | "plaid" | "stripes" | "overalls" | "suit" | "robe";
 type Hair = "short" | "messy" | "bun" | "long" | "spiky" | "cap" | "hood" | "bald" | "beanie" | "straw";
-export type Look = { skin: string; shirt: string; pants: string; hair?: string; style?: Hair; outfit?: Outfit; trim?: string; size?: number; glasses?: boolean; beard?: boolean; letter?: string; dress?: boolean; backpack?: string };
+export type Look = { skin: string; shirt: string; pants: string; hair?: string; style?: Hair; outfit?: Outfit; trim?: string; size?: number; glasses?: boolean; beard?: boolean; letter?: string; dress?: boolean; backpack?: string; bend?: boolean };
 
 /** Clothes are painted on flat, the way toy figures have them. */
 function clothes(look: Look, back = false) {
@@ -230,6 +235,22 @@ export function person(look: Look) {
   }
   if (look.dress || look.outfit === "robe") add(actor, new THREE.CylinderGeometry(0.56, 0.8, look.outfit === "robe" ? 0.95 : 0.6, 4, 1), shirt, [0, look.outfit === "robe" ? 0.55 : 0.75, 0], [0, Math.PI / 4, 0]).scale.set(1, 1, 0.7);
   for (const side of [-1, 1]) {
+    if (look.bend) {
+      const arm = limb(actor, actor.arms, [side * 0.79, 1.86, 0], block(0.5, 0.6, 0.52, 0.06), shirt, 0.16), elbow = new THREE.Group();
+      elbow.position.y = -0.42;
+      add(elbow, block(0.48, 0.3, 0.5, 0.06), shirt, [0, -0.08, 0]);
+      add(elbow, block(0.46, 0.38, 0.48, 0.1), skin, [0, -0.35, 0]);
+      arm.add(elbow);
+      actor.elbows.push(elbow);
+      const leg = limb(actor, actor.legs, [side * 0.268, 0.95, 0], block(0.52, 0.56, 0.53, 0.06), pants, 0.22), knee = new THREE.Group();
+      knee.position.y = -0.46;
+      add(knee, block(0.5, 0.4, 0.51, 0.06), pants, [0, -0.08, 0]);
+      add(knee, block(0.535, 0.24, 0.66, 0.06), plastic("#f4f1ea"), [0, -0.36, 0.06]);
+      add(knee, block(0.515, 0.1, 0.53, 0.03), plastic(look.trim ?? "#2a2030"), [0, -0.25, 0.01]);
+      leg.add(knee);
+      actor.knees.push(knee);
+      continue;
+    }
     const arm = limb(actor, actor.arms, [side * 0.79, 1.86, 0], block(0.5, 0.66, 0.52, 0.035), shirt, 0.21);
     add(arm, block(0.49, 0.42, 0.51, 0.035), skin, [0, -0.73, 0]);
     if (look.outfit === "stripes" || look.outfit === "jacket") add(arm, block(0.52, 0.09, 0.54, 0.02), plastic(look.trim ?? "#fff"), [0, -0.46, 0]);

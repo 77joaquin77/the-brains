@@ -26,6 +26,14 @@ class MakeTest(unittest.TestCase):
         story["scenes"][0]["say"] = ""
         self.assertEqual(len(check_script({**story, "story": "missing"})), 2)
 
+    def test_a_pause_has_a_limit(self):
+        story = json.loads((HERE / "examples/no-shadow.json").read_text())
+        story["scenes"][0]["pause"] = 2
+        self.assertEqual(check_script(story), [])
+        for pause in (9, -1, "long"):
+            story["scenes"][0]["pause"] = pause
+            self.assertEqual(len(check_script(story)), 1)
+
     def test_story_sound_is_checked_and_keeps_its_length(self):
         import numpy as np
 
