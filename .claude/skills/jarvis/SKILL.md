@@ -12,7 +12,7 @@ with the answer, use plain words, and keep a status to a few sentences.
 1. No request: say what finished, what is running, and what needs the owner. Look at the
    task list, running work, `git log` and the Note Bot Log first. Never guess a status.
 2. A request: do it, using the skill that fits.
-   - Videos and posting: `daily-shorts`
+   - Videos and posting: `daily-shorts`; extra comparison videos and video check-ins: `why-goat`
    - Notes and reminders: note bot
    - Email, calendar and follow-ups: chief of staff
    - Finding customers: client bot
