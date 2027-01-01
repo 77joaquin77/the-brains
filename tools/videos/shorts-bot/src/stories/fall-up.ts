@@ -275,8 +275,8 @@ export default function fallUp(w: World): Shot[] {
   const splash = (at: Vec, q: number, size = 1) => {
     drops.visible = q > 0 && q < 1;
     for (let i = 0; i < 90; i++) {
-      const a = i * 2.4, out = q * (1.2 + ((i * 0.618) % 1) * 3.6) * size, r = 0.24 * (1 - q) * size;
-      drops.setMatrixAt(i, dot.makeScale(r, r, r).setPosition(at[0] + Math.cos(a) * out, at[1] + Math.sin(q * Math.PI) * (1 + ((i * 0.377) % 1) * 4) * size, at[2] + Math.sin(a) * out));
+      const mess = (n: number) => Math.abs(Math.sin((i + 1) * n) * 43758.5) % 1, a = mess(12.99) * Math.PI * 2, out = q * (0.6 + mess(78.23) * 2.6) * size, r = (0.06 + mess(39.43) * 0.14) * (1 - q) * size;
+      drops.setMatrixAt(i, dot.makeScale(r, r, r).setPosition(at[0] + Math.cos(a) * out, at[1] + Math.sin(q * Math.PI) * (0.4 + mess(93.99) * 2.6) * size, at[2] + Math.sin(a) * out));
     }
     drops.instanceMatrix.needsUpdate = true;
   };
