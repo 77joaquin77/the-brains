@@ -79,11 +79,11 @@ function sneaker() {
 
 /** A child's hand reaching down out of a yellow sleeve; fingers point down and curl away from us. */
 function bigHand() {
-  const hand = new THREE.Group(), skin = paint("#f3c49a", { roughness: 0.5 }), nail = paint("#ffdfd2", { roughness: 0.3 });
+  const hand = new THREE.Group(), skin = paint("#f3c49a", { roughness: 0.5, userData: { finish: "grain" } }), nail = paint("#ffdfd2", { roughness: 0.3 });
   add(hand, block(6.4, 5.6, 2.3, 0.9), skin, [0, 0, 0]);
   add(hand, block(5.2, 4, 2.9, 0.6), skin, [0, 4, 0]);
   add(hand, block(6.8, 1.4, 4.2, 0.5), paint("#fff4e0"), [0, 5.4, 0]);
-  add(hand, block(6.4, 40, 3.8, 0.8), paint("#ffd23f"), [0, 26, 0]);
+  add(hand, block(6.4, 40, 3.8, 0.8), paint("#ffd23f", { userData: { finish: "cloth" } }), [0, 26, 0]);
   const joints: THREE.Group[][] = [];
   for (let i = 0; i < 4; i++) {
     const low = new THREE.Group(), tip = new THREE.Group(), long = [2.3, 2.7, 2.5, 1.9][i];
