@@ -43,6 +43,8 @@ python3 -m venv .voice && .voice/bin/pip install -q -r requirements-voice.txt   
 ```
 `narrate.py` joins neighbouring lines so the voice talks on, listens back, records again if words are
 wrong, and names anything still wrong after three tries. Fix those lines; do not post them.
+It keeps finished parts in `voice.wav.parts/`: if it gets stopped, run the same command to carry on,
+and delete that folder when the video is done.
 
 ## Cut faster
 In a 3D story, a scene's `cuts` move the camera partway through: `[when 0-1, zoom, degrees around, up,

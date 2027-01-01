@@ -1,9 +1,9 @@
 """Voice Bot: act out a script with a different voice for each character: narrate.py script.json out.wav"""
+import hashlib
 import json
 import os
 import re
 import sys
-import tempfile
 import time
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -56,26 +56,37 @@ def main(path, out):
     voice = VoxCPM.from_pretrained(MODEL, load_denoiser=False, optimize=False)
     ears = WhisperModel("base.en", device="cpu", compute_type="int8")
     rate, started, pieces = voice.tts_model.sample_rate, time.time(), []
-    with tempfile.TemporaryDirectory() as folder:
-        for who in dict.fromkeys(part[1] for part in parts):  # Meet each character once, then keep that voice.
+    folder = Path(f"{out}.parts")  # Every finished part is kept, so a stopped recording carries on where it was.
+    folder.mkdir(exist_ok=True)
+    kept = lambda *what: folder / (hashlib.sha1(json.dumps(what).encode()).hexdigest()[:12] + ".wav")
+
+    def save(file, sound):
+        soundfile.write(f"{file}.part", sound, rate, format="WAV", subtype="FLOAT")
+        os.replace(f"{file}.part", file)
+
+    for number, (say, who, how, beat) in enumerate(parts, 1):
+        hello = kept(cast[who])
+        if not hello.exists():  # Meet each character once, then keep that voice.
             torch.manual_seed(cast[who].get("seed", 7))
-            hello = voice.generate(text=f"({cast[who]['voice']}){cast[who].get('hello', HELLO)}")
-            soundfile.write(f"{folder}/{who}.wav", hello, rate)
-        for number, (say, who, how, beat) in enumerate(parts, 1):
+            save(hello, voice.generate(text=f"({cast[who]['voice']}){cast[who].get('hello', HELLO)}"))
+        file = kept(cast[who], say, how)
+        if not file.exists():
             best = (-1,)
             for take in range(3):
                 torch.manual_seed(take + 3)
-                sound = trim(voice.generate(text=f"({how}){say}" if how else say, reference_wav_path=f"{folder}/{who}.wav"), rate)
+                sound = trim(voice.generate(text=f"({how}){say}" if how else say, reference_wav_path=str(hello)), rate)
                 heard = " ".join(x.text for x in ears.transcribe(librosa.resample(sound, orig_sr=rate, target_sr=16000))[0])
-                best = max(best, (same_words(say, heard), take, sound, heard), key=lambda one: one[0])
+                best = max(best, (same_words(say, heard), sound, heard), key=lambda one: one[0])
                 if best[0] >= 0.88:
                     break
             if best[0] < 0.88:
-                print(f"may be misread. Wanted: {say} Heard: {best[3].strip()}")
-            print(f"{number}/{len(parts)} {who}, {time.time() - started:.0f}s", flush=True)
-            # People answer at different speeds: a beat after a question or a long passage, almost none after a short line.
-            gap = beat or (0.5 if say.endswith("?") else 0.2 + min(len(say.split()), 30) * 0.008)
-            pieces += [best[2] * (0.08 / np.sqrt(np.mean(best[2] ** 2))), np.zeros(int(rate * gap), dtype=np.float32)]
+                print(f"may be misread. Wanted: {say} Heard: {best[2].strip()}")
+            save(file, best[1])
+        sound = soundfile.read(file, dtype="float32")[0]
+        print(f"{number}/{len(parts)} {who}, {time.time() - started:.0f}s", flush=True)
+        # People answer at different speeds: a beat after a question or a long passage, almost none after a short line.
+        gap = beat or (0.5 if say.endswith("?") else 0.2 + min(len(say.split()), 30) * 0.008)
+        pieces += [sound * (0.08 / np.sqrt(np.mean(sound ** 2))), np.zeros(int(rate * gap), dtype=np.float32)]
     audio = np.concatenate(pieces[:-1])
     soundfile.write(out, audio / max(1, np.abs(audio).max()), rate)
     print(f"{out} ({len(audio) / rate:.1f}s)")
