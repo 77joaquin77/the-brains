@@ -17,9 +17,15 @@ Learned so far, from a 66-second 3D story with 12.9 million views: about 120 wor
 every 1.5 seconds, up to 4.6 seconds with no talking while something happens, one big caption
 word at a time, a threat that picks people one by one, and a twist in the last line.
 
-Why ours sounded like AI, measured against it: our pauses were all nearly the same length (they
-varied by 0.16 seconds, theirs by 1.94), we talked faster (4.0 words a second against 2.8), and each
-line was recorded on its own, so the voice started over every sentence.
+From a 124-second 3D story with 19.9 million views ("In this town, everyone has X except me"): 309
+words, a new shot about every 1.8 seconds, no silence over a second, and about ten different places,
+each with its own light and colour (orange street, blue dome, red control room). It opens on what makes
+the teller different, counts through numbered examples, asks a question the viewer needs answered,
+turns the teller into the threat, and stops on a cliffhanger for part 2.
+
+What the two voices share: about 3 words a second while talking (2.8 and 3.4). Ours ran at 4.0 to 4.3,
+so aim for 3 to 3.4. Pause length is not the secret: one left long silences, the other kept every
+pause near half a second. Use a long `beat` only where something is worth watching.
 
 ## Write for the voice
 - Write how people talk, not how they write: "he's", "gonna", "so", a rare "um" or "like", a line
