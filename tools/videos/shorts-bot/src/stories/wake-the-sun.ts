@@ -432,7 +432,7 @@ export default function wakeTheSun(w: World): Shot[] {
       hero(1.1, -2.1, -0.2).mood("happy");
       look([0.3, 3.5 - p * 0.3, 5.2 - t * 0.3], [0.2, 2, 0], 46);
     },
-    // But the next morning, nothing happened.
+    // But the next morning, the sun didn't come.
     (t, p) => {
       space(0.05);
       station.visible = true;
@@ -554,7 +554,7 @@ export default function wakeTheSun(w: World): Shot[] {
       voyage(0, -7, -13, t, 0, 0.4, 40);
       look([mix(-1.5, 0.5, p), 1, mix(10, 4, p)], [0, 3, -40], 54, p > 0.2 && p < 0.4 ? 0.12 : 0, t);
     },
-    // It was looking behind every planet.
+    // It was looking for something. Behind every planet.
     (t, p) => {
       space(0.32);
       const first = p < 0.5, q = first ? p * 2 : p * 2 - 1, peek = Math.sin(clamp(q * 1.15) * Math.PI);
@@ -575,7 +575,7 @@ export default function wakeTheSun(w: World): Shot[] {
       lay(planets[4], [-14, 20, -70], [0, 0, 0], 4);
       look([0.8, 3, 9], [0, 1, -30], 54, p > 0.8 && p < 0.9 ? 0.15 : 0, t);
     },
-    // Then my jar got hot. Button was jumping.
+    // Then my jar got hot. Button was jumping up and down.
     (t, p) => {
       space(0.05);
       if (p < 0.5) {
@@ -588,7 +588,7 @@ export default function wakeTheSun(w: World): Shot[] {
         look([0.1, 2.8, 6 - p * 0.4], [0, 1.4, 0], 46, 0.03, t);
       }
     },
-    // Those weren't sparks. They were its children.
+    // The sparks weren't just sparks. They were the sun's children.
     (t, p) => {
       space(0.15);
       shine(0, 5, -34, 10, { lid: 1, light: 0.2, worry: 1, mouth: [0.5, 0.3], gaze: [Math.sin(t * 2.4) * 0.8, -0.5] });
@@ -678,7 +678,7 @@ export default function wakeTheSun(w: World): Shot[] {
 
       look([mix(1.2, 0.3, p), 5, 6.6 - p * 0.5], [0, 2.3, -1.4], 50);
     },
-    // Because this morning, bang, bang, bang. Button had my pot.
+    // Because this morning, bang, bang, bang. Button did it.
     (t, p) => {
       inside(0.9);
       shine(0, 8, -40, 9, { lid: 1, light: 1, mouth: [1.1, 0.7] });

@@ -1,6 +1,6 @@
 // "Our goalie is a fridge": one function per scene in the script, in the same order.
 import * as THREE from "three";
-import { Actor, World, add, ball, block, glow, paint, person, picture, speckles, tree, type Shot } from "../world";
+import { Actor, World, add, ball, block, glow, meadow, paint, person, picture, speckles, tree, type Shot } from "../world";
 
 const mix = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 const ease = (p: number) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
@@ -39,6 +39,7 @@ function pitch(w: World, x: number, trim: string) {
     if (i % 4 === 0) for (const side of [-15, 15]) add(set, block(0.16, 1.9, 0.62, 0.05), paint("#ffffff"), [side, 0.95, -9 + i]);
   }
   add(set, block(30, 0.2, 0.2, 0.04), paint("#f4f1ea"), [0, 1.4, -9.1]);
+  meadow(set, [-26, 26, -24, 26], (px, pz) => Math.abs(px) < 12.5 && pz > -4.4, 2200);
   for (const [tx, tz, size] of [[-9, -17, 2], [-3.5, -20, 2.3], [4, -18, 1.9], [9.5, -16, 2.2], [15, -20, 2.4], [-15, -18, 2.3]]) {
     const green = tree(size);
     green.position.set(tx, 0, tz);
@@ -348,7 +349,7 @@ export default function fridgeGoalie(w: World): Shot[] {
         w.look([HOME + 0.2, 2, 6.2 - t * 0.2], [HOME, 2.15, -3], 48, p < 0.68 ? 0.07 : 0, t);
       }
     },
-    // Kevin is wide. Kevin is calm. And Kevin leans.
+    // Kevin is wide. Kevin is calm. And when a ball comes, Kevin leans.
     (t, p) => {
       start("day");
       if (p < 0.32) {
@@ -368,7 +369,7 @@ export default function fridgeGoalie(w: World): Shot[] {
         w.look([HOME, 2, 8], [HOME, 2.3, -3], 50, (hit > 1 && hit < 1.3) ? 0.08 : 0, t);
       }
     },
-    // How does a fridge lean? "Wind," said Pip.
+    // How does a fridge lean? "It's just the wind," said Pip.
     (t, p) => {
       start("day");
       if (p < 0.4) {
@@ -383,7 +384,7 @@ export default function fridgeGoalie(w: World): Shot[] {
         w.look([HOME + 0.1, 1.9, mix(6.3, 5.5, p)], [HOME, 1.65, 1], 46);
       }
     },
-    // We keep fish sandwiches in him. They always disappear. I blame Pip.
+    // We keep our fish sandwiches in him. They always disappear. I blame Pip.
     (t, p) => {
       start("day");
       if (p < 0.34) {
@@ -480,7 +481,7 @@ export default function fridgeGoalie(w: World): Shot[] {
       pip.at(HOME + 2.2, -1.4, -0.4).mood("laugh").reach(2.6 + Math.sin(t * 12) * 0.3);
       w.look([HOME + Math.sin(t) * 0.5, 2, mix(9.2, 7.6, p)], [HOME, 2.2, -3], 50, 0.04, t);
     },
-    // Then I tripped over Kevin's plug.
+    // Then I tripped on his plug. And Kevin switched off.
     (t, p) => {
       start("dusk", HOME, true);
       keep(0, -0.8);
@@ -625,7 +626,7 @@ export default function fridgeGoalie(w: World): Shot[] {
         w.look([HOME, 1.5, 8.6 - t * 0.4], [HOME, 1.95, 0], 50);
       }
     },
-    // The penguin smelled like fish sandwiches.
+    // He smelled like fish sandwiches. So that's who ate them!
     (t, p) => {
       start("day", HOME, true);
       bird.at(HOME, 1.5).reach(p < 0.55 ? 0 : -0.7);

@@ -1,6 +1,6 @@
 // "Never plant a toy on our farm": one function per scene in the script, in the same order.
 import * as THREE from "three";
-import { Actor, KITCHEN, World, add, ball, block, glow, house, paint, person, picture, speckles, tree, type Shot } from "../world";
+import { Actor, KITCHEN, World, add, ball, block, glow, house, meadow, paint, person, picture, speckles, tree, type Shot } from "../world";
 
 const mix = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 const ease = (p: number) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
@@ -108,6 +108,7 @@ export default function plantAnything(w: World): Shot[] {
   farm.add(home);
   for (const [x, z, s] of [[-14, -27, 2.3], [15, -28, 2.6], [-20, -20, 2], [3.5, -30, 2.2], [-6, -31, 2.4]]) { const one = tree(s); one.position.set(x, 0, z); farm.add(one); }
   for (const [x, r, z, c] of [[-34, 32, -72, "#8fd06a"], [24, 40, -78, "#7fc45e"], [64, 26, -60, "#9bd873"]] as const) flat(add(farm, ball(r), paint(c), [x, -r * 0.6, z]));
+  meadow(farm, [-26, 26, -30, 14], (x, z) => Math.abs(x) < 8.9 && z > -20.4 && z < 14.4, 2000);
   // The house again on its own, so that it can jump at night.
   const jumpy = house("#f0d9a8", "#3c5a80");
 
@@ -322,7 +323,7 @@ export default function plantAnything(w: World): Shot[] {
         w.look([FARM - 0.1, 2.3, 6.8], [FARM - 0.3, 1.75, 0], 48, ouch && p < 0.82 ? 0.08 : 0, t);
       }
     },
-    // I asked Grandma for my baby photo once. She showed me a flowerpot.
+    // Once I asked Grandma for my baby photo. She showed me a flowerpot.
     (t, p) => {
       start("day", K);
       if (p < 0.52) {
@@ -340,7 +341,7 @@ export default function plantAnything(w: World): Shot[] {
         w.look([K + 0.15, 2.5, mix(7.6, 6.6, q)], [K, 2.05, 2.5], 48);
       }
     },
-    // Grandma needs new glasses.
+    // I thought she needed new glasses.
     (t, p) => {
       start("day", K);
       put(stand, K + 0.95, 0.1, 2);
@@ -549,7 +550,7 @@ export default function plantAnything(w: World): Shot[] {
         w.look([FARM + 0.1, 2.4, mix(5.2, 4.3, p)], [FARM, 2.15, 0.4], 46);
       }
     },
-    // She got out that photo again. The pot had a label.
+    // She got out my baby photo again. This time, I saw the label on the pot.
     (t, p) => {
       start("day", K);
       if (p < 0.42) {
@@ -573,7 +574,7 @@ export default function plantAnything(w: World): Shot[] {
       hold(K, 1.35, 3.3, 0.5).rotation.x = -0.35;
       w.look([K + 0.1, 2.5, mix(6.6, 5.2, ease(p))], [K, 2.05, 2.2], 46);
     },
-    // "I was lonely," said Grandma. "So I planted my favorite hat."
+    // "I was lonely," said Grandma. "So I planted my favorite hat. And up you came."
     (t, p) => {
       start("dusk", K);
       put(planter, K - 0.62, 1.6, 0.3).scale.setScalar(0.85);
@@ -589,7 +590,7 @@ export default function plantAnything(w: World): Shot[] {
         w.look([K + 0.1, 3.4, mix(6.2, 5.2, p)], [K, 2.35, -0.4], 46);
       }
     },
-    // So that's why it never comes off.
+    // So that's why my hat never comes off.
     (t, p) => {
       start("day");
       rows(t);

@@ -36,7 +36,7 @@
       ]
     },
     {
-      "say": "The crown just fell on him one day.",
+      "say": "One day, the crown just fell on his head.",
       "music": "playful",
       "effects": [
         [
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "say": "Every day, a burnt letter comes. He eats that too.",
+      "say": "Every day, somebody sends him a letter with burnt edges. He eats that too.",
       "music": "playful",
       "effects": [
         [
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "say": "Then one day, no letter. A dragon came instead.",
+      "say": "Then one day, no letter came. A dragon did.",
       "music": "tense",
       "effects": [
         [
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "say": "\"You never answered me,\" it growled.",
+      "say": "\"You never answered my letters,\" it growled.",
       "music": "tense",
       "effects": [
         [
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "say": "I read the burnt scrap. \"Have you seen my goat?\"",
+      "say": "I found a scrap of the last letter. It said, \"Have you seen my goat?\"",
       "music": "epic",
       "effects": [
         [
@@ -311,7 +311,7 @@
       ]
     },
     {
-      "say": "Every letter said that. And Gerald ate them all.",
+      "say": "Every single letter asked that. And Gerald ate them all.",
       "music": "epic",
       "effects": [
         [

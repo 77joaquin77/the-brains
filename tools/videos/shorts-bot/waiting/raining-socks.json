@@ -83,7 +83,7 @@
       ]
     },
     {
-      "say": "It's a nice city. But nobody remembers moving here.",
+      "say": "It's a nice city. But nobody remembers how they got here.",
       "music": "playful",
       "effects": [
         [
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "say": "I didn't find lost things. I was a lost thing.",
+      "say": "I never lived in a city of lost things. I was a lost thing.",
       "music": "epic",
       "effects": [
         [
@@ -367,7 +367,7 @@
       ]
     },
     {
-      "say": "I'm her favorite toy. Two years ago, I fell under the couch.",
+      "say": "I'm a toy. Her favorite one. Two years ago, I fell under the couch.",
       "music": "epic",
       "effects": [
         [
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "say": "That's where our city is. The sky was the couch.",
+      "say": "And that's where our city is. The sky was the couch.",
       "music": "epic",
       "effects": [
         [
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "say": "That night, I kicked a red sock under the couch.",
+      "say": "That night, I kicked a red sock under the couch. For Gus.",
       "music": "playful",
       "effects": [
         [

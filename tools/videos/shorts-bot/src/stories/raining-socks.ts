@@ -365,7 +365,7 @@ export default function rainingSocks(w: World): Shot[] {
       if (show) look([0, 2.8, 8.5 - p], [0, 2.1, 0], 46);
       else look([mix(-1.4, -0.2, p * 2), 2, 10], [0, 1.9, 0], 48);
     },
-    // It's a nice city. But nobody remembers moving here.
+    // It's a nice city. But nobody remembers how they got here.
     (t, p) => {
       street();
       if (p < 0.42) {
@@ -544,7 +544,7 @@ export default function rainingSocks(w: World): Shot[] {
         look([0, 2.3, 2.9 - p * 0.3], [0, 2.25, 0], 44);
       }
     },
-    // I didn't find lost things. I was a lost thing.
+    // I never lived in a city of lost things. I was a lost thing.
     (t, p) => {
       home();
       const q = ease((p - 0.35) * 1.8);
@@ -554,7 +554,7 @@ export default function rainingSocks(w: World): Shot[] {
       small(0, 1.62, 0.78, 0, 0.2).mood(p > 0.75 ? "happy" : "calm").reach(0.2, p > 0.75 ? 2.6 + Math.sin(t * 12) * 0.3 : 0.2);
       look([mix(0.1, 0.5, q), mix(1.95, 2.7, q), mix(2.1, 6.2, q)], [0, mix(1.85, 1.8, q), mix(0.8, 0.2, q)], 44);
     },
-    // I'm her favorite toy. Two years ago, I fell under the couch.
+    // I'm a toy. Her favorite one. Two years ago, I fell under the couch.
     (t, p) => {
       home();
       w["sun"].color.set("#ffc890");
@@ -574,7 +574,7 @@ export default function rainingSocks(w: World): Shot[] {
         look([0.5, mix(2, 1.4, q), 3.2], [0.15, mix(1.9, 0.8, q), -1.6], 46);
       }
     },
-    // That's where our city is. The sky was the couch.
+    // And that's where our city is. The sky was the couch.
     (t, p) => {
       home();
       const q = ease(p * 1.25);
@@ -600,7 +600,7 @@ export default function rainingSocks(w: World): Shot[] {
       boy.scale.set(0.27 * (1 - squeeze * 0.15), 0.27 * (1 + squeeze * 0.08), 0.27);
       look([0.2, 2.2, 4.9 - p * 0.7], [0.05, 1.9, 0], 44);
     },
-    // That night, I kicked a red sock under the couch.
+    // That night, I kicked a red sock under the couch. For Gus.
     (t, p) => {
       home("night");
       const kick = clamp((p - 0.4) * 9), q = ease((p - 0.46) * 2.2);

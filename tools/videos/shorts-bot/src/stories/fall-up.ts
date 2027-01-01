@@ -1,6 +1,6 @@
 // "Take off your boots here and you fall up": one function per scene in the script, in the same order.
 import * as THREE from "three";
-import { Actor, World, add, ball, block, eyes, glow, house, paint, person, picture, speckles, tree, type Look, type Shot, type Vec } from "../world";
+import { Actor, World, add, ball, block, eyes, glow, house, meadow, paint, person, picture, speckles, tree, type Look, type Shot, type Vec } from "../world";
 
 const clamp = (p: number) => Math.min(1, Math.max(0, p));
 const mix = (a: number, b: number, p: number) => a + (b - a) * clamp(p);
@@ -28,7 +28,7 @@ function walker(look: Look) {
     one.position.y = -0.98;
     leg.add(one);
     boots.push(one);
-    feet.push(add(leg, block(0.57, 0.38, 0.68, 0.1), paint(look.skin, { roughness: 0.45 }), [0, -0.79, 0.05]));
+    feet.push(add(leg, block(0.57, 0.38, 0.68, 0.1), paint(look.skin, { roughness: 0.45, userData: { finish: "none" } }), [0, -0.79, 0.05]));
   });
   /** Which feet still have a boot on. */
   const wear = (left: boolean, right = left) => [left, right].forEach((on, i) => { boots[i].visible = on; feet[i].visible = !on; });
@@ -246,9 +246,9 @@ export default function fallUp(w: World): Shot[] {
   const split = put(new THREE.Group());
   for (let i = 0; i < 6; i++) add(split, new THREE.BoxGeometry(0.09, 0.36, 0.09), glow("#14121f"), [(i % 2 ? 1 : -1) * 0.07, 1.5 - i * 0.24, i < 3 ? 0.76 : 1.52], [0, 0, (i % 2 ? 1 : -1) * 0.5]).castShadow = false;
   const shin = put(new THREE.Group());
-  add(shin, block(1.05, 3, 1.05, 0.12), paint("#b87a4c", { roughness: 0.45 }), [0, 1.5, 0]);
+  add(shin, block(1.05, 3, 1.05, 0.12), paint("#b87a4c", { roughness: 0.45, userData: { finish: "none" } }), [0, 1.5, 0]);
   add(shin, block(1.6, 0.8, 1.6, 0.2), paint("#e8322f"), [0, 3, 0]);
-  add(shin, block(1.08, 0.5, 1.7, 0.18), paint("#b87a4c", { roughness: 0.45 }), [0, 0.25, 0.3]);
+  add(shin, block(1.08, 0.5, 1.7, 0.18), paint("#b87a4c", { roughness: 0.45, userData: { finish: "none" } }), [0, 0.25, 0.3]);
 
   // The green valley, which was under them all along.
   const valley = put(new THREE.Group());
@@ -264,6 +264,7 @@ export default function fallUp(w: World): Shot[] {
     add(valley, block(0.05, 0.3, 0.05, 0.01), paint("#3a9a34"), [x, 0.13, z]);
   }
   for (let i = 0; i < 9; i++) { const a = -2.6 + i * 0.27; add(valley, ball(17), paint(i % 2 ? "#4fb84a" : "#5cc756"), [Math.cos(a) * 78, -6, Math.sin(a) * 78]).scale.y = 0.95; }
+  meadow(valley, [-24, 24, -36, 14], (x, z) => Math.hypot(x, z + 13) < 8.9, 2200);
   const puffs = Array.from({ length: 16 }, (_, i) => {
     const cloud = put(new THREE.Group());
     for (let k = 0; k < 4; k++) add(cloud, ball(1.5 + (k % 2) * 0.7), new THREE.MeshBasicMaterial({ color: k % 2 ? "#ffffff" : "#eaf5ff", fog: false, toneMapped: false }), [(k - 1.5) * 1.7, (k % 2) * 0.7, (i + k) % 2]).castShadow = false;
@@ -330,7 +331,7 @@ export default function fallUp(w: World): Shot[] {
   const drift = (t: number, x: number, y: number, z: number, i: number, size = 1) => lay(puffs[i], [x, y, z], [0, 0, 0], size);
 
   return [
-    // Take off your boots here, and you fall up.
+    // In my town, if you take off your boots, you fall up.
     (t, p) => {
       down();
       lay(boots[0], [-0.65, 0, 0], [0, 0.3, 0], 1.7);
@@ -369,7 +370,7 @@ export default function fallUp(w: World): Shot[] {
       girl.head.rotation.x = 0.15;
       look([mix(1.6, 0.3, p), 4.6, mix(7, 5.8, p)], [0, 1.7, 0.2], 48);
     },
-    // Last year, Grandma's hat blew away. Grandpa jumped after it.
+    // Last year, Grandma's hat fell into the sky. Grandpa jumped after it.
     (t, p) => {
       down();
       gran.wear(true);
@@ -515,7 +516,7 @@ export default function fallUp(w: World): Shot[] {
         look([0.6, 2.6, 8], [0.4, 1.9, 0], 48, 0, t, Math.PI);
       }
     },
-    // I wasn't falling up. I was falling down.
+    // I hadn't fallen up. I had fallen down. To the real ground.
     (t, p) => {
       up(false);
       const turn = ease((p - 0.28) * 1.7), y = mix(24, 9, p * p);
@@ -526,7 +527,7 @@ export default function fallUp(w: World): Shot[] {
       for (let i = 0; i < 4; i++) drift(t, (i % 2 ? 1 : -1) * (6 + i), 13 + i * 3, -8, i, 1);
       look([0.6, y + 4.4, 12], [0, y - 0.4, 2], 58, p > 0.5 ? 0.06 : 0, t, Math.PI * (1 - turn));
     },
-    // Our town was stuck to the bottom of a floating rock.
+    // Our whole town was stuck to the bottom of a floating rock.
     (t, p) => {
       up(true, 0.5);
       lay(bakery, [-6, mix(34, 26, p), -4], [Math.PI - 0.2, 0.3, 0.2 + t * 0.2], 0.5);
@@ -536,7 +537,7 @@ export default function fallUp(w: World): Shot[] {
       for (let i = 0; i < 6; i++) drift(t, (i % 2 ? 1 : -1) * (12 + i * 3) + t, 24 + i * 6, -48 - i * 4, i, 2.4);
       look([mix(-7, 4, p), mix(25, 27, p), mix(36, 42, p)], [0, mix(44, 41, p), -14], 56);
     },
-    // We were the ones upside down.
+    // We were the ones living upside down.
     (t, p) => {
       up();
       const hang = (who: Actor, x: number, z: number, i: number) => {

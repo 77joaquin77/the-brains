@@ -58,7 +58,7 @@ function snowman() {
 }
 
 function dog() {
-  const actor = new Actor(), brown = paint("#a5672f"), dark = paint("#6b3f1c"), cream = paint("#f0d2a0");
+  const actor = new Actor(), brown = paint("#a5672f", { userData: { finish: "hair" } }), dark = paint("#6b3f1c"), cream = paint("#f0d2a0");
   actor.userData.size = 0.95;
   add(actor, ball(0.5), brown, [0, 0.72, 0]).scale.set(1, 0.95, 1.2);
   add(actor, ball(0.36), cream, [0, 0.6, 0.22]);
@@ -157,7 +157,7 @@ export default function snowmanCloser(w: World): Shot[] {
   const slab = (x0: number, x1: number, y0: number, y1: number) => flat(add(room, new THREE.BoxGeometry(x1 - x0, y1 - y0, 0.3), wall, [(x0 + x1) / 2, (y0 + y1) / 2, -5]));
   slab(-7, -2.9, 0, 11); slab(0.3, 1.5, 0, 11); slab(3.7, 7, 0, 11); slab(-2.9, 0.3, 0, 1.5); slab(-2.9, 0.3, 4.6, 11); slab(1.5, 3.7, 4.2, 11);
   for (const x of [-7, 7]) flat(add(room, new THREE.BoxGeometry(0.3, 11, 13), paint("#e8a558"), [x, 5.5, 1.5]));
-  flat(add(room, new THREE.BoxGeometry(14, 0.12, 13), new THREE.MeshStandardMaterial({ map: speckles("#8a5a38", ["#a06b43", "#b0784d", "#96633d"], [3, 3], true) }), [0, 0.02, 1.4]));
+  flat(add(room, new THREE.BoxGeometry(14, 0.12, 13), paint("#a06b43", { userData: { finish: "wood" } }), [0, 0.02, 1.4]));
   flat(add(room, new THREE.CylinderGeometry(3, 3, 0.05, 32), paint("#3f8fc0"), [0, 0.1, 1]));
   flat(add(room, new THREE.CylinderGeometry(2.4, 2.4, 0.06, 32), paint("#f4f1ea"), [0, 0.105, 1]));
   for (const x of [-2.95, 0.35]) add(room, block(0.22, 3.5, 0.5, 0.04), outside, [x, 3.05, -4.95]);
@@ -506,7 +506,7 @@ export default function snowmanCloser(w: World): Shot[] {
       put(shade, FRONT, 0.05, 2).scale.set(6, 1, 6);
       w.look([FRONT + 0.3, mix(2.8, 1.4, up), mix(5.4, 6.4, up)], [FRONT, 2.35, 0], 50);
     },
-    // He wasn't coming to get us. He was standing guard.
+    // He was never coming to get us. He was standing guard.
     (t, p) => {
       start("night", HOME, -20, false);
       const q = ease(p * 1.2);
@@ -517,7 +517,7 @@ export default function snowmanCloser(w: World): Shot[] {
       snowing(t, HOME, -12);
       w.look([HOME + mix(1.6, 0.3, q), 1.3, mix(-9.6, -7.2, q)], [HOME, mix(4, 5.7, q), -24], 56);
     },
-    // Every night, that thing came closer. So he did too.
+    // Every night, the giant came closer. So he did too.
     (t, p) => {
       start("day", MAP);
       const a = p < 0.18 ? 0 : p < 0.58 ? 1 : 2, b = p < 0.4 ? 0 : p < 0.8 ? 1 : 2;
@@ -607,7 +607,7 @@ export default function snowmanCloser(w: World): Shot[] {
       const back = ease((p - 0.34) * 2.6);
       w.look([FRONT, mix(2.4, 5.4, back), mix(8.6, 18.5, back)], [FRONT, mix(1.8, 1.3, back), mix(2, 0, back)], 48);
     },
-    // This morning, all ten had turned around.
+    // But this morning, all ten had turned around.
     (t, p) => {
       start("day");
       const open = ease((p - 0.1) * 3.4);

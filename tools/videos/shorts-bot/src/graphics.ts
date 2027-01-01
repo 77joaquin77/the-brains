@@ -156,7 +156,7 @@ export function judge(material: Standard, size: THREE.Vector3, shape: string): F
   if (shape === "ExtrudeGeometry" && size.y > 1.2 && wide > 3) return "roof";
   if ((shape === "ConeGeometry" || shape === "CylinderGeometry") && wide > 3.5 && wide < 20 && size.y > 1.5 && hue !== 0 && l < 0.5 && s < 0.6) return "roof";
   if (hue > 75 && hue < 165 && s > 0.2 && material.flatShading) return wide > 6 ? "grain" : "leaves";
-  if (hue > 12 && hue < 42 && s > 0.2 && s < 0.7 && l > 0.12 && l < 0.56) return "wood";
+  if (hue > 12 && hue < 42 && s > 0.2 && s < 0.7 && l > 0.12 && l < 0.56) return /Sphere|Capsule|Icosa/.test(shape) ? "grain" : "wood"; // Nothing round is made of boards.
   if (hue > 75 && hue < 165 && s > 0.2 && l < 0.35 && wide > 3) return "leaves";
   if (!shape.includes("Box")) return "grain"; // Only flat-sided things are built from bricks, boards or blocks.
   if (size.y > 3 && wide > 3) return (hue < 20 || hue > 345) && s > 0.3 && l < 0.6 ? "brick" : s < 0.14 && l < 0.8 ? "stone" : "siding";

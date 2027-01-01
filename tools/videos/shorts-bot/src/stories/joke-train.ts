@@ -1,6 +1,6 @@
 // "Our train runs on jokes": one function per scene in the script, in the same order.
 import * as THREE from "three";
-import { Actor, World, add, ball, block, glow, paint, person, picture, speckles, tree, type Shot } from "../world";
+import { Actor, World, add, ball, block, glow, meadow, paint, person, picture, speckles, tree, type Shot } from "../world";
 
 const mix = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 const ease = (p: number) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
@@ -161,6 +161,10 @@ export default function jokeTrain(w: World): Shot[] {
   rails(hills);
   const sleepers = Array.from({ length: 34 }, () => new THREE.Mesh(block(3, 0.16, 0.45, 0.04), paint("#7a4a28")));
   const woods = Array.from({ length: 14 }, (_, i) => tree(1.5 + (i % 3) * 0.35));
+  // Two equal stretches of meadow, end to end, so the ground can roll past for ever.
+  const roadside = new THREE.Group();
+  for (const z of [0, -40]) { const patch = new THREE.Group(); patch.position.z = z; meadow(patch, [-20, 20, -40, 0], (x) => Math.abs(x) < 2.4, 1800); roadside.add(patch); }
+  hills.add(roadside);
   const station = new THREE.Group();
   add(station, block(5, 0.8, 16, 0.06), paint("#c8925a"), [-4.8, 0.4, -3]);
   add(station, block(0.3, 0.84, 16, 0.04), paint("#ffd23f"), [-2.4, 0.42, -3]);
@@ -259,6 +263,7 @@ export default function jokeTrain(w: World): Shot[] {
   /** Sleepers and trees slide past, so the train can roll while it stays in front of the camera. */
   const country = (gone: number, trees = true) => {
     sleepers.forEach((one, i) => put(one, HILLS, 0.08, 14 - i * 1.7 + (gone % 1.7)));
+    roadside.position.z = 14 + (gone % 40);
     if (trees) woods.forEach((one, i) => put(one, HILLS + (i % 2 ? 1 : -1) * (6.6 + (i % 3) * 2), 0, 10 - ((i * 6.5 - gone) % 91 + 91) % 91));
   };
   const drive = (x: number, z: number, t: number, speed: number, laughing: boolean) => {
@@ -367,7 +372,7 @@ export default function jokeTrain(w: World): Shot[] {
         w.look([H - 0.1, 4.7, -1.5 - t * 0.05], [H, 4.2, -5.3], 66, 0.02, t);
       }
     },
-    // But there's one problem. The Grump.
+    // But there's one problem. A storm cloud called the Grump.
     (t, p) => {
       start(H, "storm");
       country(t * 12);
@@ -417,7 +422,7 @@ export default function jokeTrain(w: World): Shot[] {
         w.look([B + 0.5, 2.5, mix(8.6, 6.4, (p - stop) * 2.2)], [B, 2.95, 0], 48, p < 0.6 ? 0.1 : 0, t);
       }
     },
-    // Grandpa told the duck one. Nothing.
+    // Grandpa told it the duck joke. Nothing.
     (t, p) => {
       start(B, "storm");
       drive(B + 0.7, -1.2, 0, 0, false);
@@ -509,7 +514,7 @@ export default function jokeTrain(w: World): Shot[] {
       if (p < 0.4) { boy.at(C - 1.3, -0.3, Math.PI - 0.5).reach(0.3); grandpa.at(C + 1.35, -0.4, Math.PI + 0.5).reach(0.3); }
       w.look([C + 0.1, 3.1, mix(4.4, 0.6, ease(p * 1.2))], [C, 3.3, -5], 52);
     },
-    // It never wanted us. It wanted the end of the joke!
+    // It never wanted to hurt us. It wanted the end of the joke!
     (t, p) => {
       if (p < 0.38) {
         start(C, "storm");

@@ -387,6 +387,20 @@ function scatter(parent: THREE.Object3D, geometry: THREE.BufferGeometry, materia
   return many;
 }
 
+/** Grass, flowers and stones over a piece of ground, left out wherever `bare` says so. */
+export function meadow(parent: THREE.Object3D, [left, right, back, front]: number[], bare: (x: number, z: number) => boolean = () => false, many = 1400) {
+  const grass = [...Array(many).keys()].map((i) => [left + ((i * 0.618034) % 1) * (right - left), back + ((i * 0.754878) % 1) * (front - back), i]).filter(([x, z]) => !bare(x, z));
+  const plain = (color: string) => paint(color, { userData: { finish: "none" } });
+  ["#4f9f3a", "#7ccb52"].forEach((color, c) => scatter(parent, new THREE.ConeGeometry(0.07, 0.36, 4), plain(color), grass.filter(([, , i]) => i % 2 === c).map(([x, z, i]) => [x, 0.14, z, 0.7 + (i % 5) * 0.16, i])).castShadow = false);
+  ["#ff5d73", "#ffd23f", "#c98bff", "#ffffff"].forEach((color, c) => {
+    const spots = grass.filter(([, , i]) => i % 28 === c * 7).map(([x, z, i]) => [x + 0.12, 0.3, z, 0.8 + (i % 3) * 0.2, i]);
+    scatter(parent, bumpy(0.1, 1), paint(color), spots);
+    scatter(parent, new THREE.CylinderGeometry(0.018, 0.018, 0.3, 5), plain("#3a8a30"), spots.map(([x, , z]) => [x, 0.15, z]));
+  });
+  scatter(parent, bumpy(0.2, 1), paint("#9a9a94"), grass.filter(([, , i]) => i % 45 === 3).map(([x, z, i]) => [x, 0.05, z, 0.5 + (i % 4) * 0.35, i]));
+  scatter(parent, bumpy(0.55, 1), foliage("#3f8f3c"), grass.filter(([, , i]) => i % 110 === 5).map(([x, z, i]) => [x, 0.3, z, 0.7 + (i % 3) * 0.25, i]));
+}
+
 function car(color: string) {
   const group = new THREE.Group(), body = paint(color, { roughness: 0.3 }), black = paint("#22222a"), glass = paint("#9fd8f0", { roughness: 0.15 });
   add(group, block(1.9, 0.62, 4, 0.18), body, [0, 0.72, 0]);
@@ -750,7 +764,7 @@ void main() {
   private kitchen() {
     const set = new THREE.Group();
     set.position.x = KITCHEN;
-    add(set, new THREE.BoxGeometry(14, 0.2, 14), new THREE.MeshStandardMaterial({ map: speckles("#8a5a38", ["#a06b43", "#b0784d", "#96633d"], [3, 3], true) }), [0, 0, 0]);
+    add(set, new THREE.BoxGeometry(14, 0.2, 14), paint("#a06b43", { userData: { finish: "wood" } }), [0, 0, 0]);
     add(set, new THREE.BoxGeometry(14, 9, 0.3), paint("#e9c98f"), [0, 4.5, -4.5]);
     add(set, new THREE.BoxGeometry(14, 1.4, 0.4), paint("#7a9c7e"), [0, 0.7, -4.4]);
     for (const x of [-6, 6]) add(set, new THREE.BoxGeometry(0.3, 9, 14), paint("#dcb87c"), [x, 4.5, 0]);

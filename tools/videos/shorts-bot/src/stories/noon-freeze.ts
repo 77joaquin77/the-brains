@@ -474,7 +474,7 @@ export default function noonFreeze(w: World): Shot[] {
       swing(-0.4, 0.4);
       w.look([SQUARE + 0.1, 2.4, mix(7.6, 6, p)], [SQUARE, 2.1, 0.8], 46, Math.abs(Math.sin(t * 5)) < 0.15 ? 0.05 : 0, t);
     },
-    // The fish did not. Splat.
+    // But the fish slid off the mayor. Splat.
     (t, p) => {
       start("stuck");
       const slip = ease(p * 2.6), drop = Math.min(1, Math.max(0, (p - 0.36) / 0.14)) ** 2, hit = p >= 0.5;
@@ -530,7 +530,7 @@ export default function noonFreeze(w: World): Shot[] {
       boy.position.y = 0.2;
       w.look([LOFT + 0.3, 3, mix(6.4, 4.9, ease(p))], [LOFT, 2.05, 0], 46);
     },
-    // "Grown-ups run down," it creaked. "I wind them up. But I'm getting slow."
+    // "Grown-ups run down, like clocks," it creaked. "I wind them up. But I'm getting slow."
     (t, p) => {
       start("room", LOFT);
       const shaky = Math.sin(t * 34) * 0.03;
@@ -612,7 +612,7 @@ export default function noonFreeze(w: World): Shot[] {
         w.look([SQUARE + 0.1, 2.7, 7.6 - (p - 0.36) * 1.6], [SQUARE, 2.6, 0], 50);
       }
     },
-    // Now noon is my job. Kids never need winding.
+    // Now winding them is my job. Kids never need it.
     (t, p) => {
       start("day");
       crowd(1.05); pour(t);

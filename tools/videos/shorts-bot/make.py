@@ -141,7 +141,9 @@ def speak(script):
         spoken.append(("".join(x.phoneme for x in letters), letters[0].start, letters[-1].end))
     times = time_words([word for say in says for word in say], spoken)
 
-    breath = np.zeros(int(rate * (0.38 if story else 0)), dtype=audio.dtype)  # A beat between story scenes.
+    # A beat between story scenes, a little longer when the story would end just short of a minute.
+    beat = min(0.65, max(0.38, (STORY_SECONDS[0] + 0.5 - len(audio) / rate) / len(says))) if story else 0
+    breath = np.zeros(int(rate * beat), dtype=audio.dtype)
     pieces, scenes, cut, done = [], [], 0, 0
     for number, (scene, say) in enumerate(zip(script["scenes"], says)):
         mine = times[done: done + len(say)]

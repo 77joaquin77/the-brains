@@ -183,7 +183,7 @@ export default function looseThread(w: World): Shot[] {
   front.holes.push(new THREE.Path([new THREE.Vector2(-2.3, 2.6), new THREE.Vector2(-2.3, 6.8), new THREE.Vector2(2.3, 6.8), new THREE.Vector2(2.3, 2.6)]));
   const paper = picture(256, (c) => { c.fillStyle = "#8fd0b0"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#a6dec2"; c.fillRect(0, 0, 100, 256); c.fillStyle = "#ff9ec2"; for (const [x, y] of [[50, 60], [180, 190]]) { c.beginPath(); c.arc(x, y, 15, 0, 7); c.fill(); } }, [0.5, 0.5]);
   add(room, new THREE.ExtrudeGeometry(front, { depth: 0.3, bevelEnabled: false }), new THREE.MeshStandardMaterial({ map: paper }), [0, 0, -4.3]);
-  add(room, new THREE.BoxGeometry(14, 0.2, 13), new THREE.MeshStandardMaterial({ map: speckles("#a86b40", ["#b97a4c", "#c48658", "#ad7044"], [3, 3], true) }), [0, -0.1, 2]);
+  add(room, new THREE.BoxGeometry(14, 0.2, 13), paint("#b97a4c", { userData: { finish: "wood" } }), [0, -0.1, 2]);
   for (const x of [-6.6, 6.6]) add(room, new THREE.BoxGeometry(0.3, 9, 13), paint("#7fc0a0"), [x, 4.5, 2]);
   for (const y of [2.5, 6.9]) add(room, block(5.2, 0.28, 0.6, 0.08), paint("#fff4e0"), [0, y, -3.95]);
   for (const x of [-2.4, 2.4]) add(room, block(0.28, 4.5, 0.6, 0.08), paint("#fff4e0"), [x, 4.7, -3.95]);
@@ -487,7 +487,7 @@ export default function looseThread(w: World): Shot[] {
       else blue(wriggle([-2.4, y, -1], [4.5, 9, -2], t, 0.9, 7), 0.07);
       look([mix(0.6, -0.4, p), 2.4, 8.4 - t * 0.2], [-1.3, tie ? 2.1 : 2.9, 0], 52);
     },
-    // So I followed the thread.
+    // So I followed the thread the other way.
     (t) => {
       const z = t * 6;
       town({ hill: 1, bus: 1, stop: 1, shop: 1, lamp: 1, homes: 1 }, z - 4.5);
@@ -524,7 +524,7 @@ export default function looseThread(w: World): Shot[] {
         look([0.1, 2.9, 9 - q * 0.6], [0, 1.9, 0], 50);
       }
     },
-    // It ended at her needles.
+    // It ended at her knitting needles.
     (t, p) => {
       parlour();
       rock(t, 0.03);
@@ -547,7 +547,7 @@ export default function looseThread(w: World): Shot[] {
       blue((s) => [mix(0.2, 6, s) + Math.sin(s * 9 + t * 3) * 0.2, 0.3 + s * 3 + Math.sin(s * 14 + t * 4) * 0.12, mix(0.6, 5, s)], 0.05);
       look([mix(2.4, -1.4, p), mix(8.6, 6.4, p), mix(8.4, 7.8, p)], [0, 0, 0.8], 50);
     },
-    // "That's not a blanket," I said. "No, dear," she said. "That's everything."
+    // "That's not a blanket," I said. "No, dear," she said. "That's the whole world."
     (t, p) => {
       parlour();
       if (p < 0.38) {
@@ -575,7 +575,7 @@ export default function looseThread(w: World): Shot[] {
         look([mix(0.2, 1.7, q), mix(2.7, 4.5, q), mix(5, 7.4, q)], [0, mix(2.2, 2.5, q), mix(0, -3, q)], 50);
       }
     },
-    // "But my hands are tired. Your turn."
+    // "But my hands are tired. It's your turn."
     (t, p) => {
       parlour();
       rock(t, 0.02);

@@ -352,7 +352,7 @@ export default function echoFirst(w: World): Shot[] {
   const CYAN = "#7ff0ff", GOLD = "#ffe45a", RED = "#ff5a5a", PINK = "#ff8ad0";
 
   return [
-    // I heard my echo before I said anything.
+    // In this jungle, you hear your echo before you talk.
     (t, p) => {
       wild();
       const go = clamp(p * 2.2), z = mix(-8, -2, go);
@@ -381,7 +381,7 @@ export default function echoFirst(w: World): Shot[] {
         look([0.8, 1.9, 6.6 - p * 0.6], [-0.1, 1.9, 0], 50);
       }
     },
-    // "It echoes backwards," said my aunt.
+    // "The echoes here come first," said my aunt.
     (t, p) => {
       wild();
       guide(0, 0, 0.1).mood("happy").reach(1.25, 1.45);
@@ -515,7 +515,7 @@ export default function echoFirst(w: World): Shot[] {
       hoops.forEach((hoop) => ((hoop.material as THREE.MeshBasicMaterial).opacity *= 1 - clamp((p - 0.3) * 3)));
       look([0.5, 2.5, 7.6 - p * 0.8], [0, 2.3, -1.5], 52);
     },
-    // Was I never going to talk again?
+    // Did that mean I was never going to talk again?
     (t, p) => {
       wild(1);
       hero(0, 0, mix(-0.9, 0.6, p)).mood("sad").reach(0.1, 1.95);
@@ -571,7 +571,7 @@ export default function echoFirst(w: World): Shot[] {
         look([mix(1, 0.2, p), 3.1, mix(4.8, 3, ease((p - 0.42) * 1.6))], [-0.25, 3, -5], 54);
       }
     },
-    // I looked in. I saw me, this morning.
+    // I looked in. And I saw me, this morning.
     (t, p) => {
       inside(0.55);
       shine.visible = fold.visible = false;
@@ -584,7 +584,7 @@ export default function echoFirst(w: World): Shot[] {
       hero(-1.35, -3.3, Math.PI - 0.35).mood("scared").reach(1.2);
       look([mix(1.1, 0.25, inch), 3.2, mix(2.2, -1.5, inch)], [0, 3, -8], 50);
     },
-    // The jungle never made those echoes. I did.
+    // The jungle never made those echoes. It was me, warning myself.
     (t, p) => {
       inside(0.8);
       const turn = ease((p - 0.45) * 3.4);
@@ -614,7 +614,7 @@ export default function echoFirst(w: World): Shot[] {
         look([mix(2.8, 1.8, p), 3.4, mix(5, 4, p)], [0, 2.9, -4], 54, word === 2 ? 0.09 : 0.02, t);
       }
     },
-    // One left. I turned around. "Bad kitty!"
+    // One echo left. I turned around. "Bad kitty!"
     (t, p) => {
       inside(1);
       if (p < 0.45) {

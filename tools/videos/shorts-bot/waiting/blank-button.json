@@ -4,7 +4,7 @@
   "story": "blank-button",
   "scenes": [
     {
-      "say": "Never press the button with no number.",
+      "say": "Never press the elevator button with no number.",
       "music": "playful",
       "effects": [
         [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "say": "I carry towels, all for Mister Plum.",
+      "say": "I carry towels at our hotel. All of them go to Mister Plum.",
       "music": "playful",
       "effects": [
         [
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "say": "He wasn't greedy. He was keeping the hotel dry.",
+      "say": "He wasn't greedy. He was stopping the leak.",
       "music": "epic",
       "effects": [
         [
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "say": "I know this one. \"Five more minutes,\" I said. \"Then bed.\"",
+      "say": "I know how this works. \"Five more minutes,\" I said. \"Then bed.\"",
       "music": "epic",
       "effects": [
         [

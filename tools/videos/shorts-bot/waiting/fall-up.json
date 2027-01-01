@@ -4,7 +4,7 @@
   "story": "fall-up",
   "scenes": [
     {
-      "say": "Take off your boots here, and you fall up.",
+      "say": "In my town, if you take off your boots, you fall up.",
       "music": "playful",
       "effects": [
         [
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "say": "Last year, Grandma's hat blew away. Grandpa jumped after it.",
+      "say": "Last year, Grandma's hat fell into the sky. Grandpa jumped after it.",
       "music": "playful",
       "effects": [
         [
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "say": "I wasn't falling up. I was falling down.",
+      "say": "I hadn't fallen up. I had fallen down. To the real ground.",
       "music": "epic",
       "effects": [
         [
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "say": "Our town was stuck to the bottom of a floating rock.",
+      "say": "Our whole town was stuck to the bottom of a floating rock.",
       "music": "epic",
       "effects": [
         [
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "say": "We were the ones upside down.",
+      "say": "We were the ones living upside down.",
       "music": "epic",
       "effects": [
         [

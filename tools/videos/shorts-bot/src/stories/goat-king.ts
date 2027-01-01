@@ -1,6 +1,6 @@
 // "Do not tell the king he is a goat": one function per scene in the script, in the same order.
 import * as THREE from "three";
-import { Actor, World, add, ball, block, glow, paint, person, picture, speckles, tree, type Shot } from "../world";
+import { Actor, World, add, ball, block, glow, meadow, paint, person, picture, speckles, tree, type Shot } from "../world";
 
 const mix = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 const ease = (p: number) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
@@ -232,6 +232,7 @@ export default function goatKing(w: World): Shot[] {
     add(yard, new THREE.ConeGeometry(2.7, 4, 16), paint("#3f7fd6"), [x, 12, -13]);
   }
   for (const [x, z, s] of [[-13, -4, 1.8], [12.5, -3, 1.9], [-11, 6, 1.5]]) { const green = tree(s); green.position.set(x, 0, z); yard.add(green); }
+  meadow(yard, [-22, 22, -12, 24], (x, z) => Math.abs(x) < 4.8 || z < -11, 1900);
   const flags = [-5.4, -1.2, 5.2].map((x, i) => {
     add(yard, new THREE.CylinderGeometry(0.08, 0.08, 4, 8), paint("#f4f1ea"), [x, 8.4, -13.6]);
     const cloth = new THREE.Group();
@@ -370,7 +371,7 @@ export default function goatKing(w: World): Shot[] {
         w.look([HALL + 0.2, 2.8, 7.2 - t * 0.3], [HALL, 2.15, -2], 48);
       }
     },
-    // The crown just fell on him one day.
+    // One day, the crown just fell on his head.
     (t, p) => {
       start("dusk");
       put(hook, HALL, 4.9, -5.3);
@@ -413,7 +414,7 @@ export default function goatKing(w: World): Shot[] {
       if (left > 0.05) { put(laws[0], HALL + 0.72, 2.05, 1.62, -0.4); laws[0].scale.setScalar(left * 0.5); }
       w.look([HALL + 0.2, 2.4, 7.4 - t * 0.35], [HALL - 0.05, 2, 0], 46);
     },
-    // Every day, a burnt letter comes. He eats that too.
+    // Every day, somebody sends him a letter with burnt edges. He eats that too.
     (t, p) => {
       start("day");
       put(steps, HALL, 0, -4.6); put(throne, HALL, 0.6, -5);
@@ -434,7 +435,7 @@ export default function goatKing(w: World): Shot[] {
       }
       w.look([HALL + 0.5, 2.9, 7.6 - t * 0.35], [HALL, 0.95, -0.5], 50);
     },
-    // Then one day, no letter. A dragon came instead.
+    // Then one day, no letter came. A dragon did.
     (t, p) => {
       const over = p > 0.55;
       start(over ? "red" : "day");
@@ -524,7 +525,7 @@ export default function goatKing(w: World): Shot[] {
       boy.head.rotation.x = -0.3;
       w.look([YARD + 0.4, 1.5, mix(14, 11, q)], [YARD, mix(6.5, 3.4, q), -2], 56, p > 0.4 && p < 0.7 ? 0.1 : 0.02, t);
     },
-    // "You never answered me," it growled.
+    // "You never answered my letters," it growled.
     (t) => {
       start("red", YARD);
       beast.at(YARD, -6.4);
@@ -581,7 +582,7 @@ export default function goatKing(w: World): Shot[] {
       king.head.rotation.x = -0.35;
       w.look([YARD + 0.2, 4.2, 9.8 - t * 0.5], [YARD, 3.8, -1], 50);
     },
-    // I read the burnt scrap. "Have you seen my goat?"
+    // I found a scrap of the last letter. It said, "Have you seen my goat?"
     (t, p) => {
       start("day", YARD);
       if (p < 0.6) {
@@ -601,7 +602,7 @@ export default function goatKing(w: World): Shot[] {
         w.look([YARD, 2.2, 8], [YARD + 0.05, 2.7, 0], 50);
       }
     },
-    // Every letter said that. And Gerald ate them all.
+    // Every single letter asked that. And Gerald ate them all.
     (t) => {
       start("day", YARD);
       king.at(YARD, 0.4, Math.sin(t * 5) * 0.35, Math.abs(Math.sin(t * 7)) * 0.35);

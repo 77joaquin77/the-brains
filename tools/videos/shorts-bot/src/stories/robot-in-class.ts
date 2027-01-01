@@ -13,7 +13,7 @@ function shell(w: World, x: number, wall: string, low: string) {
   set.position.x = x;
   w.scene.add(set);
   const flat = (mesh: THREE.Mesh) => (mesh.castShadow = false);
-  flat(add(set, new THREE.BoxGeometry(18, 0.2, 20), new THREE.MeshStandardMaterial({ map: speckles("#b9814f", ["#cf9660", "#d9a26c", "#c58c56"], [4, 4], true), roughness: 0.8 }), [0, -0.1, 2]));
+  flat(add(set, new THREE.BoxGeometry(18, 0.2, 20), paint("#c58c56", { userData: { finish: "wood" } }), [0, -0.1, 2]));
   flat(add(set, new THREE.BoxGeometry(18, 15, 0.3), paint(wall), [0, 7.5, -5]));
   flat(add(set, new THREE.BoxGeometry(18, 1.5, 0.4), paint(low), [0, 0.75, -4.95]));
   flat(add(set, new THREE.BoxGeometry(18, 0.12, 0.5), paint("#fff4e0"), [0, 1.52, -4.9]));
@@ -211,7 +211,7 @@ export default function robotInClass(w: World): Shot[] {
   const words = picture(512, (c) => {
     c.fillStyle = "#fffdf2"; c.fillRect(0, 0, 512, 512);
     c.fillStyle = "#1b1420"; c.font = "900 82px Inter, Arial"; c.textAlign = "center";
-    ["YOU'RE NOT", "THE ONLY", "ONE."].forEach((row, i) => c.fillText(row, 256, 165 + i * 112));
+    ["YOU'RE NOT", "THE ONLY", "HUMAN."].forEach((row, i) => c.fillText(row, 256, 165 + i * 112));
     c.strokeStyle = "#d9d0b8"; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 256); c.lineTo(512, 256); c.stroke();
   });
   add(note, new THREE.PlaneGeometry(0.86, 0.8), new THREE.MeshBasicMaterial({ map: words, side: THREE.DoubleSide }), [0, 0, 0]);
@@ -331,7 +331,7 @@ export default function robotInClass(w: World): Shot[] {
         w.look([SEATS + 0.9, 3.4, 4.3], [SEATS + 0.75, 1.75, -0.8], 50);
       } else w.look([SEATS - 0.3 + t * 0.15, 2.4, 6.8 - t * 0.3], [SEATS, 1.8, -1], 46);
     },
-    // First, lunch. Nobody else is ever hungry. So I eat it all.
+    // At lunch, nobody else is ever hungry. So I eat it all.
     (t, p) => {
       start("day");
       put(table, 0, 0, 2.4);
@@ -483,7 +483,7 @@ export default function robotInClass(w: World): Shot[] {
         w.look([ROOM + 0.8, 2.6, 9], [ROOM - 0.5, 2.6, 0], 50, 0.02, t);
       } else w.look([ROOM - 0.4, 2.5, mix(5.4, 3.6, p)], [ROOM - 0.4, 2.85, 0], 50, 0.05, t);
     },
-    // Everybody's eyes were glowing.
+    // I looked around. Everybody's eyes were glowing.
     (t, p) => {
       start("dusk", ROOM, 3);
       const on = p > 0.12;
@@ -570,7 +570,7 @@ export default function robotInClass(w: World): Shot[] {
       dot.scale.setScalar(0.62);
       w.look([ROOM - 0.3, 2.7, 9.2 - t * 0.4], [ROOM - 0.4, 1.95, 0], 48, clap * 0.04, t);
     },
-    // Then I found a note under the bread. You're not the only one.
+    // Then I found a note under the bread. You're not the only human.
     (t, p) => {
       start("dusk", ROOM, 3);
       if (p < 0.62) {
@@ -586,8 +586,8 @@ export default function robotInClass(w: World): Shot[] {
         const q = (p - 0.62) / 0.38;
         boy.at(ROOM - 0.4, -0.6).mood(q < 0.4 ? "calm" : "scared").reach(1.3);
         boy.head.rotation.x = mix(0.45, -0.05, ease((q - 0.2) * 3));
-        put(note, ROOM - 0.4, 1.5, 0.25).rotation.x = -0.9;
-        note.scale.setScalar(0.8);
+        put(note, ROOM - 0.4, 1.84, 0.3).rotation.x = -0.5;
+        note.scale.setScalar(0.72);
         blue[1].visible = blue[0].visible = false;
         w.look([ROOM - 0.3, 2.5, mix(4.6, 3.4, q)], [ROOM - 0.4, 2, -0.6], 46);
       }

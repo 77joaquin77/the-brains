@@ -386,7 +386,7 @@ export default function blankButton(w: World): Shot[] {
   };
 
   return [
-    // Never press the button with no number.
+    // Never press the elevator button with no number.
     (t, p) => {
       const pulse = 0.75 + Math.sin(t * 6) * 0.25;
       buttons("#ffffff", null);
@@ -406,7 +406,7 @@ export default function blankButton(w: World): Shot[] {
       lay(plant, [3.2, 0, -4]);
       look([0.2, 2.2, 7.6 - t * 0.6], [0, 1.95, -1], 48);
     },
-    // I carry towels, all for Mister Plum.
+    // I carry towels at our hotel. All of them go to Mister Plum.
     (t) => {
       upstairs(0);
       const x = -6 + t * 1.7;
@@ -590,7 +590,7 @@ export default function blankButton(w: World): Shot[] {
       if (p < 0.5) look([0.7, 2.6, 16.2], [0, 2.2, 7], 50);
       else look([-0.6, 2, 13.4 - p], [0.1, 1.35, 8], 48);
     },
-    // He wasn't greedy. He was keeping the hotel dry.
+    // He wasn't greedy. He was stopping the leak.
     (t, p) => {
       bathroom(t);
       swim(-3.5, 3.4, -2, 0.3);
@@ -616,7 +616,7 @@ export default function blankButton(w: World): Shot[] {
       spray((i) => { const q = (t * 1.1 + i * 0.05) % 1, a = i * 0.7; return [Math.cos(a) * (3 + q * 3), 3 + Math.sin(q * 3) * 2.6, Math.sin(a) * (2 + q * 2), 0.17 * (1 - q)]; }, 60);
       look([0, 3.8, 18.2 - t * 0.5], [0, 2.7, 0], 52, 0.03, t);
     },
-    // I know this one. "Five more minutes," I said. "Then bed."
+    // I know how this works. "Five more minutes," I said. "Then bed."
     (t, p) => {
       bathroom(t);
       swim(0, 3.4, -0.6);

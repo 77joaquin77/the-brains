@@ -52,7 +52,7 @@
       ]
     },
     {
-      "say": "\"It must be a robot,\" said Milo. So we made a list.",
+      "say": "\"One of us must be a robot,\" said Milo. So we made a list.",
       "music": "playful",
       "effects": [
         [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "say": "First, lunch. Nobody else is ever hungry. So I eat it all.",
+      "say": "At lunch, nobody else is ever hungry. So I eat it all.",
       "music": "playful",
       "effects": [
         [
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "say": "\"Found it,\" it said. \"Not a robot.\"",
+      "say": "\"Found it,\" it said. \"This one is not a robot.\"",
       "music": "tense",
       "effects": [
         [
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "say": "Everybody's eyes were glowing.",
+      "say": "I looked around. Everybody's eyes were glowing.",
       "music": "epic",
       "effects": [
         [
@@ -375,7 +375,7 @@
       ]
     },
     {
-      "say": "Then I found a note under the bread. \"You're not the only one.\"",
+      "say": "Then I found a note under the bread. \"You're not the only human.\"",
       "music": "tense",
       "effects": [
         [

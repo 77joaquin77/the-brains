@@ -4,7 +4,7 @@
   "story": "echo-first",
   "scenes": [
     {
-      "say": "I heard my echo before I said anything.",
+      "say": "In this jungle, you hear your echo before you talk.",
       "music": "playful",
       "effects": [
         [
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "say": "\"It echoes backwards,\" said my aunt.",
+      "say": "\"The echoes here come first,\" said my aunt.",
       "music": "playful",
       "effects": [
         [
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "say": "Was I never going to talk again?",
+      "say": "Did that mean I was never going to talk again?",
       "music": "tense",
       "effects": [
         [
@@ -324,7 +324,7 @@
       ]
     },
     {
-      "say": "I looked in. I saw me, this morning.",
+      "say": "I looked in. And I saw me, this morning.",
       "music": "epic",
       "effects": [
         [
@@ -345,7 +345,7 @@
       ]
     },
     {
-      "say": "The jungle never made those echoes. I did.",
+      "say": "The jungle never made those echoes. It was me, warning myself.",
       "music": "epic",
       "effects": [
         [
@@ -382,7 +382,7 @@
       ]
     },
     {
-      "say": "One left. I turned around. \"Bad kitty!\"",
+      "say": "One echo left. I turned around. \"Bad kitty!\"",
       "music": "epic",
       "effects": [
         [

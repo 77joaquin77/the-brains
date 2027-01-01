@@ -383,7 +383,7 @@ export default function seaGoesHome(w: World): Shot[] {
       hero(-3.4, 1.4, 2.6, 1.35).mood("happy").reach(2.6 + Math.sin(t * 9) * 0.2, 0.2);
       look([mix(0.6, -0.2, p), 4.4, 11.5], [-0.4, 1.3, -4], 50);
     },
-    // Then Dad switched off our lighthouse. "No more ships," he said.
+    // Then Dad switched off our lighthouse for good. "No more ships," he said.
     (t, p) => {
       const pull = ease((p - 0.25) * 4), off = p > 0.36 ? (p < 0.44 && Math.sin(t * 60) > 0 ? 0.6 : 0) : 1;
       lampRoom(off, pull);
@@ -394,7 +394,7 @@ export default function seaGoesHome(w: World): Shot[] {
       if (p > 0.5) hero(-1.5, 1, 0.7).mood("sad");
       look([mix(0.5, -0.1, p), 2.9, mix(8, 7, p)], [mix(0.4, -0.2, p), 2.4, 0], 50);
     },
-    // The next morning, the sea was gone.
+    // The next morning, the sea didn't come back.
     (t, p) => {
       shore("day");
       pier(-0.3, 4);
@@ -478,7 +478,7 @@ export default function seaGoesHome(w: World): Shot[] {
       const q = ease((p - 0.35) * 1.7);
       look([mix(-0.3, 0.4, q), mix(1.4, 1.8, q), mix(5, 7, q)], [mix(-0.1, 4.6, q), mix(1.2, 9.2, q), mix(0, -20, q)], mix(50, 60, q));
     },
-    // And I knew that kind of shaking.
+    // Then I understood. The sea wasn't angry. It was scared.
     (t, p) => {
       shore("night");
       const open = ease((p - 0.45) * 4);
@@ -486,7 +486,7 @@ export default function seaGoesHome(w: World): Shot[] {
       hero(0, 2.6, mix(0, Math.PI, ease(p * 4))).mood("scared");
       look([0.8, 1.9, 9.6 - p * 1.2], [0, mix(3.4, 6.4, ease(p * 2)), -8], 60, 0.02, t);
     },
-    // I do it too. When my night-light is off.
+    // I shake like that too. When my night-light is off.
     (t, p) => {
       sky("night");
       nook.visible = true;
