@@ -10,7 +10,11 @@ from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # The other download route is blocked in cloud sessions.
 MODEL = "openbmb/VoxCPM2"  # Apache-2.0. Invents a voice from a description, so nobody real is copied.
-NARRATOR = {"voice": "A friendly man in his twenties telling a friend a story, warm and relaxed, unhurried, light medium-pitched voice, everyday speech, not deep, not dark, not an announcer"}
+NARRATOR = {
+    "voice": "A young man telling a campfire story, slow pace, quiet, curious, light voice, not deep, not an announcer",
+    "hello": "In my town... everybody gets one phone call, from their future self. I got two.",
+    "seed": 13,  # Of the takes tried, the slow one that was not deep. The first line sets his pace.
+}
 HELLO = "Yeah, no, I was there. I saw the whole thing, and, uh, honestly? I still don't know what to tell you."
 
 
