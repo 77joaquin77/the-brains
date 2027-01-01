@@ -318,7 +318,7 @@ export default function wakeTheSun(w: World): Shot[] {
   /** Outside. bright 0 is the dark morning, 1 full sunshine. */
   const space = (bright: number) => {
     w.reset("red", X);
-    const { top, low } = w["sky"].material.uniforms;
+    const { top, low } = w.sky.material.uniforms;
     top.value.set("#050414").lerp(new THREE.Color("#2a2f8a"), bright);
     low.value.set("#0a0820").lerp(new THREE.Color("#7a4fb8"), bright);
     w["sun"].color.set("#9fb0ff").lerp(new THREE.Color("#fff0c8"), bright);

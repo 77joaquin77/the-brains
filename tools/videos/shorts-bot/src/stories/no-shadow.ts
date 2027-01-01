@@ -30,7 +30,7 @@ export default function noShadow(w: World): Shot[] {
   };
 
   return [
-    // In my town, your shadow fights for you.
+    // In my town, your shadow protects you.
     (t, p) => {
       w.reset("day");
       kid.at(0, 4 + t * 1.5, 0).mood("sad").run(t, 8, 0.5);
@@ -49,7 +49,7 @@ export default function noShadow(w: World): Shot[] {
       wolf.head.rotation.x = -0.15 + Math.sin(t * 14) * 0.08;
       w.look([0.3, 1, 8.2 - t * 0.5], [0.35, 1.7, 0], 52, t < 0.4 ? 0.05 : 0, t);
     },
-    // My mom's shadow is a duck. It's doing its best.
+    // My mom's shadow is a little duck. It does its best.
     (t) => {
       w.reset("room", KITCHEN);
       if (t < 1.5) {
@@ -62,7 +62,7 @@ export default function noShadow(w: World): Shot[] {
         w.look([KITCHEN, 2.5, 3.6], [KITCHEN, 2.25, 0.2], 42);
       }
     },
-    // And me? I don't have one.
+    // And me? I'm the only kid who doesn't have one.
     (t, p) => {
       w.reset("day");
       kid.at(0, 0).mood("sad");
@@ -70,7 +70,7 @@ export default function noShadow(w: World): Shot[] {
       if (p < 0.4) w.look([0, 2, 4.6], [0, 1.9, 0], 45);
       else w.look([mix(2.2, 1.2, p), 7.2, 5.2], [0, 0.5, 0], 45);
     },
-    // No shadow, no lunch, Duke says. Then his wolf eats my sandwich.
+    // So every day, Duke laughs at me, and his wolf eats my lunch.
     (t, p) => {
       w.reset("day");
       if (p < 0.5) {
@@ -86,20 +86,22 @@ export default function noShadow(w: World): Shot[] {
         w.look([0.2, 2, 8.2], [0.3, 1.4, 0], 48, q > 0.45 && q < 0.7 ? 0.07 : 0, t);
       }
     },
-    // Only Grandpa never laughs. He just says one thing.
-    (t) => {
+    // I asked Grandpa why I have no shadow. He said, You do. It's just too big to see.
+    (t, p) => {
       w.reset("dusk");
-      grandpa.at(0.6, 0, -0.35).mood("calm").reach(t > 1.4 ? 1.2 : 0, 0);
-      kid.at(-0.9, 0.7, 0.9).mood("calm");
+      grandpa.at(0.6, 0, -0.35).mood(p > 0.5 ? "happy" : "calm").reach(0, ease((p - 0.6) * 4) * 2.8); // He points at the sky.
+      grandpa.head.rotation.x = -ease((p - 0.6) * 4) * 0.35;
+      kid.at(-0.9, 0.7, 0.9).mood(p > 0.7 ? "scared" : "sad");
+      kid.head.rotation.x = -ease((p - 0.72) * 4) * 0.35;
       w.look([-0.2 + t * 0.1, 2, 7 - t * 0.25], [0, 1.75, 0], 46);
     },
-    // Never open the black door.
+    // But our town has one rule. Never open the black door.
     (t) => {
       w.reset("dusk", DOOR);
       kid.at(DOOR + 0.2, 10, Math.PI);
       w.look([DOOR + 0.6, 1.2, 17 - t * 1.4], [DOOR, 4.6, 0], 52);
     },
-    // So, of course, Duke opened it.
+    // So, to show off, Duke opened it.
     (t, p) => {
       w.reset("dusk", DOOR);
       const pull = ease((p - 0.35) * 1.8);
@@ -107,7 +109,7 @@ export default function noShadow(w: World): Shot[] {
       w.open(pull * 0.75);
       w.look([DOOR + 3, 2, 15 - t * 0.5], [DOOR + 0.2, 4, 0], 54, pull > 0 && pull < 0.9 ? 0.05 : 0, t);
     },
-    // Something crawled out. And it was hungry.
+    // A monster crawled out. And it was hungry.
     (t, p) => {
       w.reset("red", DOOR);
       w.open(1, Math.sin(t * 30) * 0.01);
@@ -115,7 +117,7 @@ export default function noShadow(w: World): Shot[] {
       beastie.head.rotation.x = p > 0.6 ? -0.35 : 0.1;
       w.look([DOOR + 1, 1, 17], [DOOR, 4, 1], 54, 0.05, t);
     },
-    // It didn't eat people. It ate shadows.
+    // It didn't eat people. It ate their shadows.
     (t, p) => {
       w.reset("red");
       crowd(3, "scared");
@@ -127,7 +129,7 @@ export default function noShadow(w: World): Shot[] {
       cat.visible = q < 0.97;
       w.look([mix(1, 0, p), 2.4, 11], [0, 2.4, -2], 54, 0.03, t);
     },
-    // The wolf? One bite.
+    // Duke's wolf? One bite.
     (t, p) => {
       w.reset("red");
       const q = ease((p - 0.4) * 3);
@@ -160,7 +162,7 @@ export default function noShadow(w: World): Shot[] {
       beastie.at(0, -5 + p * 2.2, mix(1.2, 0, ease(p * 2))).run(t, 9, 0.35);
       w.look([1.6, 2.5, 9.6], [0, 2.7, -3], 52, 0.03, t);
     },
-    // Her little duck stood in front of her. It was shaking.
+    // Her little duck stood in front of her. It was shaking, but it didn't run.
     (t, p) => {
       w.reset("red");
       mom.at(0.2, -1.6).mood("scared").reach(1.3);
@@ -178,7 +180,7 @@ export default function noShadow(w: World): Shot[] {
       mom.at(-0.6, -2).mood("scared");
       w.look([0.3, 0.9, 7.2 - t * 0.5], [0, 1.6, 0], 48);
     },
-    // It sniffed me. No shadow? it laughed. Where's your shadow, little boy?
+    // The monster laughed. You don't even have a shadow! Who's going to save you?
     (t, p) => {
       w.reset("red");
       const talk = p > 0.25 ? Math.sin(t * 24) * 0.13 : 0;
@@ -193,23 +195,22 @@ export default function noShadow(w: World): Shot[] {
         w.look([0.3, 2.6, 9 - t * 0.2], [0, 3.4, 0], 50, 0.03, t);
       }
     },
-    // Then it stopped laughing. It was looking up.
+    // Then it stopped laughing. It was looking up, behind me.
     (t, p) => {
       w.reset("dusk");
       beastie.at(0, 0).run(0);
       beastie.head.rotation.x = -ease((p - 0.35) * 2) * 0.75;
       w.look([0.2, mix(3.4, 5.6, p), 13], [0, 3.4, 0], 50);
     },
-    // Kid, whispered Grandpa, why do you think it gets dark at night?
+    // And I remembered what Grandpa said. Too big to see.
     (t) => {
       w.reset("dusk");
-      grandpa.at(0.75, 0, -0.5).mood("happy");
-      grandpa.rotation.x = 0.08;
+      grandpa.at(0.75, 0, -0.5).mood("happy").reach(0, 2.8); // The same point at the sky, now it makes sense.
       kid.at(-0.75, 0.3, 0.35).mood("scared");
       kid.head.rotation.y = 0.4;
       w.look([0.05, 2.1, 6.8 - t * 0.35], [0, 1.85, 0], 44);
     },
-    // I looked up. And the night opened its eyes.
+    // I turned around. And the night sky opened its eyes.
     (t, p) => {
       w.reset("dusk");
       if (p < 0.36) {
@@ -225,7 +226,7 @@ export default function noShadow(w: World): Shot[] {
         w.look([0.8, 1, 17], [0, 9.5, -12], 60, open > 0 && open < 0.99 ? 0.08 : 0, t);
       }
     },
-    // It was never the night. It was my shadow.
+    // That wasn't the sky. That was my shadow.
     (t, p) => {
       w.reset("dusk");
       giantEyes(1);
@@ -234,7 +235,7 @@ export default function noShadow(w: World): Shot[] {
       kid.at(0, 6).mood("calm");
       w.look([0, mix(1.5, 1, p), mix(10.5, 15, ease(p))], [0, mix(2.2, 6.6, ease(p)), 0], 58);
     },
-    // I made a fist. So did the sky.
+    // I made a fist. So did he.
     (t, p) => {
       w.reset("dusk");
       if (p < 0.5) {
@@ -279,7 +280,7 @@ export default function noShadow(w: World): Shot[] {
         w.look([0.3, 1.8, 9.2 + t * 1.2], [0.3, 1.5, t * 1.2], 48);
       }
     },
-    // But last night, something knocked on the black door. From my side.
+    // But last night, something else knocked on the black door. And it asked for me.
     (t, p) => {
       w.reset("red", DOOR);
       const knock = [0.12, 0.27, 0.42].some((at) => p > at && p < at + 0.05) ? 1 : 0;

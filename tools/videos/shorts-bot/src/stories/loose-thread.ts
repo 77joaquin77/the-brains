@@ -272,8 +272,8 @@ export default function looseThread(w: World): Shot[] {
   type Gone = { hill?: number; bus?: number; stop?: number; shop?: number; lamp?: number; homes?: number };
   const town = (gone: Gone = {}, white: number | null = null) => {
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set("#2f9ff0");
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set("#2f9ff0");
     street.visible = true;
     hill.show(gone.hill ?? 0);
     bus.show(gone.bus ?? 0);
@@ -292,7 +292,7 @@ export default function looseThread(w: World): Shot[] {
   const dangle = (t: number, x = 0.5, low = 1.4) => blue((s) => [x + Math.sin(t * 2 + s * 3) * 0.35 * (1 - s) + Math.sin(s * 9) * 0.1, mix(low, 26, s), mix(0.3, -14, s)], 0.07);
   const parlour = () => {
     w.reset("day", X);
-    w["clouds"].visible = false;
+    w.clouds.visible = false;
     w["sun"].position.set(X + 4, 13, 15);
     w["sun"].intensity = 2.5;
     w["sun"].color.set("#ffe6c0");
@@ -539,8 +539,8 @@ export default function looseThread(w: World): Shot[] {
       room.visible = chair.visible = false;
       lay(floorless, [0, -3, 0], [-Math.PI / 2, 0, 0]);
       floorless.visible = false;
-      w["sky"].material.uniforms.top.value.set("#7a4a2b");
-      w["sky"].material.uniforms.low.value.set("#a86b40");
+      w.sky.material.uniforms.top.value.set("#7a4a2b");
+      w.sky.material.uniforms.low.value.set("#a86b40");
       chart.visible = true;
       lit.emissiveIntensity = 0.12 + Math.sin(t * 4) * 0.06 + p * 0.12;
       bits.forEach((bit, i) => { const s = ease(p * 3.2 - (i < 12 ? 0.9 + Math.floor(i / 2) * 0.12 : 0)); bit.scale.setScalar(s + 0.001); });
@@ -571,7 +571,7 @@ export default function looseThread(w: World): Shot[] {
         grandma.reach(0.8);
         grandma.head.rotation.x = -0.08;
         grandma.mood(p > 0.6 ? "happy" : "calm");
-        w["sky"].material.uniforms.low.value.set("#ffd9a0");
+        w.sky.material.uniforms.low.value.set("#ffd9a0");
         look([mix(0.2, 1.7, q), mix(2.7, 4.5, q), mix(5, 7.4, q)], [0, mix(2.2, 2.5, q), mix(0, -3, q)], 50);
       }
     },
@@ -628,8 +628,8 @@ export default function looseThread(w: World): Shot[] {
     // The new moon has a sleeve. I'm still learning.
     (t, p) => {
       town();
-      w["sky"].material.uniforms.top.value.set("#1a1c55");
-      w["sky"].material.uniforms.low.value.set("#8a5fc0");
+      w.sky.material.uniforms.top.value.set("#1a1c55");
+      w.sky.material.uniforms.low.value.set("#8a5fc0");
       w["sun"].color.set("#c8d0ff");
       w["sun"].intensity = 1.5;
       w.scene.fog = new THREE.Fog("#5a4a90", 45, 170);

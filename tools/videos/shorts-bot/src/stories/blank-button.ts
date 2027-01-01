@@ -236,9 +236,9 @@ export default function blankButton(w: World): Shot[] {
   });
   const reception = (water = 0, open = 0, lit = [1]) => {
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set("#1c5f6d");
-    w["sky"].material.uniforms.low.value.set("#2a8292");
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set("#1c5f6d");
+    w.sky.material.uniforms.low.value.set("#2a8292");
     w["sun"].position.set(X + 5, 16, 18);
     w["sun"].intensity = 2.3;
     w["fill"].intensity = 1.55;
@@ -333,9 +333,9 @@ export default function blankButton(w: World): Shot[] {
 
   const bathroom = (t: number, level = 2.75, bubbles = 1) => {
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set("#5fd0d3");
-    w["sky"].material.uniforms.low.value.set("#d8fbf8");
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set("#5fd0d3");
+    w.sky.material.uniforms.low.value.set("#d8fbf8");
     w["sun"].position.set(X + 8, 22, 20);
     w["sun"].intensity = 2.2;
     w["fill"].intensity = 1.6;

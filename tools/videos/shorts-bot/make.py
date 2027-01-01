@@ -87,16 +87,32 @@ def svg_problem(svg):
     return None
 
 
-def time_words(sentence, start, seconds):
-    """Share a sentence's time between its words by length."""
-    # shortcut: estimated from word length and reset each sentence, use a forced aligner if captions look late
-    words = sentence.split()
-    weights = [len(word) + 2 for word in words]
-    timed, at = [], start
-    for word, weight in zip(words, weights):
-        end = at + seconds * weight / sum(weights)
-        timed.append({"text": word, "start": round(at, 3), "end": round(end, 3)})
-        at = end
+def time_words(words, spoken):
+    """Give every written word its (start, end), from spoken words [(sounds, start, end)]."""
+    # The voice says "1,200" as three words, so words are matched in stretches that end at the same punctuation.
+    def stretches(items):
+        out, stretch = [], []
+        for item in items:
+            stretch.append(item)
+            if re.search(r"[.,!?;:][\"”’')]*$", item[0]):
+                out.append(stretch)
+                stretch = []
+        return out + [stretch] if stretch else out
+
+    written, heard = stretches([(word,) for word in words]), stretches(spoken)
+    if len(written) != len(heard):
+        written, heard = [[(word,) for word in words]], [spoken]
+    timed = []
+    for texts, sounds in zip(written, heard):
+        if len(texts) == len(sounds):
+            timed += [(start, end) for _, start, end in sounds]
+            continue
+        at, last = sounds[0][1], sounds[-1][2]
+        weights = [len(text) + 2 for (text,) in texts]
+        for weight in weights:
+            end = at + (last - sounds[0][1]) * weight / sum(weights)
+            timed.append((at, end))
+            at = end
     return timed
 
 
@@ -105,17 +121,35 @@ def speak(script):
     import numpy as np
     from kokoro_onnx import Kokoro
 
-    kokoro = Kokoro(str(HERE / "models/kokoro-v1.0.int8.onnx"), str(HERE / "models/voices-v1.0.bin"))
-    pieces, scenes, samples, rate = [], [], 0, 24000
-    for scene in script["scenes"]:
-        start, words = samples / rate, []
-        for sentence in re.split(r"(?<=[.!?])\s+", scene["say"].strip()):
-            audio, rate = kokoro.create(sentence, voice=script.get("voice", "am_puck"), speed=1.08, lang="en-us")
-            words += time_words(sentence, samples / rate, len(audio) / rate)
-            pause = np.zeros(int(rate * (0.3 if "story" in script else 0.18)), dtype=audio.dtype)
-            pieces += [audio, pause]
-            samples += len(audio) + len(pause)
-        scenes.append({**scene, "start": start, "end": samples / rate, "words": words})
+    story = "story" in script
+    says = [scene["say"].split() for scene in script["scenes"]]
+    kokoro = Kokoro(str(HERE / "models/kokoro-v1.0.onnx"), str(HERE / "models/voices-v1.0.bin"))
+    # Read in one go, so the voice carries on from one sentence to the next the way a person does.
+    audio, rate, sounds = kokoro.create_timed(
+        " ".join(word for say in says for word in say), voice=script.get("voice", "am_puck"), speed=0.92 if story else 1.05,
+        lang="en-us", continuous=True, sentence_pause=0.34 if story else 0.2, clause_pause=0.12 if story else 0.08)
+    spoken, letters = [], []
+    for sound in sounds:
+        if sound.phoneme != " ":
+            letters.append(sound)
+        elif letters:
+            spoken.append(("".join(x.phoneme for x in letters), letters[0].start, letters[-1].end))
+            letters = []
+    if letters:
+        spoken.append(("".join(x.phoneme for x in letters), letters[0].start, letters[-1].end))
+    times = time_words([word for say in says for word in say], spoken)
+
+    breath = np.zeros(int(rate * (0.38 if story else 0)), dtype=audio.dtype)  # A beat between story scenes.
+    pieces, scenes, cut, done = [], [], 0, 0
+    for number, (scene, say) in enumerate(zip(script["scenes"], says)):
+        mine = times[done: done + len(say)]
+        done += len(say)
+        end = len(audio) if done == len(times) else int((mine[-1][1] + times[done][0]) / 2 * rate)
+        late = number * len(breath) / rate
+        scenes.append({**scene, "start": cut / rate + late, "end": (end + len(breath)) / rate + late,
+                       "words": [{"text": word, "start": round(start + late, 3), "end": round(stop + late, 3)} for word, (start, stop) in zip(say, mine)]})
+        pieces += [audio[cut:end], breath]
+        cut = end
     return np.concatenate(pieces), rate, scenes
 
 

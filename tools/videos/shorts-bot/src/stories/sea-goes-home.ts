@@ -298,9 +298,9 @@ export default function seaGoesHome(w: World): Shot[] {
   const sky = (mood: Mood) => {
     const [top, low, sun, power, fill, near] = tones[mood];
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set(top);
-    w["sky"].material.uniforms.low.value.set(low);
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set(top);
+    w.sky.material.uniforms.low.value.set(low);
     w["sun"].color.set(sun);
     w["sun"].intensity = power;
     w["fill"].intensity = fill;

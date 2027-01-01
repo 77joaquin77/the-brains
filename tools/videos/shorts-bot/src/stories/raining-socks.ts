@@ -251,9 +251,9 @@ export default function rainingSocks(w: World): Shot[] {
   /** Sets every movable part of the city. gap: 0 the sky is shut, 1 it has slid well past us. */
   const street = ({ gap = 0, hop = 0, squash = 0, roofed = false }: Opts = {}) => {
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set(gap ? "#ffe9b0" : "#9aa3b4");
-    w["sky"].material.uniforms.low.value.set(gap ? "#e8c89a" : "#b9c0cc");
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set(gap ? "#ffe9b0" : "#9aa3b4");
+    w.sky.material.uniforms.low.value.set(gap ? "#e8c89a" : "#b9c0cc");
     w["sun"].intensity = mix(2.1, 2.9, gap);
     w["sun"].color.set(gap ? "#ffe2a8" : "#fff6ea");
     w["fill"].intensity = mix(1.5, 1.2, gap);

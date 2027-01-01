@@ -51,13 +51,15 @@ class MakeTest(unittest.TestCase):
         ):
             self.assertIsNotNone(svg_problem(svg), svg)
 
-    def test_words_fill_the_sentence_in_order(self):
-        words = time_words("One tiny hole.", 2.0, 1.5)
-        self.assertEqual([w["text"] for w in words], ["One", "tiny", "hole."])
-        self.assertEqual(words[0]["start"], 2.0)
-        self.assertAlmostEqual(words[-1]["end"], 3.5, places=2)
-        for before, after in zip(words, words[1:]):
-            self.assertEqual(before["end"], after["start"])
+    def test_words_take_the_times_they_are_spoken(self):
+        spoken = [("wˈʌn.", 2.0, 2.4), ("hoʊl,", 2.6, 3.0), ("jˈɛs", 3.1, 3.5)]
+        self.assertEqual(time_words(["One.", "Hole,", "yes"], spoken), [(2.0, 2.4), (2.6, 3.0), (3.1, 3.5)])
+        # "1,200" is said as two sounds here, so its stretch is shared out but the next one still lines up.
+        spoken = [("wˈeɪz", 0.0, 0.3), ("twˈɛlv", 0.3, 0.6), ("hˈʌndɹɪd", 0.6, 0.9), ("tˈʌnz.", 0.9, 1.2), ("waʊ.", 1.5, 1.9)]
+        times = time_words(["Weighs", "1,200", "tons.", "Wow."], spoken)
+        self.assertEqual(len(times), 4)
+        self.assertAlmostEqual(times[2][1], 1.2)
+        self.assertEqual(times[3], (1.5, 1.9))
 
     def test_align_follows_a_slower_reading(self):
         import numpy as np

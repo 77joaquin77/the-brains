@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { GraphicsBot } from "./graphics";
 import { Captions, type Word } from "./Short";
 import { World, type Shot } from "./world";
 
@@ -14,6 +15,7 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
   const now = useCurrentFrame() / useVideoConfig().fps;
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<THREE.WebGLRenderer>(null);
+  const graphics = useRef<GraphicsBot>(null);
   const { world, shots } = useMemo(() => {
     const world = new World();
     const shots = stories(`./${story}.ts`).default(world);
@@ -32,10 +34,11 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
       renderer.current.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.current.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.current.toneMappingExposure = 1.05;
+      graphics.current = new GraphicsBot(renderer.current, world, 720, 1280);
     }
     const { start, end } = scenes[index];
     shots[index](now - start, (now - start) / (end - start));
-    renderer.current.render(world.scene, world.camera);
+    graphics.current!.render();
   }, [index, now, scenes, shots, world]);
 
   return (

@@ -287,9 +287,9 @@ export default function fallUp(w: World): Shot[] {
   type Air = { top: string; low: string; sun: string; power: number; fill: number };
   const air = (a: Air) => {
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set(a.top);
-    w["sky"].material.uniforms.low.value.set(a.low);
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set(a.top);
+    w.sky.material.uniforms.low.value.set(a.low);
     w["sun"].color.set(a.sun);
     w["sun"].intensity = a.power;
     w["fill"].intensity = a.fill;

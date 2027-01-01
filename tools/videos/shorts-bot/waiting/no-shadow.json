@@ -1,0 +1,401 @@
+{
+  "title": "Everyone Has a Shadow Except Me",
+  "description": "In my town, your shadow protects you. I'm the only kid without one. Or am I? #story #animation #shadow #plottwist",
+  "story": "no-shadow",
+  "scenes": [
+    {
+      "say": "In my town, your shadow protects you.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.6
+        ],
+        [
+          "wind",
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "Duke's shadow is a wolf.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0,
+          0.7
+        ],
+        [
+          "growl",
+          0.15,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "My mom's shadow is a little duck. It does its best.",
+      "music": "playful",
+      "effects": [
+        [
+          "pop",
+          0,
+          0.5
+        ],
+        [
+          "quack",
+          0.55,
+          0.7
+        ],
+        [
+          "quack",
+          0.8,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "And me? I'm the only kid who doesn't have one.",
+      "music": "playful",
+      "effects": [
+        [
+          "thud",
+          0,
+          0.5
+        ],
+        [
+          "whoosh",
+          0.38,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "So every day, Duke laughs at me, and his wolf eats my lunch.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.45,
+          0.5
+        ],
+        [
+          "chomp",
+          0.72,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "I asked Grandpa why I have no shadow. He said, \"You do. It's just too big to see.\"",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.55,
+          0.3
+        ]
+      ]
+    },
+    {
+      "say": "But our town has one rule. Never open the black door.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "say": "So, to show off, Duke opened it.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.5
+        ],
+        [
+          "creak",
+          0.35,
+          0.9
+        ],
+        [
+          "boom",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "A monster crawled out. And it was hungry.",
+      "music": "tense",
+      "effects": [
+        [
+          "growl",
+          0.1,
+          1
+        ],
+        [
+          "boom",
+          0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "It didn't eat people. It ate their shadows.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.5,
+          0.6
+        ],
+        [
+          "chomp",
+          0.82,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Duke's wolf? One bite.",
+      "music": "tense",
+      "effects": [
+        [
+          "chomp",
+          0.52,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "My teacher's bear? Two bites.",
+      "music": "tense",
+      "effects": [
+        [
+          "chomp",
+          0.45,
+          1
+        ],
+        [
+          "chomp",
+          0.7,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "Then it turned to my mom.",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.2,
+          0.6
+        ],
+        [
+          "growl",
+          0,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Her little duck stood in front of her. It was shaking, but it didn't run.",
+      "music": "tense",
+      "effects": [
+        [
+          "quack",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "So I stood in front of the duck.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.7
+        ],
+        [
+          "steps",
+          0.1,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "The monster laughed. \"You don't even have a shadow! Who's going to save you?\"",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0,
+          0.7
+        ],
+        [
+          "growl",
+          0.62,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Then it stopped laughing. It was looking up, behind me.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0.3,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "And I remembered what Grandpa said. Too big to see.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0,
+          0.6
+        ],
+        [
+          "heartbeat",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "I turned around. And the night sky opened its eyes.",
+      "music": "epic",
+      "effects": [
+        [
+          "gasp",
+          0.05,
+          0.5
+        ],
+        [
+          "riser",
+          0,
+          0.7
+        ],
+        [
+          "boom",
+          0.58,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "That wasn't the sky. That was my shadow.",
+      "music": "epic",
+      "effects": [
+        [
+          "heartbeat",
+          0,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "I made a fist. So did he.",
+      "music": "epic",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.6
+        ],
+        [
+          "thud",
+          0.5,
+          0.8
+        ],
+        [
+          "riser",
+          0.3,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Boom.",
+      "music": "epic",
+      "effects": [
+        [
+          "boom",
+          0.15,
+          1
+        ],
+        [
+          "crack",
+          0.2,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Everyone got their shadows back. And now, Duke's wolf carries my lunch.",
+      "music": "playful",
+      "effects": [
+        [
+          "chime",
+          0,
+          0.8
+        ],
+        [
+          "quack",
+          0.25,
+          0.5
+        ],
+        [
+          "steps",
+          0.5,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "But last night, something else knocked on the black door. And it asked for me.",
+      "music": "tense",
+      "effects": [
+        [
+          "knock",
+          0.12,
+          1
+        ],
+        [
+          "knock",
+          0.27,
+          1
+        ],
+        [
+          "knock",
+          0.42,
+          1
+        ],
+        [
+          "heartbeat",
+          0.65,
+          1
+        ],
+        [
+          "gasp",
+          0.75,
+          0.7
+        ]
+      ]
+    }
+  ]
+}

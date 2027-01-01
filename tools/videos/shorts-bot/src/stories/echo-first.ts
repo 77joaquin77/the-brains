@@ -310,9 +310,9 @@ export default function echoFirst(w: World): Shot[] {
 
   const air = (top: string, low: string, sun: string, power: number, fill: number, near = 14, far = 75) => {
     w.reset("day", X);
-    w["clouds"].visible = false;
-    w["sky"].material.uniforms.top.value.set(top);
-    w["sky"].material.uniforms.low.value.set(low);
+    w.clouds.visible = false;
+    w.sky.material.uniforms.top.value.set(top);
+    w.sky.material.uniforms.low.value.set(low);
     w["sun"].color.set(sun);
     w["sun"].intensity = power;
     w["fill"].intensity = fill;
