@@ -1,7 +1,7 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { GraphicsBot } from "./graphics";
+import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { GraphicsBot, loadSurfaces } from "./graphics";
 import { Captions, type Word } from "./Short";
 import { World, type Shot } from "./world";
 
@@ -23,9 +23,14 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
     return { world, shots };
   }, [story, scenes.length]);
 
+  const [ready, setReady] = useState(false);
+  const [waiting] = useState(() => delayRender("Loading surfaces"));
+  useEffect(() => { loadSurfaces().then(() => setReady(true)); }, []);
+
   const index = Math.max(0, scenes.filter((scene) => scene.start <= now + 0.001).length - 1);
 
   useLayoutEffect(() => {
+    if (!ready) return;
     if (!renderer.current) {
       renderer.current = new THREE.WebGLRenderer({ canvas: canvas.current!, antialias: true, preserveDrawingBuffer: true });
       renderer.current.setPixelRatio(1);
@@ -39,7 +44,8 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
     const { start, end } = scenes[index];
     shots[index](now - start, (now - start) / (end - start));
     graphics.current!.render();
-  }, [index, now, scenes, shots, world]);
+    continueRender(waiting);
+  }, [ready, waiting, index, now, scenes, shots, world]);
 
   return (
     <AbsoluteFill style={{ background: "#000", fontFamily: "Inter, Arial, sans-serif", "--ink": "#fff", "--accent": "#FFD23F" } as React.CSSProperties}>

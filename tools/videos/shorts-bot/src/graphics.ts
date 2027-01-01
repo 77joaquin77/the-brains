@@ -1,9 +1,11 @@
 // Graphics Bot: looks at everything in a story, decides what each thing is made of, and gives it that surface.
-// Then it finishes every frame with contact shadows, glow and richer colour. Stories need no changes to use it.
+// Then it lights the scene from its own sky and finishes every frame with contact shadows, a soft background,
+// distance haze, glow and richer colour. Stories need no changes to use it.
+// The photos in surfaces/ are from Poly Haven (polyhaven.com), public domain (CC0).
 import * as THREE from "three";
 import type { World } from "./world";
 
-export type Finish = "brick" | "siding" | "roof" | "wood" | "stone" | "leaves" | "cloth" | "hair" | "grain" | "none";
+export type Finish = "cobble" | "grass" | "dirt" | "rock" | "sand" | "floor" | "bark" | "brick" | "siding" | "roof" | "wood" | "stone" | "leaves" | "cloth" | "hair" | "grain" | "none";
 type Standard = THREE.MeshStandardMaterial;
 
 const SIZE = 512;
@@ -30,68 +32,9 @@ function weather(c: CanvasRenderingContext2D, blotches: number, dust: number, st
   }
 }
 
-/** A raised tile with a lit top edge and a dark bottom edge, wrapped across the sides. */
-function slab(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, tone: number) {
-  for (const dx of [0, -SIZE]) {
-    c.fillStyle = grey(tone);
-    c.beginPath(); c.roundRect(x + dx, y, w, h, r); c.fill();
-    c.fillStyle = grey(tone + 0.12);
-    c.fillRect(x + dx + r, y, w - r * 2, 3);
-    c.fillStyle = grey(tone - 0.14);
-    c.fillRect(x + dx + r, y + h - 4, w - r * 2, 4);
-  }
-}
-
 // Each picture is a grey map: middle grey leaves the colour alone, darker is deeper, lighter is raised.
-const drawings: Record<Exclude<Finish, "none">, (c: CanvasRenderingContext2D) => void> = {
-  brick: (c) => {
-    c.fillStyle = grey(0.72); c.fillRect(0, 0, SIZE, SIZE);
-    for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) slab(c, x * 128 + (y % 2) * 64 + 4, y * 64 + 4, 120, 56, 5, 0.38 + random() * 0.2);
-    weather(c, 40, 5000, 0.07);
-  },
-  siding: (c) => {
-    for (let y = 0; y < 8; y++) {
-      const board = c.createLinearGradient(0, y * 64, 0, y * 64 + 64), tone = 0.5 + random() * 0.05;
-      board.addColorStop(0, grey(tone - 0.26)); board.addColorStop(0.1, grey(tone)); board.addColorStop(0.9, grey(tone + 0.06)); board.addColorStop(1, grey(tone + 0.1));
-      c.fillStyle = board; c.fillRect(0, y * 64, SIZE, 64);
-    }
-    weather(c, 30, 2500, 0.05);
-  },
-  roof: (c) => {
-    c.fillStyle = grey(0.16); c.fillRect(0, 0, SIZE, SIZE);
-    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) slab(c, x * 64 + (y % 2) * 32 + 2, y * 64 + 2, 60, 58, 10, 0.4 + random() * 0.24);
-    weather(c, 40, 4000, 0.07);
-  },
-  wood: (c) => {
-    for (let x = 0; x < 4; x++) {
-      c.fillStyle = grey(0.44 + random() * 0.14); c.fillRect(x * 128, 0, 128, SIZE);
-      for (let i = 0; i < 26; i++) {
-        const at = x * 128 + 6 + random() * 114, sway = 2 + random() * 5;
-        c.strokeStyle = `rgba(0,0,0,${0.06 + random() * 0.16})`; c.lineWidth = 1 + random() * 2.4;
-        c.beginPath();
-        for (let y = 0; y <= SIZE; y += 32) c.lineTo(at + Math.sin((y / SIZE) * Math.PI * 2) * sway, y);
-        c.stroke();
-      }
-      c.fillStyle = grey(0.12); c.fillRect(x * 128, 0, 4, SIZE);
-      c.fillStyle = "rgba(255,255,255,0.16)"; c.fillRect(x * 128 + 4, 0, 3, SIZE);
-    }
-  },
-  stone: (c) => {
-    c.fillStyle = grey(0.18); c.fillRect(0, 0, SIZE, SIZE);
-    for (let y = 0; y < 5; y++) {
-      const top = Math.round((y * SIZE) / 5), tall = Math.round(SIZE / 5);
-      let x = random() * 60;
-      const end = x + SIZE;
-      while (x < end - 1) {
-        let wide = 80 + random() * 90;
-        if (end - x - wide < 70) wide = end - x;
-        slab(c, x + 3, top + 3, wide - 6, tall - 6, 15, 0.42 + random() * 0.24);
-        x += wide;
-      }
-    }
-    weather(c, 90, 9000, 0.1);
-  },
-  leaves: (c) => {
+const drawings = {
+  leaves: (c: CanvasRenderingContext2D) => {
     c.fillStyle = grey(0.2); c.fillRect(0, 0, SIZE, SIZE);
     for (let i = 0; i < 1500; i++) {
       const x = random() * SIZE, y = random() * SIZE, turn = random() * 6.3, tone = 0.25 + (i / 1500) * 0.45 + random() * 0.12;
@@ -102,16 +45,7 @@ const drawings: Record<Exclude<Finish, "none">, (c: CanvasRenderingContext2D) =>
       }
     }
   },
-  cloth: (c) => {
-    c.fillStyle = grey(0.5); c.fillRect(0, 0, SIZE, SIZE);
-    for (let x = 0; x < 32; x++) {
-      c.fillStyle = "rgba(0,0,0,0.17)"; c.fillRect(x * 16, 0, 5, SIZE);
-      c.fillStyle = "rgba(255,255,255,0.1)"; c.fillRect(x * 16 + 8, 0, 4, SIZE);
-    }
-    for (let y = 0; y < 64; y++) { c.fillStyle = "rgba(0,0,0,0.07)"; c.fillRect(0, y * 8, SIZE, 3); }
-    weather(c, 50, 2000, 0.06);
-  },
-  hair: (c) => {
+  hair: (c: CanvasRenderingContext2D) => {
     c.fillStyle = grey(0.46); c.fillRect(0, 0, SIZE, SIZE);
     for (let i = 0; i < 420; i++) {
       const at = random() * SIZE, sway = 4 + random() * 12, shade = random() < 0.55 ? 0 : 255;
@@ -123,17 +57,33 @@ const drawings: Record<Exclude<Finish, "none">, (c: CanvasRenderingContext2D) =>
       }
     }
   },
-  grain: (c) => { c.fillStyle = grey(0.5); c.fillRect(0, 0, SIZE, SIZE); weather(c, 70, 9000, 0.07); },
+  grain: (c: CanvasRenderingContext2D) => { c.fillStyle = grey(0.5); c.fillRect(0, 0, SIZE, SIZE); weather(c, 70, 9000, 0.07); },
 };
+
+type Drawn = keyof typeof drawings;
+type Photo = Exclude<Finish, Drawn | "none">;
 
 /** How big one picture is on the object, how strongly it colours, and how deep it looks. */
 const settings: Record<Exclude<Finish, "none">, [width: number, tint: number, depth: number]> = {
-  brick: [2.2, 1.0, 0.05], siding: [3.2, 0.9, 0.05], roof: [2.8, 1.1, 0.06], wood: [1.7, 0.9, 0.022], stone: [3, 1.1, 0.07],
-  leaves: [1.5, 1.3, 0.07], cloth: [1.1, 0.8, 0.012], hair: [0.8, 1.1, 0.02], grain: [2.4, 0.7, 0.012],
+  brick: [4.2, 0.95, 1.1], siding: [3.9, 0.7, 1], roof: [4.4, 1, 1.2], wood: [2.9, 0.75, 0.8], floor: [4.2, 0.9, 1], stone: [6, 0.95, 1.2], cobble: [3.9, 1, 1.3],
+  grass: [5, 1, 1.1], dirt: [5, 0.9, 1.2], rock: [5, 0.9, 1.1], sand: [6, 0.8, 1], bark: [1.7, 0.9, 1], cloth: [1.25, 0.45, 0.45],
+  leaves: [1.5, 1.3, 0.07], hair: [0.8, 0.8, 0.014], grain: [2.4, 0.4, 0.005],
 };
 
-const pictures: Partial<Record<Finish, THREE.Texture>> = {};
-function drawn(finish: Exclude<Finish, "none">) {
+declare const require: { context: (folder: string, deep: boolean, match: RegExp) => { (path: string): string | { default: string }; keys: () => string[] } };
+const files = require.context("./surfaces", false, /\.jpg$/);
+const photos: Record<string, THREE.Texture> = {};
+
+/** Fetch the surface photos. Nothing may be drawn before this is done. */
+export const loadSurfaces = () => Promise.all(files.keys().map(async (path) => {
+  const file = files(path), texture = await new THREE.TextureLoader().loadAsync(typeof file === "string" ? file : file.default);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.anisotropy = 8;
+  photos[path.slice(2, -4)] = texture;
+}));
+
+const pictures: Partial<Record<Drawn, THREE.Texture>> = {};
+function drawn(finish: Drawn) {
   return (pictures[finish] ??= (() => {
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = SIZE;
@@ -143,6 +93,15 @@ function drawn(finish: Exclude<Finish, "none">) {
     texture.anisotropy = 4;
     return texture;
   })());
+}
+
+/** The ground and walls that world.ts drew with speckles() say what colour they were meant to be. */
+function ground(color: THREE.Color, tiles: boolean, size: THREE.Vector3): Finish {
+  if (tiles) return size.y > 1.2 ? "stone" : "cobble";
+  const { h, s, l } = color.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace), hue = h * 360;
+  if (l > 0.85) return "grain";
+  if (hue > 70 && hue < 170 && s > 0.12) return "grass";
+  return hue > 28 && hue < 60 && l > 0.58 ? "sand" : "dirt";
 }
 
 /** Decide what something is made of from its colour, shape and size. */
@@ -155,8 +114,9 @@ export function judge(material: Standard, size: THREE.Vector3, shape: string): F
   if (material.emissive.getHex() && material.emissiveIntensity > 0) return "grain";
   if (shape === "ExtrudeGeometry" && size.y > 1.2 && wide > 3) return "roof";
   if ((shape === "ConeGeometry" || shape === "CylinderGeometry") && wide > 3.5 && wide < 20 && size.y > 1.5 && hue !== 0 && l < 0.5 && s < 0.6) return "roof";
+  if (hue > 70 && hue < 165 && s > 0.15 && wide > 5 && (size.y < 1 || /Sphere|Plane|Circle/.test(shape))) return "grass"; // Fields and hills.
   if (hue > 75 && hue < 165 && s > 0.2 && material.flatShading) return wide > 6 ? "grain" : "leaves";
-  if (hue > 12 && hue < 42 && s > 0.2 && s < 0.7 && l > 0.12 && l < 0.56) return /Sphere|Capsule|Icosa/.test(shape) ? "grain" : "wood"; // Nothing round is made of boards.
+  if (hue > 12 && hue < 42 && s > 0.2 && s < 0.7 && l > 0.12 && l < 0.56) return /Sphere|Capsule|Icosa/.test(shape) ? "grain" : shape === "CylinderGeometry" && size.y > wide * 1.5 ? "bark" : wide > 6 && size.y < 0.5 ? "floor" : "wood"; // Nothing round is made of boards.
   if (hue > 75 && hue < 165 && s > 0.2 && l < 0.35 && wide > 3) return "leaves";
   if (!shape.includes("Box")) return "grain"; // Only flat-sided things are built from bricks, boards or blocks.
   if (size.y > 3 && wide > 3) return (hue < 20 || hue > 345) && s > 0.3 && l < 0.6 ? "brick" : s < 0.14 && l < 0.8 ? "stone" : "siding";
@@ -166,23 +126,37 @@ export function judge(material: Standard, size: THREE.Vector3, shape: string): F
 
 /** Lay the picture over the object from the side each face points to, so nothing needs unwrapping. */
 function dress(material: Standard, finish: Exclude<Finish, "none">, sideways: boolean) {
-  const [width, tint, depth] = settings[finish];
-  const upright = finish === "roof";
+  const [width, tint, depth] = settings[finish], real = !(finish in drawings);
+  const upright = finish === "roof", wide = ["grass", "dirt", "sand", "rock", "cobble"].includes(finish);
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, { detail: { value: drawn(finish) }, detailAt: { value: new THREE.Vector3(1 / width, tint, depth) } });
+    Object.assign(shader.uniforms, {
+      detail: { value: real ? photos[finish as Photo] : drawn(finish as Drawn) }, bumps: { value: real ? photos[`${finish}-bumps`] : null },
+      detailAt: { value: new THREE.Vector3(1 / (material.userData.width ?? width), tint, depth) },
+    });
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nvarying vec3 onThing; varying vec3 faces;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nonThing = position * vec3(length(modelMatrix[0].xyz), length(modelMatrix[1].xyz), length(modelMatrix[2].xyz)); faces = normal;");
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
-varying vec3 onThing; varying vec3 faces; uniform sampler2D detail; uniform vec3 detailAt;
+varying vec3 onThing; varying vec3 faces; uniform sampler2D detail, bumps; uniform vec3 detailAt;
 vec2 detailSpot() {
   vec3 f = abs(faces);
   vec2 at = ${upright ? "f.x > f.z ? onThing.zy : onThing.xy" : "f.y > max(f.x, f.z) ? onThing.xz : f.x > f.z ? onThing.zy : onThing.xy"};
   return ${sideways ? "at.yx" : "at"} * detailAt.x;
 }`)
-      .replace("#include <map_fragment>", "#include <map_fragment>\nvec2 spot = detailSpot(); float high = texture2D(detail, spot).r;\ndiffuseColor.rgb *= 1. + (high - .5) * detailAt.y * 1.5;")
-      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      .replace("#include <map_fragment>", real ? `#include <map_fragment>
+vec2 spot = detailSpot(); vec3 photo = texture2D(detail, spot).rgb * 2.;
+${wide ? "photo *= mix(1., texture2D(detail, spot * .137 + .37).g * 2., .45);" : ""}
+diffuseColor.rgb *= mix(vec3(1.), photo, detailAt.y);`
+        : "#include <map_fragment>\nvec2 spot = detailSpot(); float high = texture2D(detail, spot).r;\ndiffuseColor.rgb *= 1. + (high - .5) * detailAt.y * 1.5;")
+      .replace("#include <normal_fragment_maps>", real ? `#include <normal_fragment_maps>
+{
+  vec3 bump = texture2D(bumps, spot).xyz * 2. - 1.;
+  vec3 along = dFdx(-vViewPosition), down = dFdy(-vViewPosition); vec2 sx = dFdx(spot), sy = dFdy(spot);
+  vec3 a = cross(down, normal), b = cross(normal, along), t = a * sx.x + b * sy.x, u = a * sx.y + b * sy.y;
+  float size = max(dot(t, t), dot(u, u)), even = size == 0. ? 0. : inversesqrt(size);
+  normal = normalize((t * bump.x + u * bump.y) * even * detailAt.z + normal * max(bump.z, .2));
+}` : `#include <normal_fragment_maps>
 {
   vec3 along = dFdx(vViewPosition), down = dFdy(vViewPosition);
   float stepX = texture2D(detail, spot + dFdx(spot)).r - high, stepY = texture2D(detail, spot + dFdy(spot)).r - high;
@@ -192,7 +166,7 @@ vec2 detailSpot() {
   normal = normalize(abs(area) * normal + slope);
 }`);
   };
-  material.customProgramCacheKey = () => `graphics-bot ${upright} ${sideways}`;
+  material.customProgramCacheKey = () => `graphics-bot ${upright} ${sideways} ${real} ${wide}`;
   material.needsUpdate = true;
 }
 
@@ -206,6 +180,7 @@ export class GraphicsBot {
   private flat = new THREE.Camera();
   private shading: THREE.ShaderMaterial;
   private finish: THREE.ShaderMaterial;
+  private airs = new Map<string, THREE.Texture>();
 
   constructor(private renderer: THREE.WebGLRenderer, private world: World, width: number, height: number) {
     this.frame = new THREE.WebGLRenderTarget(width, height, { samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace, internalFormat: "RGBA8", depthTexture: new THREE.DepthTexture(width, height, THREE.UnsignedIntType) });
@@ -236,16 +211,31 @@ void main() {
 }`,
     });
     this.finish = new THREE.ShaderMaterial({
-      uniforms: { picture: { value: this.frame.texture }, shade: { value: this.shade.texture } },
+      uniforms: { picture: { value: this.frame.texture }, shade: { value: this.shade.texture }, deep: { value: this.frame.depthTexture }, focus: { value: 10 }, haze: { value: new THREE.Color() }, thick: { value: 0 } },
       vertexShader: quad,
-      fragmentShader: `varying vec2 at; uniform sampler2D picture, shade;
+      fragmentShader: `varying vec2 at; uniform sampler2D picture, shade, deep; uniform float focus, thick; uniform vec3 haze;
+float away(vec2 p) { return 60. / (600. - texture2D(deep, p).r * 599.9); }
+float soft(float d) { return d > 230. ? 0. : clamp((d - focus * 1.45 - 1.5) / (focus * 2.6 + 4.), 0., 1.); }
 vec3 bright(vec2 p, float level) { vec3 c = textureLod(picture, p, level).rgb; return c * smoothstep(.72, 1., max(c.r, max(c.g, c.b))); }
 void main() {
   vec2 px = 1. / vec2(textureSize(picture, 0)), half2 = 1. / vec2(textureSize(shade, 0));
   vec3 c = texture2D(picture, at).rgb;
+  float far = away(at), blur = soft(far);
+  // Like a camera: whoever the shot is about is sharp, and what stands far behind them is soft.
+  if (blur > .02) {
+    float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2831853, sum = 1.;
+    for (int i = 0; i < 18; i++) {
+      float a = turn + float(i) * 2.3999632, r = sqrt((float(i) + .5) / 18.) * blur * 2.;
+      vec2 to = at + vec2(cos(a), sin(a)) * r * px;
+      float w = smoothstep(0., .12, soft(away(to)));
+      c += textureLod(picture, to, blur * .4).rgb * w; sum += w;
+    }
+    c /= sum;
+  }
   float dark = 0.;
   for (int x = -1; x <= 2; x++) for (int y = -1; y <= 2; y++) dark += texture2D(shade, at + (vec2(x, y) - .5) * half2).r;
   c *= mix(vec3(.34, .3, .42), vec3(1.), dark / 16.);
+  c = mix(c, haze, thick * (1. - exp(-max(0., far - 24.) / 110.)) * step(far, 230.));
   vec3 glow = vec3(0.);
   for (int i = 0; i < 8; i++) {
     vec2 way = vec2(cos(float(i) * .7853982), sin(float(i) * .7853982));
@@ -276,6 +266,12 @@ void main() {
     });
     for (const [material, { size, shape }] of found) {
       if (material.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile) continue; // A story already gave it a look of its own.
+      const drawnAs = material.map?.userData as { base?: string; tiles?: boolean } | undefined;
+      if (drawnAs?.base) {
+        material.map = null;
+        material.color.set(drawnAs.base);
+        material.userData.finish ??= ground(material.color, !!drawnAs.tiles, size);
+      }
       const finish = judge(material, size, shape);
       if (material.map && finish === "none") { material.bumpMap = material.map; material.bumpScale = 1.6; }
       if (finish !== "none") dress(material, finish, finish === "wood" && Math.max(size.x, size.z) > size.y);
@@ -288,8 +284,34 @@ void main() {
     this.renderer.render(this.stage, this.flat);
   }
 
+  /** Everything is lit by the sky it stands under, and shiny things mirror it. Each kind of sky is worked out once. */
+  private daylight() {
+    const { top, low } = this.world.sky.material.uniforms, key = `${top.value.getHex()} ${low.value.getHex()}`;
+    if (!this.airs.has(key)) {
+      const dome = new THREE.Scene(), sphere = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+        side: THREE.BackSide, uniforms: { top: { value: top.value.clone() }, low: { value: low.value.clone() } },
+        vertexShader: "varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
+        fragmentShader: `varying vec3 p; uniform vec3 top, low;
+void main() {
+  vec3 d = normalize(p), c = mix(low, mix(top, vec3(dot(top, vec3(.33))), .35), smoothstep(0., .6, d.y));
+  c = mix(c, mix(low, vec3(.34, .3, .24), .6) * .55, smoothstep(.03, -.12, d.y));
+  gl_FragColor = vec4(c * 1.15 + vec3(1., .9, .75) * 7. * smoothstep(.965, .99, dot(d, normalize(vec3(.6, .7, .5)))), 1.);
+}` }));
+      dome.add(sphere);
+      const maker = new THREE.PMREMGenerator(this.renderer);
+      this.airs.set(key, maker.fromScene(dome, 0.02).texture);
+    }
+    this.world.scene.environment = this.airs.get(key)!;
+    this.world.scene.environmentIntensity = 0.42;
+  }
+
   render() {
-    const { renderer, world: { scene, camera, sky, clouds } } = this;
+    const { renderer, world: { scene, camera, sky, clouds, focus } } = this;
+    this.daylight();
+    this.finish.uniforms.focus.value = focus;
+    const fog = scene.fog as THREE.Fog | null;
+    this.finish.uniforms.thick.value = fog ? 0.16 : 0;
+    if (fog) this.finish.uniforms.haze.value.copy(fog.color).convertLinearToSRGB();
     sky.material.uniforms.cloudy.value = clouds.visible ? 1 : 0.45;
     renderer.setRenderTarget(this.frame);
     renderer.render(scene, camera);

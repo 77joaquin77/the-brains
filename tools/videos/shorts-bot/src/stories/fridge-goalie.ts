@@ -30,7 +30,7 @@ function pitch(w: World, x: number, trim: string) {
   }, [1, 14]);
   const lawn = (g: THREE.BufferGeometry, m: THREE.Material, at: [number, number, number]) => (add(set, g, m, at, [-Math.PI / 2, 0, 0]).castShadow = false);
   lawn(new THREE.PlaneGeometry(180, 180), new THREE.MeshStandardMaterial({ map: speckles("#6cc04a", ["#62b542", "#78cc55", "#59a83c"], [40, 40]), roughness: 1 }), [0, 0, 0]);
-  lawn(new THREE.PlaneGeometry(26, 56), new THREE.MeshStandardMaterial({ map: grass, roughness: 1 }), [0, 0.02, 20]);
+  lawn(new THREE.PlaneGeometry(26, 56), new THREE.MeshStandardMaterial({ map: grass, roughness: 1, userData: { finish: "grass" } }), [0, 0.02, 20]);
   const chalk = paint("#ffffff");
   const line = (wide: number, deep: number, px: number, pz: number) => (add(set, new THREE.BoxGeometry(wide, 0.02, deep), chalk, [px, 0.04, pz]).castShadow = false);
   line(24, 0.16, 0, -4); line(0.16, 50, -12, 20); line(0.16, 50, 12, 20); line(10, 0.16, 0, 3); line(0.16, 7, -5, -0.5); line(0.16, 7, 5, -0.5);
