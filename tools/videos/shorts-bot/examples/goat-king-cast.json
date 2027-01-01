@@ -1,0 +1,455 @@
+{
+  "title": "Do Not Tell the King He Is a Goat",
+  "description": "He has a crown and a beard, and nobody dares to ask. Then a dragon wants to see him. #story #animation #funny #plottwist #storytime",
+  "story": "goat-king",
+  "scenes": [
+    {
+      "say": "Please don't tell the king he is a goat.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.5
+        ],
+        [
+          "chomp",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "He has the crown. Nobody dares to ask.",
+      "music": "playful",
+      "effects": [
+        [
+          "ding",
+          0.05,
+          0.6
+        ],
+        [
+          "clang",
+          0.4,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "One day, it just fell on his head.",
+      "music": "playful",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.5
+        ],
+        [
+          "clang",
+          0.45,
+          0.8
+        ],
+        [
+          "sparkle",
+          0.65,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "If he likes a law, he eats it. If he doesn't, he eats it.",
+      "music": "playful",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.6
+        ],
+        [
+          "chomp",
+          0.38,
+          0.9
+        ],
+        [
+          "chomp",
+          0.8,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Very wise, your majesty.",
+      "music": "playful",
+      "effects": [
+        [
+          "chomp",
+          0.05,
+          0.7
+        ],
+        [
+          "clang",
+          0.5,
+          0.6
+        ]
+      ],
+      "who": "knight"
+    },
+    {
+      "say": "Every day, he gets a letter with burnt edges. He eats that too.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.15,
+          0.6
+        ],
+        [
+          "zap",
+          0.3,
+          0.4
+        ],
+        [
+          "chomp",
+          0.75,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "Then one day, no letter came. A dragon did.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.6
+        ],
+        [
+          "whoosh",
+          0.55,
+          0.8
+        ],
+        [
+          "gasp",
+          0.75,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "It landed on our tall tower. Now it's short.",
+      "music": "tense",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.7
+        ],
+        [
+          "boom",
+          0.42,
+          1
+        ],
+        [
+          "crack",
+          0.5,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "Bring me your king!",
+      "music": "tense",
+      "effects": [
+        [
+          "growl",
+          0.1,
+          1
+        ],
+        [
+          "wind",
+          0.4,
+          0.8
+        ]
+      ],
+      "who": "dragon"
+    },
+    {
+      "say": "Our bravest knight hid in a barrel.",
+      "music": "tense",
+      "effects": [
+        [
+          "steps",
+          0,
+          0.8
+        ],
+        [
+          "clang",
+          0.25,
+          0.6
+        ],
+        [
+          "knock",
+          0.72,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "So it was just me. And the goat.",
+      "music": "tense",
+      "effects": [
+        [
+          "wind",
+          0,
+          0.5
+        ],
+        [
+          "chomp",
+          0.6,
+          0.6
+        ]
+      ]
+    },
+    {
+      "say": "The dragon bent down. All the way down.",
+      "music": "tense",
+      "effects": [
+        [
+          "creak",
+          0,
+          0.7
+        ],
+        [
+          "thud",
+          0.45,
+          0.9
+        ],
+        [
+          "heartbeat",
+          0.65,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "You never answered my letters.",
+      "music": "tense",
+      "effects": [
+        [
+          "growl",
+          0.1,
+          1
+        ],
+        [
+          "zap",
+          0.55,
+          0.4
+        ]
+      ],
+      "who": "dragon"
+    },
+    {
+      "say": "The king looked up. He thought about it. Then he burped.",
+      "music": "tense",
+      "effects": [
+        [
+          "heartbeat",
+          0,
+          0.8
+        ],
+        [
+          "pop",
+          0.68,
+          1
+        ]
+      ]
+    },
+    {
+      "say": "The dragon froze.",
+      "music": "tense",
+      "effects": [
+        [
+          "gasp",
+          0.1,
+          0.8
+        ],
+        [
+          "creak",
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "Gerald?",
+      "music": "epic",
+      "effects": [
+        [
+          "sparkle",
+          0.25,
+          0.8
+        ],
+        [
+          "chime",
+          0.5,
+          0.7
+        ]
+      ],
+      "who": "dragon",
+      "how": "A huge dragon suddenly tender, whispering, about to cry."
+    },
+    {
+      "say": "I found a scrap of the last letter. Have you seen my goat?",
+      "music": "epic",
+      "effects": [
+        [
+          "swish",
+          0.1,
+          0.6
+        ],
+        [
+          "ding",
+          0.65,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "Every letter asked that. And Gerald ate them all.",
+      "music": "epic",
+      "effects": [
+        [
+          "swish",
+          0.05,
+          0.6
+        ],
+        [
+          "chomp",
+          0.35,
+          0.8
+        ],
+        [
+          "chomp",
+          0.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "say": "Very wise.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.6
+        ],
+        [
+          "clang",
+          0.5,
+          0.6
+        ]
+      ],
+      "who": "knight"
+    },
+    {
+      "say": "They flew home together.",
+      "music": "playful",
+      "effects": [
+        [
+          "whoosh",
+          0.05,
+          0.8
+        ],
+        [
+          "wind",
+          0.3,
+          0.7
+        ],
+        [
+          "chomp",
+          0.8,
+          0.7
+        ]
+      ]
+    },
+    {
+      "say": "But his crown fell off.",
+      "music": "playful",
+      "effects": [
+        [
+          "clang",
+          0.05,
+          0.7
+        ],
+        [
+          "swish",
+          0.35,
+          0.6
+        ],
+        [
+          "ding",
+          0.82,
+          0.9
+        ]
+      ]
+    },
+    {
+      "say": "So now we have a brand new queen.",
+      "music": "playful",
+      "effects": [
+        [
+          "chime",
+          0.1,
+          0.9
+        ],
+        [
+          "clang",
+          0.45,
+          0.5
+        ]
+      ]
+    },
+    {
+      "say": "And please, please don't tell her she's a chicken.",
+      "music": "playful",
+      "effects": [
+        [
+          "creak",
+          0.05,
+          0.6
+        ],
+        [
+          "pop",
+          0.55,
+          0.8
+        ],
+        [
+          "pop",
+          0.65,
+          0.7
+        ],
+        [
+          "ding",
+          0.82,
+          0.7
+        ]
+      ]
+    }
+  ],
+  "cast": {
+    "narrator": {
+      "voice": "aiden",
+      "how": "Fast, hushed and funny, like a kid sharing a secret with a friend."
+    },
+    "dragon": {
+      "voice": "uncle_fu",
+      "how": "A huge dragon, deep and loud, slow and rumbling."
+    },
+    "knight": {
+      "voice": "ryan",
+      "how": "A nervous knight trying to sound important."
+    }
+  }
+}

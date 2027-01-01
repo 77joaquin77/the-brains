@@ -2,6 +2,7 @@ import json
 import unittest
 
 from make import HERE, align, check_script, dance, svg_problem, time_words
+from narrate import lines, same_words
 
 
 class MakeTest(unittest.TestCase):
@@ -39,6 +40,16 @@ class MakeTest(unittest.TestCase):
         sound, rate = soundtrack(voice, 24000, scenes)
         self.assertEqual((len(sound), rate), (RATE * 6, RATE))
         self.assertTrue(np.isfinite(sound).all())
+
+    def test_voice_bot_casts_each_line_and_hears_mistakes(self):
+        script = json.loads((HERE / "examples/goat-king-cast.json").read_text())
+        self.assertEqual(check_script(script), [])
+        parts = lines(script)
+        self.assertEqual({voice for _, voice, _ in parts}, {"aiden", "uncle_fu", "ryan"})
+        with self.assertRaises(SystemExit):
+            lines({"scenes": [{"say": "Hi", "who": "nobody"}]})
+        self.assertEqual(same_words("He burped.", "he burped"), 1)
+        self.assertLess(same_words("Bring me your king!", "Thanks for watching"), 0.85)
 
     def test_refuses_drawings_that_run_or_load(self):
         for svg in (

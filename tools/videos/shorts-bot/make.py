@@ -273,7 +273,7 @@ def main(path, recording=None):
     props = out / f"{name}.props.json"
     props.write_text(json.dumps(
         {"audio": f"{name}.wav", "seconds": seconds, "scenes": scenes,
-         **{key: script[key] for key in ("palette", "story") if key in script}}))
+         **{key: script[key] for key in ("palette", "story", "dance") if key in script}}))
     video = out / f"{name}.mp4"
     browser = [f"--browser-executable={CHROMIUM}"] if CHROMIUM.exists() else []
     if "story" in script:

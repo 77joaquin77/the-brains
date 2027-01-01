@@ -9,9 +9,9 @@ import { World, type Shot } from "./world";
 declare const require: { context: (folder: string, deep: boolean, match: RegExp) => (path: string) => { default: (world: World) => Shot[] } };
 const stories = require.context("./stories", false, /\.ts$/);
 
-export type StoryProps = { audio: string; seconds: number; story: string; scenes: { start: number; end: number; words: Word[] }[] };
+export type StoryProps = { audio: string; seconds: number; story: string; dance?: boolean; scenes: { start: number; end: number; words: Word[] }[] };
 
-export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
+export const Story: React.FC<StoryProps> = ({ audio, story, dance, scenes }) => {
   const now = useCurrentFrame() / useVideoConfig().fps;
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<THREE.WebGLRenderer>(null);
@@ -46,7 +46,7 @@ export const Story: React.FC<StoryProps> = ({ audio, story, scenes }) => {
       {audio ? <Audio src={staticFile(audio)} /> : null}
       <canvas ref={canvas} width={720} height={1280} style={{ width: 1080, height: 1920 }} />
       <div style={{ scale: "1.06", transformOrigin: "540px 1380px", position: "absolute", inset: 0, WebkitTextStroke: "14px #14101c", paintOrder: "stroke fill" }}>
-        <Captions words={scenes[index].words} />
+        <Captions words={scenes[index].words} single={!dance} />
       </div>
     </AbsoluteFill>
   );

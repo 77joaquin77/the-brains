@@ -114,22 +114,22 @@ const SceneView: React.FC<{ scene: Scene; first: boolean }> = ({ scene, first })
   );
 };
 
-export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Captions: React.FC<{ words: Word[]; single?: boolean }> = ({ words, single }) => {
   const now = useCurrentFrame() / useVideoConfig().fps;
   const groups: Word[][] = [[]];
   for (const word of words) {
     const group = groups[groups.length - 1];
     const text = [...group, word].map((item) => item.text).join(" ");
     const sentenceEnded = /[.!?]"?$/.test(group[group.length - 1]?.text ?? "");
-    if (group.length && (group.length === 4 || text.length > 24 || sentenceEnded)) groups.push([word]);
+    if (group.length && (single || group.length === 4 || text.length > 24 || sentenceEnded)) groups.push([word]);
     else group.push(word);
   }
   const current = groups.filter((group) => group[0].start <= now).pop() ?? groups[0];
   return (
     // Kept above the bottom strip, where YouTube and TikTok draw their own buttons and text.
-    <div style={{ position: "absolute", top: 1340, left: 70, right: 70, textAlign: "center", fontSize: 68, fontWeight: 900, lineHeight: 1.15 }}>
+    <div style={{ position: "absolute", top: 1340, left: 70, right: 70, textAlign: "center", fontSize: single ? 112 : 68, fontWeight: 900, lineHeight: 1.15, textTransform: single ? "uppercase" : "none" }}>
       {current.map((word, index) => (
-        <span key={index} style={{ color: word.start <= now && now < word.end ? "var(--accent)" : "var(--ink)" }}>
+        <span key={index} style={{ color: !single && word.start <= now && now < word.end ? "var(--accent)" : "var(--ink)" }}>
           {word.text}{" "}
         </span>
       ))}
