@@ -26,7 +26,7 @@ export function picture(size: number, paint: (c: CanvasRenderingContext2D) => vo
 }
 
 export function speckles(base: string, tones: string[], repeat: [number, number], tiles = false) {
-  return picture(tiles ? 1024 : 512, (c) => {
+  const texture = picture(tiles ? 1024 : 512, (c) => {
     c.scale(tiles ? 4 : 2, tiles ? 4 : 2);
     c.fillStyle = base;
     c.fillRect(0, 0, 256, 256);
@@ -50,6 +50,10 @@ export function speckles(base: string, tones: string[], repeat: [number, number]
       c.fillRect(random() * 256, random() * 256, 0.8 + random() * 2, 1 + random() * 4);
     }
   }, repeat);
+  // Graphics Bot swaps this drawing for a real surface of the same colour.
+  const mean = tones.reduce((sum, tone) => sum.add(new THREE.Color(tone)), new THREE.Color(0)).multiplyScalar(1 / tones.length);
+  texture.userData = { base: `#${mean.getHexString()}`, tiles };
+  return texture;
 }
 
 export const paint = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) =>
@@ -488,15 +492,30 @@ function school() {
   });
   add(group, new THREE.PlaneGeometry(3.2, 1.1), new THREE.MeshStandardMaterial({ map: sign }), [0, 5.4, 3.14]);
   sign.repeat.set(1, 0.36); sign.offset.set(0, 0.32);
-  for (const x of [-6.4, -3.8, 3.8, 6.4]) for (const y of [1.8, 4.6]) {
-    add(group, block(1.6, 1.7, 0.14, 0.04), paint("#fff4e0"), [x, y, 2.5]);
-    add(group, block(1.3, 1.4, 0.16, 0.03), paint("#8fd3f4", { emissive: "#2a5d7a", emissiveIntensity: 0.4 }), [x, y, 2.52]);
+  const cream = paint("#fff4e0"), glass = paint("#7fb9da", { roughness: 0.12, metalness: 0.3 });
+  for (const x of [-7, -5.6, -4.2, -2.8, 2.8, 4.2, 5.6, 7]) for (const y of [1.35, 3.25, 5.15]) {
+    add(group, block(0.98, 1.36, 0.14, 0.03), cream, [x, y, 2.5]);
+    add(group, block(0.8, 1.16, 0.16, 0.02), glass, [x, y, 2.52]);
+    add(group, block(0.06, 1.16, 0.2, 0.01), cream, [x, y, 2.52]);
+    add(group, block(0.8, 0.06, 0.2, 0.01), cream, [x, y + 0.1, 2.52]);
+    add(group, block(1.14, 0.12, 0.3, 0.03), cream, [x, y - 0.72, 2.56]);
   }
+  for (const y of [2.3, 4.2]) add(group, block(16.14, 0.16, 5.14, 0.03), cream, [0, y, 0]);
+  add(group, block(16.3, 0.6, 5.3, 0.05), paint("#a39c92", { userData: { finish: "stone" } }), [0, 0.3, 0]);
+  for (const x of [-1, 1]) for (const y of [7.2]) {
+    add(group, block(0.9, 1.5, 0.14, 0.03), cream, [x, y, 3.12]);
+    add(group, block(0.72, 1.3, 0.16, 0.02), glass, [x, y, 3.14]);
+  }
+  for (const y of [6.3, 10.9]) add(group, block(4.3, 0.24, 4.7, 0.05), cream, [0, y, 0.9]);
+  for (let i = 0; i < 12; i++) add(group, block(0.06, i % 3 ? 0.14 : 0.26, 0.06, 0.01), paint("#1b1420"), [Math.sin((i / 12) * Math.PI * 2) * 1.02, 8.9 + Math.cos((i / 12) * Math.PI * 2) * 1.02, 3.27], [0, 0, (-i / 12) * Math.PI * 2]);
+  for (const side of [-1, 1]) add(group, new THREE.CylinderGeometry(0.16, 0.18, 3.2, 14), cream, [side * 1.35, 1.8, 4.1]);
+  add(group, block(3.6, 0.36, 1.7, 0.05), cream, [0, 3.5, 3.8]);
+  for (let i = 0; i < 3; i++) add(group, block(4.4 - i * 0.5, 0.18, 2.4 - i * 0.55, 0.03), paint("#c9c1b4", { userData: { finish: "stone" } }), [0, 0.09 + i * 0.17, 4.2 - i * 0.25]);
   return group;
 }
 
 const skies = {
-  day: { top: "#1f8fe0", low: "#bfe9ff", sun: "#ffedc4", power: 3.5, fill: 1.1, fog: "#b5dcf2", from: [17, 21, 14] as Vec },
+  day: { top: "#1f8fe0", low: "#bfe9ff", sun: "#ffedc4", power: 3.4, fill: 1.1, fog: "#b5dcf2", from: [17, 21, 14] as Vec },
   dusk: { top: "#241448", low: "#f0714f", sun: "#ffb27a", power: 2.6, fill: 1.5, fog: "#8a4a68", from: [-12, 14, 16] as Vec },
   red: { top: "#1c0713", low: "#b3202c", sun: "#ff9a7c", power: 2.9, fill: 1.5, fog: "#6a1524", from: [-8, 16, 14] as Vec },
   room: { top: "#2a1a24", low: "#5a3a34", sun: "#ffd9a0", power: 2.2, fill: 0.9, fog: "#5a3a34", from: [3, 9, 8] as Vec },
@@ -508,6 +527,8 @@ export const DOOR = 200, KITCHEN = -200;
 export class World {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.1, 600);
+  /** How far away the thing this shot is about stands. */
+  focus = 10;
   doorway = new THREE.Group();
   sandwich = new THREE.Group();
   private sun = new THREE.DirectionalLight("#fff", 3);
@@ -529,7 +550,7 @@ export class World {
       fragmentShader: `varying vec3 p; uniform vec3 top, low; uniform float cloudy;
 float dice(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 float mist(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(dice(i), dice(i + vec2(1., 0.)), f.x), mix(dice(i + vec2(0., 1.)), dice(i + 1.), f.x), f.y); }
-float puffs(vec2 q) { return mist(q) * .5 + mist(q * 2.1 + 3.) * .27 + mist(q * 4.3 + 7.) * .15 + mist(q * 8.9 + 1.) * .08; }
+float puffs(vec2 q) { return mist(q) * .5 + mist(q * 2.1 + 3.) * .27 + mist(q * 4.3 + 7.) * .15 + mist(q * 8.9 + 1.) * .07 + mist(q * 18.3 + 5.) * .045 + mist(q * 37.) * .025 - .03; }
 void main() {
   vec3 d = normalize(p);
   vec3 c = mix(low, top, smoothstep(0., .5, d.y));
@@ -537,7 +558,7 @@ void main() {
   vec2 q = d.xz / (d.y + .22) * 2.3;
   float thick = smoothstep(.5, .74, puffs(q)) * high * cloudy, lit = clamp((puffs(q) - puffs(q + vec2(.12, .16))) * 3.2 + .62, 0., 1.);
   vec2 cell = floor(d.xz / (d.y + .3) * 90.);
-  c += dark * high * step(.9965, dice(cell)) * (1. - thick) * (.35 + .65 * dice(cell + 4.));
+  c += dark * high * step(.9965, dice(cell)) * smoothstep(.3, .05, length(fract(d.xz / (d.y + .3) * 90.) - .5)) * (1. - thick) * (.35 + .65 * dice(cell + 4.));
   vec3 white = mix(mix(low, vec3(1.), .25) * .82, mix(low, vec3(1.), .86), lit);
   c = mix(c, mix(white, mix(top, low, .5) * (.7 + lit * .5), dark), thick * .92);
   gl_FragColor = vec4(c, 1.);
@@ -582,7 +603,7 @@ void main() {
     this.sun.intensity = s.power;
     this.sun.position.set(x + s.from[0], s.from[1], z + s.from[2]);
     this.sun.target.position.set(x, 0, z);
-    this.fill.intensity = s.fill;
+    this.fill.intensity = s.fill * 0.45; // The sky itself lights the rest.
     this.scene.fog = new THREE.Fog(s.fog, 45, 170);
     this.clouds.visible = sky === "day";
     this.open(0);
@@ -609,6 +630,7 @@ void main() {
   look(from: Vec, to: Vec, fov = 50, shake = 0, t = 0) {
     this.camera.position.set(from[0] + Math.sin(t * 61) * shake, from[1] + Math.sin(t * 47 + 1) * shake, from[2]);
     this.camera.fov = fov;
+    this.focus = Math.hypot(from[0] - to[0], from[1] - to[1], from[2] - to[2]);
     this.camera.lookAt(...to);
     this.camera.updateProjectionMatrix();
   }
@@ -629,28 +651,49 @@ void main() {
       green.position.set(side * 6.9, 0, -21.7 + i * 8.6);
       scene.add(green);
     }
+    // A second row of homes behind the first, so the town goes on past the street.
+    const plain = (wall: string, roof: string) => {
+      const home = new THREE.Group(), cover = new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-3.4, 0), new THREE.Vector2(3.4, 0), new THREE.Vector2(0, 3)]), { depth: 6.4, bevelEnabled: false });
+      add(home, block(5.6, 6.6, 5.6, 0.05), paint(wall), [0, 3.3, 0]);
+      add(home, cover, paint(roof), [0, 6.5, -3.2]);
+      add(home, block(0.8, 2, 0.8, 0.05), paint("#9a5340"), [-1.6, 8.6, 0.8]);
+      const frame = paint("#fff4e0"), pane = paint("#7fb9da", { roughness: 0.12, metalness: 0.3 });
+      for (const x of [-1.5, 1.5]) for (const y of [3.2, 5.3]) { add(home, block(1.1, 1.3, 0.12, 0.03), frame, [x, y, 2.8]); add(home, block(0.9, 1.1, 0.16, 0.02), pane, [x, y, 2.8]); }
+      return home;
+    };
+    for (let i = 0; i < 6; i++) for (const side of [-1, 1]) {
+      const home = plain(walls[(i * 5 + (side > 0 ? 1 : 4)) % walls.length], roofs[(i * 2 + (side > 0 ? 1 : 0)) % 3]);
+      home.position.set(side * (18 + (i % 2) * 1.6), 0, -30.5 + i * 8.6); home.rotation.y = (-side * Math.PI) / 2;
+      scene.add(home);
+      const green = tree(1.25 + (i % 3) * 0.2);
+      green.position.set(side * (14.4 + (i % 2)), 0, -26 + i * 8.6);
+      scene.add(green);
+    }
     const hall = school();
     hall.position.set(0, 0, -44);
     scene.add(hall);
     this.street();
-    // Mountains with snow on top, and a dark line of pines in front of them.
-    const rock = paint("#ffffff", { vertexColors: true, flatShading: true, fog: false, userData: { finish: "none" } });
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2, tall = 26 + ((i * 7) % 5) * 5, shape = new THREE.ConeGeometry(27, tall, 14, 9), at = shape.attributes.position;
-      const colors = new Float32Array(at.count * 3), tone = new THREE.Color();
-      for (let k = 0; k < at.count; k++) {
-        const y = at.getY(k) / tall + 0.5, turn = Math.round(Math.atan2(at.getZ(k), at.getX(k)) * 20) / 20;
-        const push = 1 + 0.34 * Math.sin(turn * 3 + i) * Math.sin(turn * 7 + i * 2 + y * 5), lift = Math.sin(turn * 5 + i * 3) * 0.05;
-        at.setXYZ(k, at.getX(k) * push, at.getY(k) + lift * tall * (1 - Math.abs(y - 0.5)), at.getZ(k) * push);
-        tone.set(y + lift * 1.6 > 0.64 ? "#e9f2ff" : y > 0.34 ? "#7c96b8" : "#5f8a80").toArray(colors, k * 3);
-      }
-      shape.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-      shape.computeVertexNormals();
-      add(scene, shape, rock, [Math.sin(a) * 125, tall / 2 - 4, Math.cos(a) * 125], [0, i, 0]).castShadow = false;
+    // One jagged range all the way round, with snow on its high sides, and dark forest at its feet.
+    const around = 420, up = 34, range = new THREE.PlaneGeometry(1, 1, around, up), at = range.attributes.position;
+    const shades = new Float32Array(at.count * 3), tone = new THREE.Color(), snow = new THREE.Color("#f4f8ff"), wall = new THREE.Color("#66788f"), woods = new THREE.Color("#2c4f42");
+    const ridge = (a: number, k: number, p: number) => 1 - Math.abs(Math.sin(a * k + p + Math.sin(a * k * 0.63 + p) * 1.3));
+    const tall = (a: number, t: number) => {
+      const peaks = 20 + 26 * ridge(a, 4, 0.6) ** 1.5 + 13 * ridge(a + t * 0.05, 11, 2);
+      return peaks * t ** 1.25 + t * (1.15 - t) * (11 * ridge(a + t * 0.12, 23, 1 + t * 5) + 6 * ridge(a - t * 0.1, 47, t * 11)) - 3;
+    };
+    for (let k = 0; k < at.count; k++) {
+      const t = Math.floor(k / (around + 1)) / up, a = ((k % (around + 1)) / around) * Math.PI * 2, far = 96 + t * 46 + 5 * ridge(a, 17, t * 6) * t;
+      const y = tall(a, t);
+      at.setXYZ(k, Math.sin(a) * far, y, Math.cos(a) * far);
+      const steep = Math.abs(tall(a + 0.012, t) - tall(a - 0.012, t)) / 2.6, white = THREE.MathUtils.smoothstep(y - steep * 7 + 4 * ridge(a, 31, t * 9), 17, 23);
+      tone.copy(woods).lerp(wall, THREE.MathUtils.smoothstep(y, 4, 12)).lerp(snow, white).toArray(shades, k * 3);
     }
-    const pines = Array.from({ length: 220 }, (_, i) => { const a = i * 2.399, far = 62 + ((i * 37) % 34); return [Math.sin(a) * far, 0, Math.cos(a) * far, 0.8 + ((i * 13) % 9) / 9, i]; });
+    range.setAttribute("color", new THREE.BufferAttribute(shades, 3));
+    range.computeVertexNormals();
+    add(scene, range, paint("#ffffff", { vertexColors: true, fog: false, side: THREE.DoubleSide, flatShading: true, roughness: 1, userData: { finish: "rock", width: 26 } }), [0, 0, 0]).castShadow = false;
+    const pines = Array.from({ length: 620 }, (_, i) => { const a = i * 2.399, far = 62 + ((i * 37) % 34); return [Math.sin(a) * far, 0, Math.cos(a) * far, 0.8 + ((i * 13) % 9) / 9, i]; });
     for (const [y, r, tall] of [[2, 2, 3.4], [3.8, 1.55, 3], [5.4, 1.05, 2.6]])
-      scatter(scene, new THREE.ConeGeometry(r, tall, 9).translate(0, y, 0), foliage("#2f6b45"), pines).castShadow = false;
+      scatter(scene, new THREE.ConeGeometry(r, tall, 9).translate(0, y, 0), foliage("#24533a"), pines).castShadow = false;
   }
 
   /** Everything people leave along a street. */

@@ -166,7 +166,7 @@ export default function echoFirst(w: World): Shot[] {
   const jungle = put(new THREE.Group());
   add(jungle, new THREE.PlaneGeometry(150, 106), new THREE.MeshStandardMaterial({ map: speckles("#4fae45", ["#43a03a", "#5cc050", "#3a9234"], [30, 22]), roughness: 1 }), [0, 0, -39], [-Math.PI / 2, 0, 0]).castShadow = false;
   add(jungle, new THREE.PlaneGeometry(6.4, 106), new THREE.MeshStandardMaterial({ map: speckles("#c98f56", ["#bb8049", "#d69e66", "#b07642"], [2, 30]), roughness: 1 }), [0, 0.02, -39], [-Math.PI / 2, 0, 0]).castShadow = false;
-  const barks = [paint("#8a5a38"), paint("#75492c")], greens = ["#2f9a48", "#46b84e", "#7fd04a", "#1f8a5a"].map((color) => paint(color, { roughness: 0.7 }));
+  const barks = [paint("#8a5a38", { userData: { finish: "bark", width: 3 } }), paint("#75492c", { userData: { finish: "bark", width: 3 } })], greens = ["#2f9a48", "#46b84e", "#7fd04a", "#1f8a5a"].map((color) => paint(color, { roughness: 0.7 }));
   for (let i = 0; i < 26; i++) {
     const side = i % 2 ? 1 : -1, x = side * (5.6 + spot(i, 0.618) * 6), z = 9 - i * 2.1, tall = 11 + spot(i, 0.37) * 6, r = 0.55 + spot(i, 0.71) * 0.45;
     add(jungle, new THREE.CylinderGeometry(r * 0.8, r * 1.25, tall, 9), barks[i % 2], [x, tall / 2, z]);
