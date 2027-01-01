@@ -86,6 +86,7 @@ class Walker extends Actor {
     this.at(x, z, turn);
     this.nose.scale.setScalar(1);
     this.tongue.visible = false;
+    this.arms.forEach((arm) => arm.scale.setScalar(1)); // The storm hug stretches one.
     return this.squat(0.12).feel();
   }
 }
