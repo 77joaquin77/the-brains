@@ -7,6 +7,8 @@ const mix = (a: number, b: number, p: number) => a + (b - a) * clamp(p);
 const ease = (p: number) => 1 - (1 - clamp(p)) ** 3;
 const X = 600; // Every set stands here, one shown at a time.
 
+/** The same pattern on a smaller piece of wall, so it isn't squashed. */
+const fewer = (map: THREE.Texture, across: number, up: number) => { const copy = map.clone(); copy.repeat.set(across, up); return copy; };
 const tiles = (a: string, b: string, line: string, repeat: [number, number]) => picture(256, (c) => {
   for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) {
     c.fillStyle = (x + y) % 2 ? a : b;
@@ -189,7 +191,7 @@ export default function blankButton(w: World): Shot[] {
   add(lobby, new THREE.BoxGeometry(18, 0.2, 20), new THREE.MeshStandardMaterial({ map: tiles("#fff1d6", "#e0705a", "#c98a6a", [9, 10]), roughness: 0.4 }), [0, -0.1, 2]);
   const stripes = picture(256, (c) => { c.fillStyle = "#2f8f9f"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#38a0b0"; c.fillRect(0, 0, 128, 256); }, [10, 1]);
   for (const [wide, x] of [[7.3, -5.35], [9.2, 6.4]]) add(lobby, new THREE.BoxGeometry(wide, 9, 0.3), new THREE.MeshStandardMaterial({ map: stripes }), [x, 4.5, -5]);
-  add(lobby, new THREE.BoxGeometry(3.6, 4.2, 0.3), new THREE.MeshStandardMaterial({ map: stripes }), [0, 7, -5]);
+  add(lobby, new THREE.BoxGeometry(3.6, 4.2, 0.3), new THREE.MeshStandardMaterial({ map: fewer(stripes, 5, 1) }), [0, 7, -5]);
   for (const x of [-9, 9]) add(lobby, new THREE.BoxGeometry(0.3, 9, 20), paint("#2a8292"), [x, 4.5, 2]);
   add(lobby, new THREE.BoxGeometry(18, 0.3, 20), paint("#f7e6c8"), [0, 9, 2]);
   add(lobby, new THREE.CylinderGeometry(2.6, 2.6, 0.05, 40), paint("#7a2a5a"), [0, 0.03, 0]);
@@ -255,7 +257,7 @@ export default function blankButton(w: World): Shot[] {
   add(corridor, new THREE.BoxGeometry(44, 0.2, 9), new THREE.MeshStandardMaterial({ map: runner }), [0, -0.1, 1]);
   const paper = picture(256, (c) => { c.fillStyle = "#f7c66a"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#f2b44a"; for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(32 + i * 64, 32 + k * 64 , 14, 0, 7); c.fill(); } }, [9, 2]);
   for (const x of [-11.75, 11.75]) add(corridor, new THREE.BoxGeometry(21.5, 7, 0.3), new THREE.MeshStandardMaterial({ map: paper }), [x, 3.5, -2]);
-  add(corridor, new THREE.BoxGeometry(2.2, 3.4, 0.3), new THREE.MeshStandardMaterial({ map: paper }), [0, 5.3, -2]);
+  add(corridor, new THREE.BoxGeometry(2.2, 3.4, 0.3), new THREE.MeshStandardMaterial({ map: fewer(paper, 1, 1) }), [0, 5.3, -2]);
   add(corridor, new THREE.BoxGeometry(44, 1.1, 0.4), paint("#8a4a2b"), [0, 0.55, -2.2]);
   for (const x of [-15, -10, -5, 5, 10]) {
     add(corridor, block(2.2, 3.6, 0.3, 0.06), paint("#5a2e1a"), [x, 1.8, -1.85]);
