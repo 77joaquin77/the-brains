@@ -98,8 +98,14 @@ export default function seaGoesHome(w: World): Shot[] {
 
   // The beach. Land is towards us, the sea is away from us.
   const beach = put(new THREE.Group());
+  // Wet sand fades into dry sand, with no line between them.
+  const wet = picture(256, (c) => {
+    const fade = c.createLinearGradient(0, 256, 0, 232);
+    fade.addColorStop(0, "#000"); fade.addColorStop(1, "#fff");
+    c.fillStyle = fade; c.fillRect(0, 0, 256, 256);
+  });
   add(beach, new THREE.PlaneGeometry(420, 420), new THREE.MeshStandardMaterial({ map: speckles("#f2d79a", ["#ecce8c", "#f8e2ae", "#e6c680"], [70, 70]), roughness: 1 }), [0, 0, 0], [-Math.PI / 2, 0, 0]).castShadow = false;
-  add(beach, new THREE.PlaneGeometry(420, 190), new THREE.MeshStandardMaterial({ map: speckles("#d9b478", ["#cfa968", "#e2c08a", "#c79f60"], [70, 32]), roughness: 0.55 }), [0, 0.02, -103], [-Math.PI / 2, 0, 0]).castShadow = false;
+  add(beach, new THREE.PlaneGeometry(420, 190), new THREE.MeshStandardMaterial({ map: speckles("#d9b478", ["#cfa968", "#e2c08a", "#c79f60"], [70, 32]), roughness: 0.55, transparent: true, alphaMap: wet, userData: { finish: "sand" } }), [0, 0.02, -103], [-Math.PI / 2, 0, 0]).castShadow = false;
   const stone = paint("#8b8fa3", { flatShading: true });
   for (const [x, z, r] of [[-6, -14, 1.6], [6.5, -18, 2.1], [-4.5, -27, 1.4], [9, -30, 2.4], [-12, -36, 3], [4, -40, 1.7], [-8, 3, 0.9]]) add(beach, new THREE.IcosahedronGeometry(r, 0), stone, [x, r * 0.4, z], [r, r * 2, 0]);
   for (let i = 0; i < 9; i++) {
