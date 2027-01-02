@@ -72,7 +72,9 @@ twist and a cliffhanger. Always our own characters, places and plot.
 - Send the owner the videos with their titles and times.
 - `vidiq_video_upload` (`localFile`), then one `vidiq_social_post_draft_create`
   per video with its `publishAt`: TikTok for new videos, YouTube for winners.
-- The owner's choices for all posts: public, comments on, AI label on, and TikTok's
+- On TikTok the AI label is off (owner, 2027-01-02). TikTok requires it on AI content that looks or sounds
+  real, so tell the owner before posting anything that could pass for real footage or a real person.
+- The owner's choices for all posts: public, comments on, and TikTok's
   Music Usage Confirmation accepted.
 - Call `vidiq_social_post_publish` only after the owner has seen that batch and
   said yes. One yes can cover the whole batch.
