@@ -18,7 +18,7 @@ TikTok is the testing ground; YouTube only gets what won there. Times are Centra
 Make each batch the day before.
 
 ## 1. Find ideas
-- **No pet or animal videos** (owner, 2027-01-02). Make made-up 3D stories with people in them, like the
+- **Never a whole video about one animal** (owner, 2027-01-02). Animals can be in a story. Make made-up 3D stories with people in them, like the
   videos the owner sent: a strange rule, a character to care about, big places, twists. See the
   `pacing-bot` skill. Skip the waiting animal scripts (`wombat-*`, `octopus-*`).
 - `vidiq_social_post_list` (free) shows what was already posted. Never repeat a topic.
