@@ -1,0 +1,463 @@
+{
+ "title": "Why This Octopus Counts Her Hearts",
+ "description": "One of them keeps going quiet. #octopus #ocean #animalfacts #3danimation",
+ "story": "octopus-sea",
+ "one_word": true,
+ "sources": [
+  "https://www.livescience.com/how-many-hearts-does-an-octopus-have",
+  "https://www.sciencefocus.com/nature/why-does-an-octopus-have-more-than-one-heart",
+  "https://askdruniverse.wsu.edu/2018/10/05/dr-universe-happen-3-hearts-one-stopped/"
+ ],
+ "scenes": [
+  {
+   "say": "An octopus has three hearts. And blue blood.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "whoosh",
+     0.05,
+     0.7
+    ],
+    [
+     "sparkle",
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "This is Dot. She's made up. The hearts aren't.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.1,
+     0.7
+    ],
+    [
+     "heartbeat",
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Dot has a funny habit. She counts them.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.3,
+     0.5
+    ],
+    [
+     "pop",
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "One. Two. Three.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.08,
+     0.6
+    ],
+    [
+     "ding",
+     0.35,
+     0.7
+    ],
+    [
+     "ding",
+     0.62,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "And she has one dream. To finish the Great Reef Race.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "sparkle",
+     0.3,
+     0.6
+    ],
+    [
+     "riser",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Every year, she jets off first.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "whoosh",
+     0.2,
+     1
+    ],
+    [
+     "splash",
+     0.45,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Every year, she never makes it.",
+   "pause": 0.8,
+   "music": "playful",
+   "effects": [
+    [
+     "thud",
+     0.45,
+     0.8
+    ],
+    [
+     "creak",
+     0.75,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "So this time, halfway there, she counts.",
+   "pause": 0.2,
+   "music": "tense",
+   "effects": [
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ],
+    [
+     "riser",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "One. Two.",
+   "pause": 1.0,
+   "music": "tense",
+   "effects": [
+    [
+     "ding",
+     0.08,
+     0.6
+    ],
+    [
+     "ding",
+     0.3,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Um. Where's three?",
+   "pause": 0.6,
+   "music": "tense",
+   "effects": [
+    [
+     "gasp",
+     0.25,
+     0.8
+    ],
+    [
+     "boom",
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Two hearts push blood through the gills, to pick up oxygen.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "heartbeat",
+     0.05,
+     0.7
+    ],
+    [
+     "swish",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "The third one sends it everywhere else.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "heartbeat",
+     0.1,
+     0.9
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "But when an octopus jets, that main heart stops for a moment.",
+   "pause": 0.3,
+   "music": "tense",
+   "effects": [
+    [
+     "whoosh",
+     0.15,
+     0.8
+    ],
+    [
+     "thud",
+     0.7,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Just a moment. She's okay.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "heartbeat",
+     0.3,
+     0.9
+    ],
+    [
+     "pop",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "And her blood is blue because it uses copper. Ours uses iron.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.45,
+     0.6
+    ],
+    [
+     "clang",
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Copper isn't usually as good at carrying oxygen. So the extra hearts help.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.5
+    ],
+    [
+     "heartbeat",
+     0.7,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "So Dot quits jetting. And she walks.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "thud",
+     0.3,
+     0.5
+    ],
+    [
+     "steps",
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Past the drop-off.",
+   "pause": 0.9,
+   "music": "epic",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.5
+    ],
+    [
+     "growl",
+     0.45,
+     0.4
+    ],
+    [
+     "wind",
+     0.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Through the kelp.",
+   "pause": 0.9,
+   "music": "epic",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.5
+    ],
+    [
+     "swish",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Right through a sunken ship.",
+   "pause": 0.7,
+   "music": "epic",
+   "effects": [
+    [
+     "creak",
+     0.2,
+     0.8
+    ],
+    [
+     "steps",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "One. Two. Three. All there.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.08,
+     0.6
+    ],
+    [
+     "ding",
+     0.27,
+     0.7
+    ],
+    [
+     "ding",
+     0.46,
+     0.8
+    ],
+    [
+     "sparkle",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Real octopuses would rather crawl, too. Maybe that's why.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.6
+    ],
+    [
+     "chime",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "The fish came in first. The turtle, second.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "whoosh",
+     0.1,
+     0.7
+    ],
+    [
+     "pop",
+     0.65,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "And then, for the first time ever.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.7
+    ],
+    [
+     "heartbeat",
+     0.6,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Three!",
+   "pause": 1.9,
+   "music": "epic",
+   "effects": [
+    [
+     "ding",
+     0.05,
+     1
+    ],
+    [
+     "sparkle",
+     0.25,
+     0.9
+    ],
+    [
+     "chime",
+     0.5,
+     0.8
+    ]
+   ]
+  }
+ ]
+}
