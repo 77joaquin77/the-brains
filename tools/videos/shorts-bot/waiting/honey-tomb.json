@@ -1,0 +1,478 @@
+{
+ "title": "The Snack That Never Went Bad",
+ "description": "Why honey keeps, and why the lid matters. #honey #ancientegypt #foodfacts #3danimation",
+ "story": "honey-tomb",
+ "one_word": true,
+ "sources": [
+  "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+  "https://askdruniverse.wsu.edu/2022/10/07/honey-last-forever/",
+  "https://ask.ifas.ufl.edu/publication/AA142"
+ ],
+ "scenes": [
+  {
+   "say": "There's a food in your kitchen that could outlast you.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "wind",
+     0.05,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Somebody put it in this pot. A very, very long time ago.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.5
+    ],
+    [
+     "swish",
+     0.3,
+     0.5
+    ],
+    [
+     "riser",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Meet Nub. We made him up.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.1,
+     0.7
+    ],
+    [
+     "ding",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "He packs snacks for the king's tomb.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.5
+    ],
+    [
+     "thud",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "And he wants just one snack that never goes bad.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "sparkle",
+     0.4,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Bread? Fuzzy.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.35,
+     0.7
+    ],
+    [
+     "gasp",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Fish? Oh, no.",
+   "pause": 0.6,
+   "music": "playful",
+   "effects": [
+    [
+     "splash",
+     0.1,
+     0.4
+    ],
+    [
+     "gasp",
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "But Nub has one good habit. Lid on. Tap, tap.",
+   "pause": 0.4,
+   "music": "playful",
+   "effects": [
+    [
+     "thud",
+     0.5,
+     0.5
+    ],
+    [
+     "knock",
+     0.72,
+     0.7
+    ],
+    [
+     "knock",
+     0.84,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Then he peeks inside a beehive.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Germs need water to live. And honey has hardly any they can use.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.4
+    ],
+    [
+     "creak",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "It's also acidic, so most germs can't handle it.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "zap",
+     0.4,
+     0.6
+    ],
+    [
+     "gasp",
+     0.65,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "And bees add one more trick.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.6
+    ],
+    [
+     "pop",
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "It makes a tiny bit of hydrogen peroxide.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "sparkle",
+     0.3,
+     0.6
+    ],
+    [
+     "pop",
+     0.5,
+     0.5
+    ],
+    [
+     "pop",
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "So Nub fills two pots. Tap, tap.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "splash",
+     0.2,
+     0.5
+    ],
+    [
+     "knock",
+     0.68,
+     0.7
+    ],
+    [
+     "knock",
+     0.82,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "But the cat knocks one lid off.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.35,
+     0.6
+    ],
+    [
+     "clang",
+     0.7,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "With no lid, honey soaks up water from the air. Then it can spoil.",
+   "pause": 0.3,
+   "music": "tense",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.5
+    ],
+    [
+     "pop",
+     0.75,
+     0.6
+    ],
+    [
+     "pop",
+     0.85,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "The other pot goes into the tomb.",
+   "pause": 0.5,
+   "music": "epic",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.5
+    ],
+    [
+     "boom",
+     0.75,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "And a few thousand years go by.",
+   "pause": 0.9,
+   "music": "epic",
+   "effects": [
+    [
+     "wind",
+     0.05,
+     0.8
+    ],
+    [
+     "whoosh",
+     0.3,
+     0.7
+    ],
+    [
+     "whoosh",
+     0.65,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Then, somebody finds it. Tap, tap.",
+   "pause": 0.3,
+   "music": "tense",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.5
+    ],
+    [
+     "knock",
+     0.72,
+     0.7
+    ],
+    [
+     "knock",
+     0.85,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Lid off.",
+   "pause": 1.2,
+   "music": "epic",
+   "effects": [
+    [
+     "creak",
+     0.1,
+     0.8
+    ],
+    [
+     "riser",
+     0.2,
+     0.6
+    ],
+    [
+     "sparkle",
+     0.55,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Nub's pot is our story. This part is real.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "chime",
+     0.3,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Sealed up tight, honey can stay good for ages.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "boom",
+     0.1,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "One rule, though. Never give honey to a baby under one.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.1,
+     0.7
+    ],
+    [
+     "pop",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Oh. And they found Nub's bread.",
+   "pause": 0.7,
+   "music": "playful",
+   "effects": [
+    [
+     "creak",
+     0.55,
+     0.6
+    ],
+    [
+     "gasp",
+     0.8,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "Lid on. Tap, tap.",
+   "pause": 1.2,
+   "music": "playful",
+   "effects": [
+    [
+     "thud",
+     0.12,
+     0.8
+    ],
+    [
+     "knock",
+     0.38,
+     0.8
+    ],
+    [
+     "knock",
+     0.5,
+     0.8
+    ],
+    [
+     "chime",
+     0.75,
+     0.6
+    ]
+   ]
+  }
+ ]
+}
