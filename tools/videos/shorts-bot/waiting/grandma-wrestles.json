@@ -1,0 +1,587 @@
+{
+ "title": "My Grandma Wrestles Monsters",
+ "description": "Who wins, Grandma or Big Gary? #story #animation #funny #3danimation",
+ "story": "grandma-wrestles",
+ "one_word": true,
+ "scenes": [
+  {
+   "say": "My grandma wrestles monsters.",
+   "pause": 0.86,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.02,
+     0.9
+    ],
+    [
+     "steps",
+     0.3,
+     0.5
+    ],
+    [
+     "thud",
+     0.7,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "She is eighty-one.",
+   "pause": 1.55,
+   "music": "playful",
+   "effects": [
+    [
+     "riser",
+     0.35,
+     0.5
+    ],
+    [
+     "thud",
+     0.6,
+     0.7
+    ],
+    [
+     "pop",
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "And she has never lost.",
+   "pause": 0.86,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.1,
+     0.7
+    ],
+    [
+     "sparkle",
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "First came the slime.",
+   "pause": 0.77,
+   "music": "playful",
+   "effects": [
+    [
+     "splash",
+     0.1,
+     0.8
+    ],
+    [
+     "chomp",
+     0.5,
+     0.4
+    ],
+    [
+     "splash",
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "She brought a mop.",
+   "pause": 1.63,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.35,
+     0.8
+    ],
+    [
+     "swish",
+     0.5,
+     0.8
+    ],
+    [
+     "swish",
+     0.65,
+     0.8
+    ],
+    [
+     "splash",
+     0.82,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Next, the one with two heads.",
+   "pause": 0.52,
+   "music": "playful",
+   "effects": [
+    [
+     "boom",
+     0.1,
+     0.6
+    ],
+    [
+     "growl",
+     0.45,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "She made them argue.",
+   "pause": 1.63,
+   "music": "playful",
+   "effects": [
+    [
+     "growl",
+     0.25,
+     0.6
+    ],
+    [
+     "growl",
+     0.42,
+     0.7
+    ],
+    [
+     "crack",
+     0.62,
+     0.9
+    ],
+    [
+     "thud",
+     0.85,
+     1
+    ]
+   ]
+  },
+  {
+   "say": "And the hairy one?",
+   "pause": 0.6,
+   "music": "playful",
+   "effects": [
+    [
+     "growl",
+     0.3,
+     0.9
+    ],
+    [
+     "swish",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Haircut.",
+   "pause": 1.98,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.9
+    ],
+    [
+     "swish",
+     0.32,
+     0.9
+    ],
+    [
+     "swish",
+     0.44,
+     0.9
+    ],
+    [
+     "swish",
+     0.55,
+     0.9
+    ],
+    [
+     "pop",
+     0.68,
+     0.9
+    ],
+    [
+     "gasp",
+     0.8,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Then one Sunday, the lights went out.",
+   "pause": 0.69,
+   "music": "tense",
+   "effects": [
+    [
+     "zap",
+     0.45,
+     0.8
+    ],
+    [
+     "wind",
+     0.55,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Everybody ran.",
+   "pause": 1.12,
+   "music": "tense",
+   "effects": [
+    [
+     "gasp",
+     0.05,
+     0.8
+    ],
+    [
+     "steps",
+     0.15,
+     0.8
+    ],
+    [
+     "steps",
+     0.45,
+     0.8
+    ],
+    [
+     "steps",
+     0.72,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "It was Big Gary.",
+   "pause": 1.38,
+   "music": "tense",
+   "effects": [
+    [
+     "boom",
+     0.12,
+     0.9
+    ],
+    [
+     "boom",
+     0.45,
+     1
+    ],
+    [
+     "creak",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Gary ate the bell.",
+   "pause": 1.38,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.5
+    ],
+    [
+     "chomp",
+     0.5,
+     1
+    ],
+    [
+     "ding",
+     0.66,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Grandma jumped!",
+   "pause": 1.55,
+   "music": "epic",
+   "effects": [
+    [
+     "steps",
+     0.05,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.3,
+     1
+    ],
+    [
+     "riser",
+     0.45,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "He caught her with one finger.",
+   "pause": 0.77,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.1,
+     0.9
+    ],
+    [
+     "swish",
+     0.5,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Her glasses fell off.",
+   "pause": 0.86,
+   "music": "tense",
+   "effects": [
+    [
+     "clang",
+     0.45,
+     0.5
+    ],
+    [
+     "crack",
+     0.72,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "She can't see without them.",
+   "pause": 1.72,
+   "music": "playful",
+   "effects": [
+    [
+     "thud",
+     0.4,
+     0.8
+    ],
+    [
+     "clang",
+     0.58,
+     0.7
+    ],
+    [
+     "thud",
+     0.74,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "So I climbed in.",
+   "pause": 0.86,
+   "music": "tense",
+   "effects": [
+    [
+     "creak",
+     0.2,
+     0.5
+    ],
+    [
+     "steps",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "My legs were shaking.",
+   "pause": 0.86,
+   "music": "tense",
+   "effects": [
+    [
+     "heartbeat",
+     0.1,
+     0.9
+    ],
+    [
+     "creak",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Then Gary's tummy growled.",
+   "pause": 1.46,
+   "music": "playful",
+   "effects": [
+    [
+     "growl",
+     0.45,
+     1
+    ],
+    [
+     "creak",
+     0.8,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Grandma stopped. \"Did you eat?\"",
+   "pause": 0.77,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.4
+    ],
+    [
+     "ding",
+     0.75,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Gary started to cry.",
+   "pause": 1.2,
+   "music": "playful",
+   "effects": [
+    [
+     "splash",
+     0.45,
+     0.5
+    ],
+    [
+     "splash",
+     0.7,
+     0.6
+    ],
+    [
+     "splash",
+     0.9,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "So she made spaghetti.",
+   "pause": 2.06,
+   "music": "playful",
+   "effects": [
+    [
+     "chime",
+     0.05,
+     0.5
+    ],
+    [
+     "whoosh",
+     0.45,
+     0.7
+    ],
+    [
+     "whoosh",
+     0.6,
+     0.6
+    ],
+    [
+     "chomp",
+     0.78,
+     1
+    ]
+   ]
+  },
+  {
+   "say": "Now the monsters come every Sunday.",
+   "pause": 0.69,
+   "music": "playful",
+   "effects": [
+    [
+     "chime",
+     0.05,
+     0.5
+    ],
+    [
+     "ding",
+     0.5,
+     0.4
+    ],
+    [
+     "chomp",
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "They still fight.",
+   "pause": 0.77,
+   "music": "tense",
+   "effects": [
+    [
+     "growl",
+     0.4,
+     0.7
+    ],
+    [
+     "thud",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "But only over the last meatball.",
+   "pause": 0.86,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.3,
+     0.6
+    ],
+    [
+     "swish",
+     0.6,
+     0.6
+    ],
+    [
+     "growl",
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Grandma always wins.",
+   "pause": 1.38,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.8
+    ],
+    [
+     "chomp",
+     0.45,
+     0.9
+    ],
+    [
+     "ding",
+     0.62,
+     0.9
+    ],
+    [
+     "sparkle",
+     0.7,
+     0.7
+    ]
+   ]
+  }
+ ]
+}
