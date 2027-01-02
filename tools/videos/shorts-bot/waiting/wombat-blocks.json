@@ -1,0 +1,489 @@
+{
+ "title": "The Wombat Who Wanted to Leave Her Mark",
+ "description": "Wombats really do poop cubes. Here's how. #wombat #australia #animalfacts #3danimation",
+ "story": "wombat-blocks",
+ "one_word": true,
+ "sources": [
+  "https://www.livescience.com/why-wombats-have-cubed-poop.html",
+  "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+  "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped",
+  "https://www.pbs.org/wgbh/nova/article/wombats-poop-cubes"
+ ],
+ "scenes": [
+  {
+   "say": "This animal poops cubes. Actual little cubes.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.3,
+     0.7
+    ],
+    [
+     "pop",
+     0.55,
+     0.7
+    ],
+    [
+     "pop",
+     0.75,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "It's a wombat, from Australia.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "whoosh",
+     0.15,
+     0.6
+    ],
+    [
+     "chime",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "This one is Clover. We made her up.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.3,
+     0.5
+    ],
+    [
+     "pop",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Clover loves one big rock, high on a cliff.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "wind",
+     0.05,
+     0.5
+    ],
+    [
+     "riser",
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "She wants to leave a mark there. One that stays.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "sparkle",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "She tries a gumnut. It rolls away.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.2,
+     0.5
+    ],
+    [
+     "swish",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "She tries a round stone. That rolls away too.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "thud",
+     0.35,
+     0.6
+    ],
+    [
+     "crack",
+     0.6,
+     0.5
+    ],
+    [
+     "thud",
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Bonk. Sorry, kangaroo.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "thud",
+     0.14,
+     0.9
+    ],
+    [
+     "beep",
+     0.5,
+     0.3
+    ],
+    [
+     "gasp",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "So Clover goes home.",
+   "pause": 0.5,
+   "music": "epic",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.5
+    ],
+    [
+     "chime",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "And when Clover is sad, she eats. Munch, munch, munch.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "chomp",
+     0.6,
+     0.6
+    ],
+    [
+     "chomp",
+     0.74,
+     0.6
+    ],
+    [
+     "chomp",
+     0.88,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Then her tummy goes squeeze, squeeze.",
+   "pause": 0.4,
+   "music": "playful",
+   "effects": [
+    [
+     "creak",
+     0.55,
+     0.6
+    ],
+    [
+     "creak",
+     0.75,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Clover's just our story. But this part is real.",
+   "pause": 0.2,
+   "music": "tense",
+   "effects": [
+    [
+     "riser",
+     0.3,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Scientists looked at a wombat's gut. Some parts are stiff, and some are stretchy.",
+   "pause": 0.2,
+   "music": "tense",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.4
+    ],
+    [
+     "clang",
+     0.65,
+     0.4
+    ],
+    [
+     "creak",
+     0.9,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "The stiff parts squeeze fast. The stretchy parts squeeze slow.",
+   "pause": 0.2,
+   "music": "tense",
+   "effects": [
+    [
+     "knock",
+     0.2,
+     0.5
+    ],
+    [
+     "knock",
+     0.35,
+     0.5
+    ],
+    [
+     "creak",
+     0.75,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Over and over, that makes flat sides and corners.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "thud",
+     0.2,
+     0.5
+    ],
+    [
+     "thud",
+     0.45,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.75,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "And no, there's no square hole.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "beep",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "That night, Clover climbs back to her rock.",
+   "pause": 0.4,
+   "music": "epic",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.5
+    ],
+    [
+     "wind",
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Squeeze. Squeeze.",
+   "pause": 0.5,
+   "music": "tense",
+   "effects": [
+    [
+     "creak",
+     0.1,
+     0.6
+    ],
+    [
+     "creak",
+     0.45,
+     0.7
+    ],
+    [
+     "riser",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Plop. A cube!",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.12,
+     0.9
+    ],
+    [
+     "sparkle",
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "The wind blows. The cube stays put.",
+   "pause": 0.5,
+   "music": "epic",
+   "effects": [
+    [
+     "wind",
+     0.05,
+     0.9
+    ],
+    [
+     "whoosh",
+     0.3,
+     0.6
+    ],
+    [
+     "chime",
+     0.75,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "A wombat can drop up to a hundred of them a day.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.2,
+     0.5
+    ],
+    [
+     "pop",
+     0.4,
+     0.5
+    ],
+    [
+     "pop",
+     0.6,
+     0.5
+    ],
+    [
+     "pop",
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Why cubes? One idea is that wombats mark their spot on rocks and logs.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "ding",
+     0.1,
+     0.5
+    ],
+    [
+     "pop",
+     0.6,
+     0.5
+    ],
+    [
+     "pop",
+     0.85,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "And a cube doesn't roll away as easily.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.3,
+     0.5
+    ],
+    [
+     "thud",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "But scientists don't all agree on why.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.3,
+     0.4
+    ],
+    [
+     "pop",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "And that gumnut? Still rolling.",
+   "pause": 1.1,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.6
+    ],
+    [
+     "boom",
+     0.6,
+     0.3
+    ],
+    [
+     "ding",
+     0.85,
+     0.6
+    ]
+   ]
+  }
+ ]
+}
