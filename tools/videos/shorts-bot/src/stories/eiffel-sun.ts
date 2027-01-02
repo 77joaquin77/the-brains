@@ -203,7 +203,7 @@ export default function eiffelSun(w: World): Shot[] {
     w.scene.fog = new THREE.Fog({ morning: "#f2e2cc", noon: "#d3e8f6", gold: "#f3bd92", night: "#2a3470" }[time], 150, 480);
     const dark = time === "night" ? 1 : time === "gold" ? 0.35 : 0; city.homes.forEach((home) => (home.emissiveIntensity = dark * 0.9)); city.globes.forEach((globe) => (globe.material as THREE.MeshBasicMaterial).color.set(dark ? "#fff0c0" : "#f4efe2"));
     // Never show the tower lit up at night: its lighting is protected by copyright. Moonlight only.
-    for (const metal of [city.metal, city.skinTone]) { metal.emissive.set("#3a4a80"); metal.emissiveIntensity = time === "night" ? 0.25 : 0; }
+    for (const metal of [city.metal, city.skinTone]) { metal.emissive.set("#b9c8f0"); metal.emissiveIntensity = time === "night" ? 0.26 : 0; }
     city.pose(0); city.boats.forEach((boat, i) => { boat.position.set(((t * (2.2 + i) * (i % 2 ? -1 : 1) + [-14, 26, 52][i] + 400) % 180) - 90, -4.7, -38 - i * 8); boat.rotation.y = i % 2 ? Math.PI : 0; });
   };
   const frameShadow = (r: number) => Object.assign(w["sun"].shadow.camera, { left: -r, right: r, top: r, bottom: -r });
