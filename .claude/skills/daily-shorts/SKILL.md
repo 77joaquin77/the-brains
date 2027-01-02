@@ -45,10 +45,12 @@ cd tools/videos/shorts-bot
 ./setup.sh                      # first time in a new container
 .venv/bin/python make.py <script.json> [voice.mp3]
 ```
-Every video uses the free voice "Puck" (`am_puck`), the default in `make.py`. The owner
-picked it on 2026-12-31. It runs here, with no limit and no cost. Never post another
-voice unless the owner asks; they rejected `am_michael` and `am_eric`. A recording passed
-as the MP3 replaces it. Never copy an ElevenLabs voice into another tool.
+On 2027-01-01 the owner asked for a more real-sounding voice than Puck (`am_puck`, the quick
+default). For every new video run `./setup_voice.sh` once, then before `make.py`:
+`.voice/bin/python real_voice.py waiting/<name>.json aiden`. It is free, runs here, listens back
+to each part and reads it again if a word is wrong; `make.py` finds the result by itself. Never
+post another voice unless the owner asks; they rejected `am_michael` and `am_eric`. Never copy a
+real person's or another tool's voice. A recording passed as the MP3 replaces either.
 
 `tools/videos/shorts-bot/waiting/` holds checked scripts not yet posted. Use those first,
 and delete each one once it is posted.

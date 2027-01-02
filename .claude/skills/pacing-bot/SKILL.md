@@ -38,7 +38,8 @@ guide the viewer, but is never shown as a real person.
 3. `./preview.sh <name>` times it, runs `pace.py` and makes one picture per scene. Look at
    every picture. Then preview the start and end of any scene that moves a lot.
 4. `npx tsc --noEmit -p .` and `.venv/bin/python -m unittest test_make test_pace`.
-5. Hand over for the full render: about 20 minutes a minute of video, **one at a time**.
+5. Read it with the natural voice (`real_voice.py`, see `daily-shorts`), then run the preview again: the timing changes.
+6. Hand over for the full render: about 20 minutes a minute of video, **one at a time**.
 
 Work in a copy of the folder until a story is finished: renders read `src` as they start, so
 half-done code there breaks someone else's video.

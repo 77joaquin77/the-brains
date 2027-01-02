@@ -4,3 +4,4 @@ models
 out
 public
 __pycache__
+.voice

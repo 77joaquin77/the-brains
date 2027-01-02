@@ -120,13 +120,10 @@ def time_words(words, spoken):
     return timed
 
 
-def speak(script):
-    """Return (audio samples, sample rate, scenes with start, end and timed words)."""
-    import numpy as np
+def read_simply(script, says):
+    """The quick computer voice: (audio samples, sample rate, when each word is said)."""
     from kokoro_onnx import Kokoro
 
-    story = "story" in script
-    says = [scene["say"].split() for scene in script["scenes"]]
     kokoro = Kokoro(str(HERE / "models/kokoro-v1.0.onnx"), str(HERE / "models/voices-v1.0.bin"))
     # Read in one go, so the voice carries on from one sentence to the next the way a person does.
     audio, rate, sounds = kokoro.create_timed(
@@ -141,7 +138,35 @@ def speak(script):
             letters = []
     if letters:
         spoken.append(("".join(x.phoneme for x in letters), letters[0].start, letters[-1].end))
-    times = time_words([word for say in says for word in say], spoken)
+    return audio, rate, time_words([word for say in says for word in say], spoken)
+
+
+def quiet_spot(audio, rate, last, first):
+    """The sample to cut at between two scenes: the quietest moment near the end of one and the start of the next."""
+    import numpy as np
+
+    size = rate // 50
+    low, high = int((min(last, first) - 0.08) * rate), int((max(last, first) + 0.08) * rate)
+    spots = range(max(0, low), min(len(audio) - size, max(high, low + 1)), size // 2)
+    return min(spots, key=lambda spot: float(np.abs(audio[spot: spot + size]).sum())) + size // 2
+
+
+def speak(script, name=None):
+    """Return (audio samples, sample rate, scenes with start, end and timed words)."""
+    import numpy as np
+    import soundfile
+
+    story = "story" in script
+    says = [scene["say"].split() for scene in script["scenes"]]
+    if name and (natural := HERE / f"out/{name}.voice.json").exists():
+        # real_voice.py has read this script: use that, and when it says each word.
+        made = json.loads(natural.read_text())
+        if made["says"] != [scene["say"] for scene in script["scenes"]]:
+            sys.exit(f"{natural.name} reads older words: run real_voice.py again")
+        audio, rate = soundfile.read(natural.with_suffix(".wav"), dtype="float32")
+        times = made["times"]
+    else:
+        audio, rate, times = read_simply(script, says)
 
     # A beat between story scenes, a little longer when the story would end just short of a minute.
     # A scene can ask for a longer pause, so something can happen with nobody talking.
@@ -151,7 +176,7 @@ def speak(script):
     for number, (scene, say) in enumerate(zip(script["scenes"], says)):
         mine = times[done: done + len(say)]
         done += len(say)
-        end = len(audio) if done == len(times) else int((mine[-1][1] + times[done][0]) / 2 * rate)
+        end = len(audio) if done == len(times) else quiet_spot(audio, rate, mine[-1][1], times[done][0])
         late = silence / rate
         breath = np.zeros(int(rate * (beat + pauses[number])), dtype=audio.dtype)
         silence += len(breath)
@@ -261,7 +286,7 @@ def main(path, recording=None):
     public.mkdir(exist_ok=True)
 
     dancing = script.get("dance")
-    audio, rate, scenes = dance(script) if dancing else speak(script)
+    audio, rate, scenes = dance(script) if dancing else speak(script, name)
     if recording:
         audio, rate, scenes = follow_recording(recording, audio, rate, scenes)
     seconds = len(audio) / rate

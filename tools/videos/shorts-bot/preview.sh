@@ -10,7 +10,7 @@ name, asked = sys.argv[1], sys.argv[2:]
 script = json.load(open(f"waiting/{name}.json"))
 problems = make.check_script(script)
 if problems: sys.exit("\n".join(problems))
-audio, rate, scenes = make.speak(script)
+audio, rate, scenes = make.speak(script, name)
 json.dump({"audio": "", "seconds": len(audio) / rate, "scenes": scenes, "story": script["story"], "one_word": script.get("one_word", False)}, open(f"out/{name}.props.json", "w"))
 print(" ".join(asked or [str(round(s["start"] + (s["end"] - s["start"]) * 0.6, 1)) for s in scenes]))
 P
