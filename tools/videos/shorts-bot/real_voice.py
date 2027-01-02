@@ -9,12 +9,14 @@ About 20 minutes for each minute of speech. Needs ./setup_voice.sh once.
 import difflib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
 STYLE = "A young guy telling a friend a strange true story. Natural, curious, quick, a little mysterious."
 GAP = 0.28  # Seconds between parts.
+FASTER = 1.12  # The voice reads slowly for a Short; this keeps its pitch.
 
 
 def plain(word):
@@ -54,9 +56,21 @@ def place(words, heard, length):
     return times, match.ratio()
 
 
-def main(path, who="aiden"):
+def save(name, audio, rate, says, times):
+    """Write the sped-up voice and its word times."""
     import numpy as np
     import soundfile
+
+    slow, sound = HERE / f"out/{name}.slow.wav", HERE / f"out/{name}.voice.wav"
+    soundfile.write(slow, audio / max(1.0, np.abs(audio).max()), rate)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", slow, "-af", f"atempo={FASTER}", sound], check=True)
+    slow.unlink()
+    times = [(round(a / FASTER, 3), round(b / FASTER, 3)) for a, b in times]
+    sound.with_suffix(".json").write_text(json.dumps({"says": says, "times": times}))
+
+
+def main(path, who="aiden"):
+    import numpy as np
     import torch
     from faster_whisper import WhisperModel
     from qwen_tts import Qwen3TTSModel
@@ -88,10 +102,8 @@ def main(path, who="aiden"):
         pieces += [wave * gain, np.zeros(int(GAP * rate), dtype=np.float32)]
         times += [(round(float(a + at), 3), round(float(b + at), 3)) for a, b in spots]
         at += (len(pieces[-2]) + len(pieces[-1])) / rate
-    audio = np.concatenate(pieces)
-    soundfile.write(HERE / f"out/{name}.voice.wav", audio / max(1.0, np.abs(audio).max()), rate)
-    (HERE / f"out/{name}.voice.json").write_text(json.dumps({"says": says, "times": times}))
-    print(f"out/{name}.voice.wav ({len(audio) / rate:.1f}s)")
+    save(name, np.concatenate(pieces), rate, says, times)
+    print(f"out/{name}.voice.wav ({at / FASTER:.1f}s)")
 
 
 if __name__ == "__main__":

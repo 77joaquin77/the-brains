@@ -164,14 +164,15 @@ def speak(script, name=None):
         if made["says"] != [scene["say"] for scene in script["scenes"]]:
             sys.exit(f"{natural.name} reads older words: run real_voice.py again")
         audio, rate = soundfile.read(natural.with_suffix(".wav"), dtype="float32")
-        times = made["times"]
+        times, least = made["times"], 0.06  # This voice already takes its own breaths.
     else:
+        least = 0.38
         audio, rate, times = read_simply(script, says)
 
     # A beat between story scenes, a little longer when the story would end just short of a minute.
     # A scene can ask for a longer pause, so something can happen with nobody talking.
     pauses = [scene.get("pause", 0) for scene in script["scenes"]]
-    beat = min(0.65, max(0.38, (STORY_SECONDS[0] + 0.5 - len(audio) / rate - sum(pauses)) / len(says))) if story else 0
+    beat = min(0.65, max(least, (STORY_SECONDS[0] + 0.5 - len(audio) / rate - sum(pauses)) / len(says))) if story else 0
     pieces, scenes, cut, done, silence = [], [], 0, 0, 0
     for number, (scene, say) in enumerate(zip(script["scenes"], says)):
         mine = times[done: done + len(say)]

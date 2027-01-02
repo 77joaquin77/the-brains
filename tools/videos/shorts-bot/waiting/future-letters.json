@@ -6,7 +6,7 @@
  "scenes": [
   {
    "say": "In my town, everyone gets one letter from the future.",
-   "pause": 0.5,
+   "pause": 0.2,
    "music": "playful",
    "effects": [
     [
@@ -444,7 +444,7 @@
   },
   {
    "say": "Another one said, I fell in the well. So he built a lid.",
-   "pause": 0.9,
+   "pause": 0.55,
    "music": "playful",
    "effects": [
     [
