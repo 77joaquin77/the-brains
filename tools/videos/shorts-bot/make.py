@@ -4,13 +4,16 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from sound import EFFECTS, MOODS, dance_track, soundtrack
 
 HERE = Path(__file__).resolve().parent
 FPS = 30
+STORY_FPS = 24  # The same as Story in src/Short.tsx.
 MIN_SECONDS, MAX_SECONDS = 20, 40
 STORY_SECONDS = 61, 125  # TikTok's reward program only counts videos longer than one minute.
 STORIES = {path.stem for path in (HERE / "src/stories").glob("*.ts")}
@@ -261,6 +264,31 @@ def run(*command):
     return result
 
 
+def split(frames, parts):
+    """(first, last) frame of each part, covering every frame once."""
+    edges = [round(frames * part / parts) for part in range(parts + 1)]
+    return [(a, b - 1) for a, b in zip(edges, edges[1:]) if b > a]
+
+
+def render_in_parts(video, props, sound, seconds, browser):
+    """3D drawn without a graphics card uses one processor core per browser, so several browsers each draw a part."""
+    with tempfile.TemporaryDirectory() as folder:
+        work = Path(folder)
+        run("npx", "remotion", "bundle", "src/index.ts", f"--out-dir={work / 'site'}")
+        parts = split(int(seconds * STORY_FPS + 0.5), max(1, min(3, os.cpu_count() - 1)))  # Each needs about 3 GB of memory.
+        files = [work / f"{number}.mp4" for number in range(len(parts))]
+        with ThreadPoolExecutor(len(parts)) as pool:
+            jobs = [pool.submit(run, "npx", "remotion", "render", work / "site", "Story", file, f"--props={props}", f"--frames={a}-{b}",
+                                "--muted", "--concurrency=2", "--gl=swangle", "--timeout=120000", *browser)
+                    for file, (a, b) in zip(files, parts)]
+            for job in jobs:
+                job.result()
+        listing = work / "parts.txt"
+        listing.write_text("".join(f"file '{file}'\n" for file in files))
+        run("ffmpeg", "-y", "-f", "concat", "-safe", 0, "-i", listing, "-i", sound, "-map", "0:v", "-map", "1:a",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", video)
+
+
 def check_video(path, seconds):
     info = json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path).stdout)
     streams = {stream["codec_type"]: stream for stream in info["streams"]}
@@ -308,9 +336,9 @@ def main(path, recording=None):
     video = out / f"{name}.mp4"
     browser = [f"--browser-executable={CHROMIUM}"] if CHROMIUM.exists() else []
     if "story" in script:
-        browser += ["--gl=swangle", "--timeout=120000"]  # 3D drawn without a graphics card, slow to warm up.
-    run("npx", "remotion", "render", "src/index.ts", "Story" if "story" in script else "Short", video, f"--props={props}",
-        f"--concurrency={os.cpu_count()}", *browser)
+        render_in_parts(video, props, public / f"{name}.wav", seconds, browser)
+    else:
+        run("npx", "remotion", "render", "src/index.ts", "Short", video, f"--props={props}", f"--concurrency={os.cpu_count()}", *browser)
     check_video(video, seconds)
     print(f"{video} ({seconds:.1f}s)")
 

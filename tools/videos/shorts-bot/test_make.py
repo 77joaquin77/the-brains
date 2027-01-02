@@ -1,12 +1,16 @@
 import json
 import unittest
 
-from make import HERE, align, check_script, dance, svg_problem, time_words
+from make import HERE, align, check_script, dance, split, svg_problem, time_words
 
 
 class MakeTest(unittest.TestCase):
     def setUp(self):
         self.script = json.loads((HERE / "examples/plane-window.json").read_text())
+
+    def test_split_covers_every_frame_once(self):
+        for frames in (1, 2, 1713):
+            self.assertEqual([f for a, b in split(frames, 3) for f in range(a, b + 1)], list(range(frames)))
 
     def test_sample_is_valid(self):
         self.assertEqual(check_script(self.script), [])

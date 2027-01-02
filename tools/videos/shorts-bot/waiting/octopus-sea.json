@@ -271,7 +271,7 @@
   },
   {
    "say": "Copper isn't usually as good at carrying oxygen. So the extra hearts help.",
-   "pause": 0.2,
+   "pause": 0,
    "music": "playful",
    "effects": [
     [
