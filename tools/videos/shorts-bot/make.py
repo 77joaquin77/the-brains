@@ -12,7 +12,7 @@ from sound import EFFECTS, MOODS, dance_track, soundtrack
 HERE = Path(__file__).resolve().parent
 FPS = 30
 MIN_SECONDS, MAX_SECONDS = 20, 40
-STORY_SECONDS = 61, 75  # TikTok's reward program only counts videos longer than one minute.
+STORY_SECONDS = 61, 125  # TikTok's reward program only counts videos longer than one minute.
 STORIES = {path.stem for path in (HERE / "src/stories").glob("*.ts")}
 PALETTES = ("sunset", "ocean", "forest", "candy", "night")
 CHROMIUM = Path("/opt/pw-browsers/chromium")
