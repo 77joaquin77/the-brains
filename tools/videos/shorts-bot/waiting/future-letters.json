@@ -1,0 +1,624 @@
+{
+ "title": "Everyone Here Gets One Letter From the Future",
+ "description": "Should Milo have opened it? #story #animation #mystery #storytime #3danimation",
+ "story": "future-letters",
+ "one_word": true,
+ "scenes": [
+  {
+   "say": "In my town, everyone gets one letter from the future.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "whoosh",
+     0.05,
+     0.7
+    ],
+    [
+     "swish",
+     0.4,
+     0.5
+    ],
+    [
+     "chime",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "It comes on your tenth birthday.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "knock",
+     0.1,
+     0.7
+    ],
+    [
+     "sparkle",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "And the person who wrote it is you. When you're old.",
+   "pause": 0.4,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.4
+    ],
+    [
+     "ding",
+     0.75,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "I'm Milo. I turn ten today.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.1,
+     0.8
+    ],
+    [
+     "sparkle",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "That's Mr. Finch. He brings the letters.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.1,
+     0.9
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "His fingers are always blue, and he smells like peppermint.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.25,
+     0.5
+    ],
+    [
+     "ding",
+     0.8,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "Every letter is good news.",
+   "pause": 0.4,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.6
+    ],
+    [
+     "chime",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "The baker's letter said, you will love bread.",
+   "pause": 1.1,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.4
+    ],
+    [
+     "pop",
+     0.7,
+     0.6
+    ],
+    [
+     "chomp",
+     0.85,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "My mom's letter said, build a bridge.",
+   "pause": 0.9,
+   "music": "epic",
+   "effects": [
+    [
+     "clang",
+     0.3,
+     0.5
+    ],
+    [
+     "whoosh",
+     0.5,
+     0.5
+    ],
+    [
+     "boom",
+     0.72,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "It opens today. The whole town is going.",
+   "pause": 0.4,
+   "music": "playful",
+   "effects": [
+    [
+     "steps",
+     0.1,
+     0.6
+    ],
+    [
+     "steps",
+     0.5,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "But first, I waited for my letter.",
+   "pause": 0.8,
+   "music": "playful",
+   "effects": [
+    [
+     "creak",
+     0.2,
+     0.3
+    ],
+    [
+     "ding",
+     0.85,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Mr. Finch rode right past me.",
+   "pause": 1,
+   "music": "tense",
+   "effects": [
+    [
+     "whoosh",
+     0.35,
+     0.9
+    ],
+    [
+     "thud",
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Nothing for you, kid, he said. But he was crying.",
+   "pause": 0.6,
+   "music": "tense",
+   "effects": [
+    [
+     "heartbeat",
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Everybody gets a letter. Everybody.",
+   "pause": 0.3,
+   "music": "tense",
+   "effects": [
+    [
+     "riser",
+     0.3,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "So I followed him.",
+   "pause": 1,
+   "music": "tense",
+   "effects": [
+    [
+     "steps",
+     0.2,
+     0.5
+    ],
+    [
+     "creak",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "He locked the door. I used the cat door.",
+   "pause": 1.2,
+   "music": "playful",
+   "effects": [
+    [
+     "clang",
+     0.15,
+     0.8
+    ],
+    [
+     "pop",
+     0.6,
+     0.7
+    ],
+    [
+     "thud",
+     0.85,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Downstairs, I found a desk. Blue ink. And a bowl of peppermints.",
+   "pause": 0.4,
+   "music": "tense",
+   "effects": [
+    [
+     "steps",
+     0.05,
+     0.5
+    ],
+    [
+     "ding",
+     0.5,
+     0.4
+    ],
+    [
+     "ding",
+     0.82,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Wait. Mom's letter smells like peppermint.",
+   "pause": 0.6,
+   "music": "tense",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.5
+    ],
+    [
+     "heartbeat",
+     0.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Mr. Finch wrote it. He wrote all of them.",
+   "pause": 0.5,
+   "music": "tense",
+   "effects": [
+    [
+     "boom",
+     0.1,
+     0.7
+    ],
+    [
+     "swish",
+     0.5,
+     0.6
+    ],
+    [
+     "boom",
+     0.65,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "You lied to everybody, I yelled.",
+   "pause": 0.5,
+   "music": "tense",
+   "effects": [
+    [
+     "whoosh",
+     0.3,
+     0.6
+    ],
+    [
+     "swish",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "He didn't yell back. He just opened a door.",
+   "pause": 1.2,
+   "music": "tense",
+   "effects": [
+    [
+     "clang",
+     0.45,
+     0.7
+    ],
+    [
+     "creak",
+     0.6,
+     1
+    ],
+    [
+     "wind",
+     0.75,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Behind it were the real letters. Thousands of them.",
+   "pause": 0.9,
+   "music": "epic",
+   "effects": [
+    [
+     "boom",
+     0.05,
+     0.8
+    ],
+    [
+     "wind",
+     0.4,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "The baker's real letter said, my shop burned down.",
+   "pause": 0.5,
+   "music": "tense",
+   "effects": [
+    [
+     "whoosh",
+     0.3,
+     0.9
+    ],
+    [
+     "alarm",
+     0.6,
+     0.3
+    ]
+   ]
+  },
+  {
+   "say": "So Mr. Finch fixed the oven the night before.",
+   "pause": 0.7,
+   "music": "playful",
+   "effects": [
+    [
+     "clang",
+     0.4,
+     0.7
+    ],
+    [
+     "zap",
+     0.6,
+     0.5
+    ],
+    [
+     "clang",
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Another one said, I fell in the well. So he built a lid.",
+   "pause": 0.9,
+   "music": "playful",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.5
+    ],
+    [
+     "thud",
+     0.62,
+     1
+    ],
+    [
+     "steps",
+     0.85,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "For forty years, he read every bad thing. Then he stopped it.",
+   "pause": 0.9,
+   "music": "epic",
+   "effects": [
+    [
+     "whoosh",
+     0.3,
+     0.9
+    ],
+    [
+     "crack",
+     0.68,
+     1
+    ],
+    [
+     "boom",
+     0.69,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "And he wrote everyone something nice instead.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.5
+    ],
+    [
+     "chime",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "But your letter is my fault, he said. I told her to build it.",
+   "pause": 0.5,
+   "music": "tense",
+   "effects": [
+    [
+     "heartbeat",
+     0.1,
+     0.9
+    ],
+    [
+     "heartbeat",
+     0.5,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "My hands were shaking. I opened it.",
+   "pause": 0.8,
+   "music": "tense",
+   "effects": [
+    [
+     "heartbeat",
+     0.1,
+     1
+    ],
+    [
+     "swish",
+     0.7,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "It said, don't let Mom cut the ribbon.",
+   "pause": 0.7,
+   "music": "tense",
+   "effects": [
+    [
+     "boom",
+     0.15,
+     0.9
+    ],
+    [
+     "riser",
+     0.5,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "I ran.",
+   "pause": 1.5,
+   "music": "tense",
+   "effects": [
+    [
+     "steps",
+     0.05,
+     0.9
+    ],
+    [
+     "steps",
+     0.4,
+     0.9
+    ],
+    [
+     "steps",
+     0.7,
+     0.9
+    ]
+   ]
+  },
+  {
+   "say": "Mom was already holding the scissors.",
+   "pause": 1,
+   "music": "tense",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.9
+    ],
+    [
+     "gasp",
+     0.8,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Snip.",
+   "pause": 2.9,
+   "music": "tense",
+   "effects": [
+    [
+     "swish",
+     0.08,
+     1
+    ],
+    [
+     "crack",
+     0.3,
+     0.8
+    ],
+    [
+     "crack",
+     0.45,
+     1
+    ],
+    [
+     "boom",
+     0.58,
+     1
+    ]
+   ]
+  }
+ ]
+}
