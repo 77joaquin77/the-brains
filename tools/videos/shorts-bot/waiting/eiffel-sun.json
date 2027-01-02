@@ -1,0 +1,482 @@
+{
+ "title": "The Eiffel Tower Leans on Sunny Days",
+ "description": "Would you have noticed? #eiffeltower #paris #sciencefacts #3danimation",
+ "story": "eiffel-sun",
+ "one_word": true,
+ "sources": [
+  "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+  "https://www.yahoo.com/news/fact-check-eiffel-tower-grows-120000751.html"
+ ],
+ "scenes": [
+  {
+   "say": "On sunny days, the Eiffel Tower leans.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "whoosh",
+     0.05,
+     0.6
+    ],
+    [
+     "chime",
+     0.4,
+     0.6
+    ],
+    [
+     "creak",
+     0.65,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "You'd never notice. But Remy did.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.1,
+     0.4
+    ],
+    [
+     "pop",
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Remy is made up. The leaning isn't.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.15,
+     0.6
+    ],
+    [
+     "ding",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "All he wants is one perfect painting.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.2,
+     0.5
+    ],
+    [
+     "swish",
+     0.5,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Every morning. One eye shut. Thumb up.",
+   "pause": 0.2,
+   "music": "playful",
+   "effects": [
+    [
+     "ding",
+     0.3,
+     0.4
+    ],
+    [
+     "pop",
+     0.55,
+     0.6
+    ],
+    [
+     "pop",
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "And every noon, the painting was wrong.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "riser",
+     0.1,
+     0.5
+    ],
+    [
+     "thud",
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "He blamed the easel.",
+   "pause": 0.9,
+   "music": "playful",
+   "effects": [
+    [
+     "creak",
+     0.2,
+     0.6
+    ],
+    [
+     "swish",
+     0.5,
+     0.6
+    ],
+    [
+     "pop",
+     0.8,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "He blamed the pigeon.",
+   "pause": 0.9,
+   "music": "playful",
+   "effects": [
+    [
+     "quack",
+     0.35,
+     0.6
+    ],
+    [
+     "swish",
+     0.7,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Then Grandma's jam got stuck.",
+   "pause": 0.7,
+   "music": "playful",
+   "effects": [
+    [
+     "creak",
+     0.3,
+     0.7
+    ],
+    [
+     "creak",
+     0.65,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "So she ran hot water on the metal lid.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "splash",
+     0.2,
+     0.7
+    ],
+    [
+     "splash",
+     0.55,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Pop.",
+   "pause": 1.1,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.1,
+     1
+    ],
+    [
+     "chime",
+     0.4,
+     0.6
+    ],
+    [
+     "gasp",
+     0.7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "Metal grows a little when it's warm.",
+   "pause": 0.3,
+   "music": "playful",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.5
+    ],
+    [
+     "ding",
+     0.8,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Remy looked at the lid. Then he looked outside.",
+   "pause": 0.4,
+   "music": "tense",
+   "effects": [
+    [
+     "heartbeat",
+     0.3,
+     0.7
+    ],
+    [
+     "whoosh",
+     0.65,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "The tower is iron. Tons and tons of iron.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "boom",
+     0.1,
+     0.8
+    ],
+    [
+     "clang",
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "And the sun only hits one side at a time.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "riser",
+     0.2,
+     0.6
+    ],
+    [
+     "sparkle",
+     0.7,
+     0.4
+    ]
+   ]
+  },
+  {
+   "say": "That side grows more than the other.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "creak",
+     0.4,
+     0.7
+    ],
+    [
+     "creak",
+     0.75,
+     0.8
+    ]
+   ]
+  },
+  {
+   "say": "So the whole thing tips away from the sun.",
+   "pause": 0.5,
+   "music": "epic",
+   "effects": [
+    [
+     "creak",
+     0.3,
+     1
+    ],
+    [
+     "whoosh",
+     0.6,
+     0.8
+    ],
+    [
+     "gasp",
+     0.8,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "Okay. Not that much.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.35,
+     0.8
+    ],
+    [
+     "thud",
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "In one day, the top can draw a curve about six inches wide.",
+   "pause": 0.3,
+   "music": "epic",
+   "effects": [
+    [
+     "wind",
+     0.05,
+     0.6
+    ],
+    [
+     "sparkle",
+     0.4,
+     0.6
+    ],
+    [
+     "ding",
+     0.85,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "That's one croissant.",
+   "pause": 0.6,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.3,
+     0.9
+    ],
+    [
+     "chomp",
+     0.7,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Then the sun goes down. The iron cools off.",
+   "pause": 0.2,
+   "music": "epic",
+   "effects": [
+    [
+     "wind",
+     0.2,
+     0.4
+    ],
+    [
+     "chime",
+     0.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "say": "And the tower goes right back.",
+   "pause": 0.5,
+   "music": "epic",
+   "effects": [
+    [
+     "creak",
+     0.3,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "So Remy painted it his way.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "swish",
+     0.15,
+     0.7
+    ],
+    [
+     "swish",
+     0.4,
+     0.7
+    ],
+    [
+     "swish",
+     0.65,
+     0.7
+    ]
+   ]
+  },
+  {
+   "say": "Everybody said, it's crooked.",
+   "pause": 0.5,
+   "music": "playful",
+   "effects": [
+    [
+     "gasp",
+     0.1,
+     0.7
+    ],
+    [
+     "thud",
+     0.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "say": "No, said Remy. It's noon.",
+   "pause": 1.6,
+   "music": "playful",
+   "effects": [
+    [
+     "pop",
+     0.25,
+     0.7
+    ],
+    [
+     "ding",
+     0.5,
+     0.9
+    ],
+    [
+     "sparkle",
+     0.6,
+     0.7
+    ]
+   ]
+  }
+ ]
+}
