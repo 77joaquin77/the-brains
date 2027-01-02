@@ -85,7 +85,8 @@ def main(path, who="aiden"):
         best = None
         for take in range(3):
             torch.manual_seed(7 + take)
-            waves, rate = voice.generate_custom_voice(text=text, language="English", speaker=who, instruct=STYLE)
+            waves, rate = voice.generate_custom_voice(text=text, language="English", speaker=who, instruct=STYLE,
+                                                       max_new_tokens=40 + 12 * len(text.split()))  # It sometimes rambles on: 12 is about a second.
             wave = np.asarray(waves[0], dtype=np.float32)
             loud = np.flatnonzero(np.abs(wave) > 0.02 * np.abs(wave).max())
             wave = wave[max(0, loud[0] - rate // 25): loud[-1] + rate // 12]
